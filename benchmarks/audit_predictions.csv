@@ -1,0 +1,41 @@
+id,expected,phase11,unguarded,phase12
+audit-01,MakeMyTrip,"MakeMyTrip,Zomato",MakeMyTrip,MakeMyTrip
+audit-02,MakeMyTrip,MakeMyTrip,MakeMyTrip,MakeMyTrip
+audit-03,Airtel,Airtel,Airtel,Airtel
+audit-04,Airtel,Airtel,Airtel,Airtel
+audit-05,Ather Energy,"Ather Energy,Bajaj Auto","Ather Energy,Bajaj Auto","Ather Energy,Bajaj Auto"
+audit-06,"Swiggy,Zomato","Swiggy,Zomato,PhonePe,Paytm","Swiggy,Zomato","Swiggy,Zomato"
+audit-07,Flipkart,Flipkart,Flipkart,Flipkart
+audit-08,PhonePe,"PhonePe,Swiggy",PhonePe,PhonePe
+audit-09,Paytm,Paytm,Paytm,Paytm
+audit-10,HDFC Bank,HDFC Bank,"HDFC Bank,Swiggy","HDFC Bank,Swiggy"
+audit-11,Bajaj Auto,Bajaj Auto,,Bajaj Auto
+audit-12,PhonePe,PhonePe,,PhonePe
+audit-13,Paytm,Paytm,,Paytm
+audit-14,Swiggy,"Swiggy,PhonePe,Paytm","PhonePe,Swiggy","PhonePe,Swiggy"
+audit-15,"PhonePe,Paytm,HDFC Bank","PhonePe,Zomato,Paytm","PhonePe,Paytm","PhonePe,Paytm"
+audit-16,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,Swiggy,HDFC Bank","PhonePe,Paytm","PhonePe,Paytm"
+audit-17,"PhonePe,Paytm,HDFC Bank","PhonePe,HDFC Bank","PhonePe,HDFC Bank,Paytm","PhonePe,HDFC Bank,Paytm"
+audit-18,"PhonePe,Paytm,HDFC Bank","PhonePe,HDFC Bank,Paytm","HDFC Bank,Paytm,PhonePe","HDFC Bank,Paytm,PhonePe"
+audit-19,"Ather Energy,Bajaj Auto","Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy"
+audit-20,HDFC Bank,"Ather Energy,HDFC Bank",HDFC Bank,HDFC Bank
+audit-21,MakeMyTrip,"MakeMyTrip,Flipkart",MakeMyTrip,MakeMyTrip
+audit-22,Airtel,Airtel,Airtel,Airtel
+audit-23,"MakeMyTrip,Airtel","Airtel,MakeMyTrip","Airtel,MakeMyTrip","Airtel,MakeMyTrip"
+audit-24,"Paytm,PhonePe","Paytm,PhonePe","Paytm,PhonePe","Paytm,PhonePe"
+audit-25,"Airtel,HDFC Bank","Airtel,HDFC Bank,Flipkart,Swiggy","HDFC Bank,Airtel,Flipkart,Swiggy,Zomato","HDFC Bank,Airtel,Flipkart,Swiggy,Zomato"
+audit-26,"Swiggy,Zomato,MakeMyTrip","Swiggy,Zomato,Paytm","Swiggy,Zomato,MakeMyTrip","Swiggy,Zomato,MakeMyTrip"
+audit-27,"Paytm,HDFC Bank","Paytm,HDFC Bank,Ather Energy","HDFC Bank,Paytm","HDFC Bank,Paytm"
+audit-28,"Flipkart,Airtel","Flipkart,PhonePe","Flipkart,PhonePe","Flipkart,PhonePe"
+audit-29,,Zomato,,
+audit-30,,Flipkart,,
+audit-31,,,,
+audit-32,,,,
+audit-33,,"PhonePe,Paytm,HDFC Bank",,
+audit-34,,Airtel,,
+audit-35,,PhonePe,,
+audit-36,,,,
+audit-37,,,,
+audit-38,,Bajaj Auto,,
+audit-39,,Flipkart,,
+audit-40,,,,

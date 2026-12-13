@@ -1,0 +1,41 @@
+id,expected,phase11,unguarded,phase12
+fresh-01,Ather Energy,Ather Energy,,Ather Energy
+fresh-02,Paytm,Paytm,,Paytm
+fresh-03,PhonePe,PhonePe,,PhonePe
+fresh-04,Zomato,Zomato,,Zomato
+fresh-05,Swiggy,"Swiggy,PhonePe",PhonePe,"PhonePe,Swiggy"
+fresh-06,Bajaj Auto,Bajaj Auto,,Bajaj Auto
+fresh-07,MakeMyTrip,"MakeMyTrip,Flipkart,HDFC Bank",MakeMyTrip,MakeMyTrip
+fresh-08,Airtel,Airtel,,
+fresh-09,Airtel,Airtel,Airtel,Airtel
+fresh-10,Flipkart,Flipkart,Flipkart,Flipkart
+fresh-11,HDFC Bank,"Bajaj Auto,Ather Energy,Zomato","Bajaj Auto,Ather Energy,HDFC Bank","Bajaj Auto,Ather Energy,HDFC Bank"
+fresh-12,HDFC Bank,HDFC Bank,HDFC Bank,HDFC Bank
+fresh-13,PhonePe,PhonePe,PhonePe,PhonePe
+fresh-14,Paytm,Paytm,Paytm,Paytm
+fresh-15,Ather Energy,"Ather Energy,Bajaj Auto",Ather Energy,Ather Energy
+fresh-16,"Swiggy,Zomato","Swiggy,Zomato","Swiggy,Zomato","Swiggy,Zomato"
+fresh-17,"HDFC Bank,PhonePe,Paytm","PhonePe,HDFC Bank,Paytm","PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank"
+fresh-18,"HDFC Bank,PhonePe,Paytm",HDFC Bank,"HDFC Bank,MakeMyTrip,Paytm","HDFC Bank,MakeMyTrip,Paytm"
+fresh-19,"HDFC Bank,PhonePe,Paytm","Zomato,PhonePe,Paytm,HDFC Bank","Paytm,PhonePe","Paytm,PhonePe"
+fresh-20,"HDFC Bank,PhonePe,Paytm","Swiggy,PhonePe,Paytm,HDFC Bank","PhonePe,Paytm","PhonePe,Paytm"
+fresh-21,"Bajaj Auto,Ather Energy","Ather Energy,Bajaj Auto","Ather Energy,Bajaj Auto","Ather Energy,Bajaj Auto"
+fresh-22,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy"
+fresh-23,Airtel,Airtel,Airtel,Airtel
+fresh-24,MakeMyTrip,MakeMyTrip,MakeMyTrip,MakeMyTrip
+fresh-25,"PhonePe,Paytm,HDFC Bank",,,
+fresh-26,Flipkart,Flipkart,,
+fresh-27,MakeMyTrip,MakeMyTrip,,MakeMyTrip
+fresh-28,"Airtel,HDFC Bank","Airtel,HDFC Bank,Flipkart","Airtel,HDFC Bank","Airtel,HDFC Bank"
+fresh-29,,"HDFC Bank,Paytm",,
+fresh-30,,Zomato,,
+fresh-31,,"Ather Energy,Bajaj Auto","Ather Energy,Bajaj Auto","Ather Energy,Bajaj Auto"
+fresh-32,,Airtel,,
+fresh-33,,"PhonePe,HDFC Bank,Swiggy,Paytm,MakeMyTrip","HDFC Bank,PhonePe,Paytm,MakeMyTrip","HDFC Bank,PhonePe,Paytm,MakeMyTrip"
+fresh-34,,,,
+fresh-35,,,,
+fresh-36,,,,
+fresh-37,,,,
+fresh-38,,Zomato,,
+fresh-39,,,,
+fresh-40,,,Swiggy,Swiggy

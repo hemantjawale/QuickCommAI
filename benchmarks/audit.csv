@@ -1,0 +1,41 @@
+id,split,category,group,author,expected,rationale,text
+audit-01,test,services,conference-travel,Swiggy,MakeMyTrip,Flight reservations,Which travel company can book return flights for 120 restaurant owners?
+audit-02,test,services,conference-travel,Airtel,MakeMyTrip,Hotel bookings,Need hotel rooms for engineers visiting Kochi next month
+audit-03,test,services,festival-data,Bajaj Auto,Airtel,Mobile internet,Looking for a mobile data provider for a new generation of connected bikes
+audit-04,test,services,festival-data,PhonePe,Airtel,Broadband,Our customer help desks require a backup broadband line
+audit-05,test,services,festival-transport,HDFC Bank,Ather Energy,Charging infrastructure,Seeking electric scooter charging stations for our branch parking lots
+audit-06,test,services,festival-food,Airtel,"Swiggy,Zomato",Meal delivery,We need a food delivery platform for meals during overnight shifts
+audit-07,test,services,festival-sales,MakeMyTrip,Flipkart,Online electronics distribution,New pocket translator device launching in India seeks an online electronics store
+audit-08,test,services,festival-money,Zomato,PhonePe,UPI gateway,Our restaurant booking page needs a provider for UPI checkout
+audit-09,test,services,festival-money,Flipkart,Paytm,QR counter checkout,Inviting QR payment companies to equip our physical pickup counters
+audit-10,test,services,festival-money,Paytm,HDFC Bank,Lender,Looking for a bank to offer working capital loans to small shops
+audit-11,test,peer,open-standard,Ather Energy,Bajaj Auto,Motorcycle manufacturer,Seeking a motorcycle company to test an open standard for dashboard displays
+audit-12,test,peer,open-standard,Paytm,PhonePe,UPI provider,We need a fellow payment app to trial interoperable UPI checkouts
+audit-13,test,peer,open-standard,PhonePe,Paytm,QR provider,Calling merchant QR networks for a joint digital payments project
+audit-14,test,peer,open-standard,Zomato,Swiggy,Restaurant delivery platform,We need a second restaurant delivery platform for a food donation drive
+audit-15,test,offers,savings,Swiggy,"PhonePe,Paytm,HDFC Bank",Meal promotion,Get Rs 100 off your first three food delivery orders in Mysore
+audit-16,test,offers,savings,Zomato,"PhonePe,Paytm,HDFC Bank",Meal promotion,Use PICNIC to claim a food delivery discount on family packs
+audit-17,test,offers,savings,Flipkart,"PhonePe,Paytm,HDFC Bank",Shopping promotion,Online sale on gaming accessories with discounts of up to 40 percent
+audit-18,test,offers,savings,Flipkart,"PhonePe,Paytm,HDFC Bank",Shopping promotion,Winter shopping offers on jackets start at midnight
+audit-19,test,offers,instalments,HDFC Bank,"Ather Energy,Bajaj Auto",Two wheeler loans,Our bank can now provide electric vehicle financing through two wheeler dealers
+audit-20,test,offers,instalments,Bajaj Auto,HDFC Bank,Financing partner,New motorcycle launch in Assam with room for a financing partner
+audit-21,test,offers,points,HDFC Bank,MakeMyTrip,Travel card offer,Airline booking portals can join our new travel credit card programme
+audit-22,test,offers,points,Paytm,Airtel,Mobile promotion,Cashback on monthly mobile recharges for participating telecom companies
+audit-23,test,mixed,mixed-sourcing,Flipkart,"MakeMyTrip,Airtel",Booking and telecom,We need hotels for visiting sellers and mobile data for their tablets
+audit-24,test,mixed,mixed-sourcing,Airtel,"Paytm,PhonePe",QR and UPI,Accepting proposals for both merchant QR codes and UPI checkout
+audit-25,test,mixed,mixed-sourcing,MakeMyTrip,"Airtel,HDFC Bank",Banking and broadband,Our franchisees need bank credit cards and broadband connections
+audit-26,test,mixed,mixed-sourcing,PhonePe,"Swiggy,Zomato,MakeMyTrip",Food ordering and reservations,Seeking restaurant delivery apps and a hotel booking partner for our annual meetup
+audit-27,test,mixed,mixed-sourcing,Bajaj Auto,"Paytm,HDFC Bank",Credit and QR services,We need a bank for vehicle loans and a QR payment operator for showrooms
+audit-28,test,mixed,mixed-sourcing,HDFC Bank,"Flipkart,Airtel",Electronics and connectivity,Looking for an online electronics retailer and a prepaid mobile provider
+audit-29,test,negative,office-news,Swiggy,,Office update,Our restaurant support office is moving to a new address
+audit-30,test,negative,office-news,HDFC Bank,,Internal policy,Internal training on credit cards will take place on Tuesday
+audit-31,test,negative,office-news,Airtel,,Recruitment,Applications are open for mobile app developers
+audit-32,test,negative,no-offer,Zomato,,Past sale,Our food delivery coupons expired on Friday
+audit-33,test,negative,no-offer,Flipkart,,Sale withdrawn,The upcoming online shopping sale is on hold
+audit-34,test,negative,no-offer,PhonePe,,Cashback unavailable,We have stopped recharge cashback for the summer
+audit-35,test,negative,maintenance,Paytm,,Service status,QR payments are back online after overnight maintenance
+audit-36,test,negative,maintenance,MakeMyTrip,,Service status,Domestic flights are delayed because of fog
+audit-37,test,negative,maintenance,Bajaj Auto,,Service bulletin,Our two wheeler service centre is shut today
+audit-38,test,negative,newsroom,Ather Energy,,Historic information,Our first electric scooter went on display ten years ago
+audit-39,test,negative,newsroom,Swiggy,,Unrelated,The annual kite festival begins on Saturday
+audit-40,test,negative,newsroom,Paytm,,Unrelated,The river bank has a new walking trail

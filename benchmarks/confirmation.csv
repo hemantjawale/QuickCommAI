@@ -1,0 +1,31 @@
+id,split,category,group,author,expected,rationale,text
+confirm-01,test,peer,battery-share,Bajaj Auto,Ather Energy,EV company with battery expertise,We seek an electric scooter company for a joint battery research programme
+confirm-02,test,peer,menu,Zomato,Swiggy,Alternative ordering service,Another delivery platform is needed for cross listing restaurant deals
+confirm-03,test,peer,menu,Swiggy,Zomato,Dining discovery partner,We want a dining discovery app for a collaborative restaurant guide
+confirm-04,test,peer,acceptance,PhonePe,Paytm,Merchant QR network,Seeking a second fintech to pilot QR acceptance for small merchants
+confirm-05,test,peer,acceptance,Paytm,PhonePe,Digital checkout provider,Our payment network would like to integrate another UPI checkout service
+confirm-06,test,peer,motorbike,Ather Energy,Bajaj Auto,Motorbike manufacturer,We need a motorcycle manufacturer to cohost an industry conference
+confirm-07,test,services,airport-link,MakeMyTrip,Airtel,Connectivity partner,Travellers want a mobile data package that works overseas
+confirm-08,test,services,airport-link,Paytm,Airtel,Broadband partner,Can a broadband company wire our new merchant support office?
+confirm-09,test,services,ticketing,PhonePe,MakeMyTrip,Travel booking provider,Looking for a flight booking partner for a corporate retreat
+confirm-10,test,services,device-retail,Bajaj Auto,Flipkart,Online sales channel,We need an electronics retailer to sell our new Bluetooth headsets online
+confirm-11,test,services,credit-line,Zomato,HDFC Bank,Card issuer,We seek a bank to issue expense cards for our riders
+confirm-12,test,services,digital-acceptance,Flipkart,PhonePe,UPI provider,Who can set up UPI checkout for our marketplace?
+confirm-13,test,services,digital-acceptance,Airtel,Paytm,QR provider,Seeking merchant QR codes for SIM stores
+confirm-14,test,services,weekly-meals,HDFC Bank,"Swiggy,Zomato",Online meal ordering platforms,Our call centres need online meal ordering and food delivery on weekends
+confirm-15,test,services,charge,Swiggy,Ather Energy,Charging operator,Can a charging station operator offer battery top ups for our delivery scooters?
+confirm-16,test,offers,market,Flipkart,"PhonePe,Paytm,HDFC Bank",Checkout incentive,Our online shopping festival includes discounts on sports equipment
+confirm-17,test,offers,breakfast,Zomato,"PhonePe,Paytm,HDFC Bank",Morning food promotion,Free breakfast delivery on all prepaid orders tomorrow
+confirm-18,test,offers,breakfast,Swiggy,"PhonePe,Paytm,HDFC Bank",Morning food promotion,Flat 20% off food deliveries before nine in the morning
+confirm-19,test,offers,finance,HDFC Bank,"Bajaj Auto,Ather Energy",Financing partner,New vehicle loans available for scooter buyers in rural areas
+confirm-20,test,offers,plan,PhonePe,Airtel,Telecom partnership,Prepaid mobile recharge cashback for new subscribers is now available
+confirm-21,test,offers,finance,HDFC Bank,MakeMyTrip,Travel benefit,Hotel booking sites can offer our new credit card reward vouchers
+confirm-22,test,negative,incident,Airtel,,Network notice,Our broadband outage affected three hundred homes
+confirm-23,test,negative,incident,Flipkart,,Payment incident,Some card purchases failed during the online shopping sale
+confirm-24,test,negative,end,HDFC Bank,,No credit,We have suspended all motorcycle loan approvals
+confirm-25,test,negative,end,Swiggy,,Promotion finished,The free delivery deal ended at midnight
+confirm-26,test,negative,metrics,Paytm,,Past figures,Last year our QR payments volume increased by 15 percent
+confirm-27,test,negative,metrics,Ather Energy,,Sales figures,Our quarterly report includes results from the scooter launch
+confirm-28,test,negative,people,MakeMyTrip,,Recruitment,Travel agent positions are open in our customer care department
+confirm-29,test,negative,people,Zomato,,Staff news,We welcomed twenty new restaurant account managers yesterday
+confirm-30,test,negative,community,Bajaj Auto,,Unrelated,Our community garden won an environmental award

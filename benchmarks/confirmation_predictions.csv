@@ -1,0 +1,31 @@
+id,expected,phase11,unguarded,phase12
+confirm-01,Ather Energy,Ather Energy,,Ather Energy
+confirm-02,Swiggy,"Swiggy,PhonePe,Paytm","Paytm,PhonePe","Paytm,PhonePe,Swiggy"
+confirm-03,Zomato,Zomato,,Zomato
+confirm-04,Paytm,Paytm,,Paytm
+confirm-05,PhonePe,PhonePe,,
+confirm-06,Bajaj Auto,Bajaj Auto,,Bajaj Auto
+confirm-07,Airtel,Airtel,Airtel,Airtel
+confirm-08,Airtel,Airtel,"Airtel,Flipkart","Airtel,Flipkart"
+confirm-09,MakeMyTrip,MakeMyTrip,MakeMyTrip,MakeMyTrip
+confirm-10,Flipkart,Flipkart,Flipkart,Flipkart
+confirm-11,HDFC Bank,"HDFC Bank,MakeMyTrip,Bajaj Auto",HDFC Bank,HDFC Bank
+confirm-12,PhonePe,"PhonePe,Swiggy",PhonePe,PhonePe
+confirm-13,Paytm,Paytm,Paytm,Paytm
+confirm-14,"Swiggy,Zomato","Swiggy,Zomato,PhonePe,Paytm","Swiggy,Zomato,PhonePe,Paytm","Swiggy,Zomato,PhonePe,Paytm"
+confirm-15,Ather Energy,"Ather Energy,Paytm",Ather Energy,Ather Energy
+confirm-16,"PhonePe,Paytm,HDFC Bank","PhonePe,MakeMyTrip,HDFC Bank,Paytm","PhonePe,Paytm,HDFC Bank,MakeMyTrip","PhonePe,Paytm,HDFC Bank,MakeMyTrip"
+confirm-17,"PhonePe,Paytm,HDFC Bank","PhonePe,Swiggy,Paytm","PhonePe,Paytm","PhonePe,Paytm"
+confirm-18,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,Zomato,HDFC Bank","Paytm,PhonePe,HDFC Bank","Paytm,PhonePe,HDFC Bank"
+confirm-19,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy"
+confirm-20,Airtel,Airtel,Airtel,Airtel
+confirm-21,MakeMyTrip,"MakeMyTrip,Flipkart,Paytm,PhonePe","MakeMyTrip,Paytm,PhonePe,Flipkart","MakeMyTrip,Paytm,PhonePe,Flipkart"
+confirm-22,,,,
+confirm-23,,"PhonePe,HDFC Bank,Paytm","HDFC Bank,PhonePe,Paytm","HDFC Bank,PhonePe,Paytm"
+confirm-24,,"Bajaj Auto,Ather Energy",,
+confirm-25,,"PhonePe,Paytm,HDFC Bank",,
+confirm-26,,,,
+confirm-27,,"Bajaj Auto,HDFC Bank",,
+confirm-28,,Swiggy,"Swiggy,Zomato","Swiggy,Zomato"
+confirm-29,,Swiggy,,
+confirm-30,,,,

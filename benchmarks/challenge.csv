@@ -1,0 +1,41 @@
+id,split,category,group,author,expected,rationale,text
+fresh-01,test,peer,peer-charging,Bajaj Auto,Ather Energy,Another EV maker operates chargers,Can a fellow scooter maker share access to its charging stations?
+fresh-02,test,peer,peer-qr,PhonePe,Paytm,Merchant QR network,Looking for a second payments company to supply QR codes to our shops
+fresh-03,test,peer,peer-upi,Paytm,PhonePe,UPI capability,We need another fintech with a UPI checkout solution for joint trials
+fresh-04,test,peer,peer-food,Swiggy,Zomato,Alternative restaurant platform,Open invitation to another food ordering app to share restaurant menus
+fresh-05,test,peer,peer-food,Zomato,Swiggy,Overflow delivery company,Looking for another local meal delivery service to handle overflow orders
+fresh-06,test,peer,peer-bike,Ather Energy,Bajaj Auto,Motorcycle manufacturer needed,Motorcycle builders wanted for a joint two wheeler exhibition
+fresh-07,test,services,hotel-rooms,Bajaj Auto,MakeMyTrip,Booking service,Can someone arrange accommodation and flights for visiting dealers?
+fresh-08,test,services,night-wifi,Flipkart,Airtel,Internet provider,Who supplies reliable broadband for fulfilment centres open late?
+fresh-09,test,services,night-wifi,HDFC Bank,Airtel,Mobile data provider,Our field staff need 600 prepaid SIM cards with mobile data
+fresh-10,test,services,online-shop,MakeMyTrip,Flipkart,Sales platform,Online retail partner needed to list our new travel headphones
+fresh-11,test,services,borrow,Swiggy,HDFC Bank,Bank loan,We want a lender to finance scooters for restaurant couriers
+fresh-12,test,services,bulk-card,Airtel,HDFC Bank,Card issuer,Could a bank provide corporate credit cards to our technicians?
+fresh-13,test,services,pay-cafe,Ather Energy,PhonePe,UPI integration,Seeking an API for UPI payments at our public chargers
+fresh-14,test,services,pay-cafe,MakeMyTrip,Paytm,QR integration,Our airport desks need a pay by QR option
+fresh-15,test,services,charge-hotel,MakeMyTrip,Ather Energy,Scooter charging partner,Who could set up scooter charging stations at our hillside resorts?
+fresh-16,test,services,canteen,Flipkart,"Swiggy,Zomato",Order meals,Our warehouses need a partner to deliver restaurant meals to night shift workers
+fresh-17,test,offers,market-day,Flipkart,"HDFC Bank,PhonePe,Paytm",Online sale,Online shopping sale for school supplies begins at 8 am
+fresh-18,test,offers,market-day,Flipkart,"HDFC Bank,PhonePe,Paytm",Online sale,Books are half price on our marketplace for the next 48 hours
+fresh-19,test,offers,rain,Swiggy,"HDFC Bank,PhonePe,Paytm",Meal offer,Monsoon special brings 25% off restaurant deliveries
+fresh-20,test,offers,rain,Zomato,"HDFC Bank,PhonePe,Paytm",Meal offer,Rainy weather deal on food delivery orders above Rs 250
+fresh-21,test,offers,loans,HDFC Bank,"Bajaj Auto,Ather Energy",Vehicle financing,Electric scooter companies can now offer our zero interest loans
+fresh-22,test,offers,loans,HDFC Bank,"Bajaj Auto,Ather Energy",Vehicle financing,Affordable monthly instalments for electric two wheeler buyers start today
+fresh-23,test,offers,film,Flipkart,Airtel,Streaming bundle,Movie subscription bundles available to mobile data providers
+fresh-24,test,offers,trains,PhonePe,MakeMyTrip,Distribution of fares,Seeking an online booking site for discount airline tickets
+fresh-25,test,edge,reopen,Swiggy,"PhonePe,Paytm,HDFC Bank",New meal offer,Our old coupon expired but a new food delivery discount starts today
+fresh-26,test,edge,repair,Airtel,Flipkart,Electronics retail partner,After a delay our new tablet is ready for an online marketplace launch
+fresh-27,test,edge,staff,Paytm,MakeMyTrip,Hotel reservation,We need hotel bookings for employees attending our annual offsite
+fresh-28,test,edge,double,Paytm,"Airtel,HDFC Bank",Provider and bank,Our new offices need broadband and a bank that issues credit cards
+fresh-29,test,negative,dash,Flipkart,,Historical numbers,The annual sales report lists card payments as our fastest growing channel
+fresh-30,test,negative,dash,Swiggy,,Past performance,Meal deliveries doubled in June according to our latest figures
+fresh-31,test,negative,standstill,HDFC Bank,,Offer ended,The last date to apply for our electric scooter loans was Monday
+fresh-32,test,negative,standstill,Paytm,,Offer ended,We are no longer running the mobile recharge cashback campaign
+fresh-33,test,negative,standstill,Zomato,,No offer,There are no restaurant discounts this weekend
+fresh-34,test,negative,news,MakeMyTrip,,Service bulletin,Flight bookings are unavailable while we upgrade the app
+fresh-35,test,negative,news,Ather Energy,,Service bulletin,Charging points will be offline between noon and two
+fresh-36,test,negative,news,PhonePe,,Service bulletin,All UPI transfers are working normally again
+fresh-37,test,negative,events,Airtel,,Internal announcement,Our mobile network engineers celebrated their tenth anniversary
+fresh-38,test,negative,events,Swiggy,,Recruitment,We are hiring account managers for restaurant partnerships
+fresh-39,test,negative,outside,Bajaj Auto,,Unrelated,A new public library opened near our factory
+fresh-40,test,negative,outside,HDFC Bank,,Unrelated,A local theatre is putting on a play about a bank robbery

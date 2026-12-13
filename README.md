@@ -1,8 +1,23 @@
-# QuickCommAI · Phase 11
+# QuickCommAI · Phase 12
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Publish a local post, inspect the recipients' inboxes and read
 their replies. All demo offers are simulated. External delivery is off by default.
+
+## Phase 12 · Preview higher precision routing
+
+With the database and local search models ready, run this from the project root.
+
+```powershell
+.\.venv\Scripts\python.exe preview_classifier.py --precision "Bajaj Auto" "Can a fellow scooter maker share access to its charging stations?"
+```
+
+The new classifier scores the candidates. On explicit requests, a fallback
+can retain the previous model's top choice. In this example it adds Ather
+Energy. The preview sends no alerts. On 40 fresh synthetic posts, incorrect
+recommendations dropped from 25 to 7 while correct ones rose from 41 to 42.
+See the [comparison, caveats and training instructions](benchmarks/precision.md).
+Live routing remains unchanged.
 
 ## Phase 11 · Try the trained relevance classifier
 
