@@ -2,15 +2,18 @@
 
 import json
 import os
+import re
 from pathlib import Path
 
 import psycopg
 from psycopg.rows import dict_row
 
+from app.compatibility import matching_rules
 from app.embeddings import embed
 from app.models import Agent
 
 HERE = Path(__file__).resolve().parent
+HYBRID_SQL = (HERE / "hybrid.sql").read_text(encoding="utf-8")
 PROFILE = 'company_name AS name, industry_category AS industry, description, interests, looking_for AS "lookingFor"'
 
 
@@ -61,3 +64,33 @@ def search(query):
             LIMIT %(limit)s
         """, {"vector": vector, "author": query.author_agent_id, "limit": query.limit,
               "excluded": [x.lower() for x in query.excluded_industries]}).fetchall()
+
+
+def hybrid_search(query):
+    # Build a plain list of alternative words. Punctuation in user input
+    # cannot turn this into a negative or quoted search expression.
+    words = re.findall(r"[^\W_]+", query.text.lower())
+    if not words:
+        return []
+    rules = [
+        {"industries": rule["industries"], "keywords": " OR ".join(rule["keywords"]),
+         "reason": rule["reason"]}
+        for rule in matching_rules(query.text)
+    ]
+    params = {
+        "text": query.text, "keywords": " OR ".join(words), "rules": json.dumps(rules),
+        "author": query.author_agent_id, "vector": json.dumps(embed(query.text)),
+        "excluded": [x.lower() for x in query.excluded_industries],
+    }
+    with connect() as db:
+        db.execute("SET LOCAL hnsw.iterative_scan = 'strict_order'")
+        rows = db.execute(HYBRID_SQL, params).fetchall()
+
+    # These are shortlist bonuses, not a probability or a decision to notify.
+    # Cap the word bonus so repeating terms can't overwhelm semantic matches.
+    for row in rows:
+        row["keyword_bonus"] = min(len(row["shared_terms"]), 3) * 5 / 100
+        row["business_bonus"] = 0.25 if row["business_reasons"] else 0.0
+        row["candidate_score"] = row["similarity"] + row["keyword_bonus"] + row["business_bonus"]
+    rows.sort(key=lambda row: (-row["candidate_score"], row["company_name"]))
+    return rows[:query.limit]

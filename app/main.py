@@ -16,7 +16,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="QuickCommAI", description="Phase 2 · Semantic candidate search", lifespan=lifespan)
+app = FastAPI(title="QuickCommAI", description="Phase 3 · Hybrid candidate search", lifespan=lifespan)
 
 
 def save(agent, **details):
@@ -63,3 +63,9 @@ def directory():
 def search_agents(query: Search):
     """Preview nearby profiles. This does not publish a post or send notifications."""
     return database.search(query)
+
+
+@app.post("/api/v1/agents/hybrid-search")
+def hybrid_search(query: Search):
+    """Combine semantic, keyword and business matches. Preview only, no notifications."""
+    return database.hybrid_search(query)

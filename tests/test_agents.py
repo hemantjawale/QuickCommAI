@@ -93,3 +93,84 @@ def test_delivery_offer_finds_payment_partners(api):
     query = dict(text="Diwali discounts on food delivery orders", author_agent_id=swiggy, limit=2)
     matches = api.post(SEARCH, json=query).json()
     assert {m["company_name"] for m in matches} == {"PhonePe", "Paytm"}
+
+
+HYBRID = "/api/v1/agents/hybrid-search"
+
+
+def test_hybrid_explains_new_payment_partner(api):
+    agents = api.get("/api/v1/agents").json()
+    swiggy = next(a["id"] for a in agents if a["company_name"] == "Swiggy")
+    query = dict(text="5% off all deliveries on Diwali.", author_agent_id=swiggy, limit=3)
+    baseline = api.post(SEARCH, json=query).json()
+    assert "HDFC Bank" not in {m["company_name"] for m in baseline}
+    matches = api.post(HYBRID, json=query).json()
+    assert [m["company_name"] for m in matches] == ["PhonePe", "Paytm", "HDFC Bank"]
+    bank = matches[-1]
+    assert not bank["shared_terms"]
+    assert "cashback" in bank["business_reasons"][0]
+    assert bank["candidate_score"] == pytest.approx(bank["similarity"] + 0.25)
+
+
+def test_every_path_respects_filters(api):
+    with database.connect() as db:
+        db.execute("UPDATE agents SET active = false WHERE name_key = 'paytm'")
+        author = db.execute("SELECT id FROM agents WHERE name_key = 'phonepe'").fetchone()["id"]
+    query = dict(text="Food delivery discounts", author_agent_id=str(author),
+                 excluded_industries=["Banking"], limit=50)
+    results = api.post(HYBRID, json=query).json()
+    assert len({m["id"] for m in results}) == len(results) == 7
+    assert not {"Paytm", "PhonePe", "HDFC Bank"} & {m["company_name"] for m in results}
+
+
+def test_business_rules_require_topic_action_and_capability(api):
+    profile = dict(company_name="Savings Demo", industry_category="Banking",
+                   webhook_url="https://example.org/events", interest_manifesto="Savings deposits")
+    assert api.post("/api/v1/agents/register", json=profile).status_code == 201
+
+    def partners(text):
+        rows = api.post(HYBRID, json={"text": text, "limit": 50}).json()
+        return {r["company_name"] for r in rows if r["business_reasons"]}
+
+    assert partners("Delivery delays due to rain") == set()
+    assert partners("A new sale") == set()
+    assert partners("Hotel discounts") == {"HDFC Bank", "PhonePe", "Paytm"}
+    assert partners("Electric scooter launch") == {"HDFC Bank"}
+    assert partners("Car financing") == {"Ather Energy", "Bajaj Auto"}
+
+
+def test_keyword_bonus_counts_distinct_stems(api):
+    query = {"text": "Hotels hotel hotels flights travel airline", "limit": 1}
+    match = api.post(HYBRID, json=query).json()[0]
+    assert match["company_name"] == "MakeMyTrip"
+    assert match["shared_terms"].count("hotel") == 1
+    assert match["keyword_bonus"] == pytest.approx(0.15)
+    assert match["business_bonus"] == 0
+
+
+def test_other_paths_can_recover_agents_outside_vector_top_50(api, monkeypatch):
+    # Control only the vector distances. PostgreSQL still runs the real three searches.
+    import json
+
+    near = [1.0, 0.0] + [0.0] * 382
+    farther = [0.99, 0.1] + [0.0] * 382
+    monkeypatch.setattr(database, "embed", lambda text: near)
+    with database.connect() as db:
+        db.execute("UPDATE agents SET active = false")
+        db.execute("""
+            INSERT INTO agents (company_name, name_key, industry_category, description,
+                                interests, looking_for, interest_manifesto, interest_embedding)
+            SELECT 'Demo ' || n, 'demo' || n, 'Retail', 'Clothes',
+                   '{Fashion}', '{Fashion}', 'Fashion', %s::vector
+            FROM generate_series(1, 55) n
+        """, (json.dumps(near),))
+        db.execute("""
+            UPDATE agents SET active = true, interest_embedding = %s::vector
+            WHERE name_key IN ('hdfc bank', 'zomato')
+        """, (json.dumps(farther),))
+
+    query = {"text": "5% off all deliveries", "limit": 2}
+    results = api.post(HYBRID, json=query).json()
+    assert [r["company_name"] for r in results] == ["HDFC Bank", "Zomato"]
+    assert results[0]["business_reasons"] and not results[0]["shared_terms"]
+    assert results[1]["shared_terms"] and not results[1]["business_reasons"]

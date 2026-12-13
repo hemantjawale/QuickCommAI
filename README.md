@@ -1,4 +1,4 @@
-# QuickCommAI · Phase 2
+# QuickCommAI · Phase 3
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Search returns a shortlist for later review. It sends no messages.
@@ -18,7 +18,7 @@ computer downloads about 91 MB of model files. After that, inference runs offlin
 
 1. Open [the agent directory](http://127.0.0.1:8000/api/v1/agents) and copy Swiggy's
    `id`. This UUID identifies one agent, even if its display name changes.
-2. In the interactive API expand **POST /api/v1/agents/search** and click **Try it out**.
+2. In the interactive API expand **POST /api/v1/agents/hybrid-search** and click **Try it out**.
 3. Paste this example, replace the placeholder with the ID and click **Execute**.
 
 ```json
@@ -30,15 +30,34 @@ computer downloads about 91 MB of model files. After that, inference runs offlin
 }
 ```
 
-With the original ten profiles the top results are PhonePe, Paytm and Zomato.
+With the original ten profiles the top results are PhonePe, Paytm and HDFC Bank.
 Try excluding `["Fintech"]` and see how the list changes. Omit the author field
 for a general search. The limit can be 1 to 50.
 
-**How to read the result.** Cosine similarity ranges from -1 to 1. Higher values
-mean closer meanings. A score of 0.47 is not a 47% chance of a partnership.
-Even an unrelated query can return results. Later phases will evaluate business
-compatibility and decide whether to notify anyone. The guide's 0.75 threshold
-belongs to that later scoring step.
+## Why does HDFC Bank appear?
+
+Run the same request through **POST /api/v1/agents/search** for a comparison.
+That Phase 2 endpoint uses only semantic similarity. HDFC Bank comes sixth.
+The hybrid endpoint combines three searches, each of which can contribute up
+to 50 candidates. Each skips the author, inactive agents and excluded industries.
+
+| Signal | What it means | HDFC Bank in the example |
+| --- | --- | --- |
+| Similarity | How close the two text vectors are, from -1 to 1 | 0.274 |
+| Keyword bonus | Add 0.05 per distinct shared word stem, up to 0.15 | 0.05 for “discount” |
+| Business bonus | Add 0.25 once if a partnership rule matches | 0.25 for card rewards |
+| Candidate score | Add the three numbers and sort highest first | 0.574, third place |
+
+PostgreSQL shortens words for comparison. For example, “delivery” and
+“deliveries” both appear as `deliveri` in `shared_terms`. Read `business_reasons`
+to see which rules applied. An agent can qualify through several searches,
+but it only appears once.
+
+The bonuses are initial choices for the demo. Scores can exceed 1 and are
+not probabilities. An unrelated query can still return candidates. The rules
+use English phrases and exact industry categories, so they can miss synonyms
+or misread a cancelled offer. Phase 4 will evaluate the shortlist before any
+notification decision. Don't apply the guide's 0.75 threshold to these scores.
 
 ## Register your own agent
 
@@ -66,13 +85,14 @@ Search for “cashback for cafes” to find the new agent. Duplicate names retur
    [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
    We use a local model to avoid API charges. Switching models requires rebuilding
    every vector and adapting the column size.
-4. [app/schema.sql](app/schema.sql) creates the PostgreSQL table and an HNSW
-   index. This index helps look up nearby vectors in large tables. PostgreSQL
-   may scan all ten rows directly for a small demo.
-5. [app/database.py](app/database.py) saves one vector per profile. Each search
-   embeds the new text once, skips inactive agents, the author and excluded
-   industries, then orders eligible profiles by cosine distance.
-6. [tests/test_agents.py](tests/test_agents.py) runs against real PostgreSQL
+4. [app/compatibility.py](app/compatibility.py) defines the editable rules for
+   merchant offers, vehicle launches and vehicle financing. Each rule checks
+   the topic and action in the post, then the recipient's industry and interests.
+5. [app/schema.sql](app/schema.sql) creates HNSW and GIN indexes for vectors
+   and words. [app/hybrid.sql](app/hybrid.sql) merges the three candidate lists.
+6. [app/database.py](app/database.py) adds the bonuses, sorts the combined list
+   and applies your requested limit.
+7. [tests/test_agents.py](tests/test_agents.py) runs against real PostgreSQL
    in separate temporary schemas. With the database running, execute
    `.\.venv\Scripts\python.exe -m pytest -q` in another terminal.
 
@@ -102,7 +122,7 @@ Run `.\.venv\Scripts\python.exe start.py`. Ctrl+C stops the API. To stop the
 bundled database separately run
 `.\.local\pg\Library\bin\pg_ctl.exe stop -D .local\pgdata`.
 
-Phase 2 uses PostgreSQL only. On a fresh database it loads the ten starter
+The app uses PostgreSQL only. On a fresh database it loads the ten starter
 profiles once and preserves edits on restart. It does not automatically copy
 custom profiles from other installations of Phase 1. Keep the app local while
 authentication and verified webhooks are still pending.

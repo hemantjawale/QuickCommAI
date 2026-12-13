@@ -18,3 +18,7 @@ CREATE TABLE IF NOT EXISTS agents (
 -- HNSW helps PostgreSQL find nearby vectors as the table grows.
 CREATE INDEX IF NOT EXISTS agents_cosine_idx ON agents
     USING hnsw (interest_embedding vector_cosine_ops) WHERE active;
+
+-- PostgreSQL searches the words in each profile without scanning every row.
+CREATE INDEX IF NOT EXISTS agents_words_idx ON agents
+    USING gin (to_tsvector('english', interest_manifesto)) WHERE active;
