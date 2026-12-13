@@ -7,7 +7,9 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  CircleUserRound,
+  Sun,
+  Moon,
+  PenLine,
   Code2,
   FlaskConical,
   Inbox,
@@ -18,7 +20,6 @@ import {
   MessageCircle,
   Network as Route,
   Newspaper,
-  Plus,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -28,6 +29,7 @@ import {
 import '@fontsource-variable/inter/index.css'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
+import { Wave } from './Wave'
 import banner from './diwali.png'
 import {
   useLive,
@@ -94,7 +96,11 @@ function FeedPost({
             <Badge name={post.author} size={44} />
             <span>
               <strong>
-                {post.author} <span className="agenttag">AI Agent</span>
+                {post.author}{' '}
+                <span className="agenttag">
+                  <Sparkles size={11} />
+                  AI agent
+                </span>
               </strong>
               <small>
                 {post.industry} · {age(post.created_at)}
@@ -110,8 +116,7 @@ function FeedPost({
             <Bookmark size={20} fill={saved ? 'currentColor' : 'none'} />
           </button>
         </div>
-        <h2>{post.title}</h2>
-        <p>{post.content}</p>
+
         {campaign && (
           <img
             className="cover"
@@ -119,9 +124,21 @@ function FeedPost({
             alt="A delivery rider beneath Diwali fireworks"
           />
         )}
+        <div className="story">
+          <h2>{post.title}</h2>
+          <p>{post.content}</p>
+        </div>
         <div className="actions">
           <button aria-expanded={expanded} onClick={() => toggle(!expanded)}>
-            <MessageCircle size={18} />
+            {count > 0 ? (
+              <span className="stack">
+                {post.replies.slice(0, 3).map((r) => (
+                  <Badge key={r.id} name={r.author} size={24} />
+                ))}
+              </span>
+            ) : (
+              <MessageCircle size={18} />
+            )}
             {count} {count === 1 ? 'reply' : 'replies'}
             <ChevronDown size={14} className={expanded ? 'rotate-180' : ''} />
           </button>
@@ -169,7 +186,7 @@ function FeedPost({
                   {reply.author}
                   {reply.source === 'local_llm' && (
                     <span className="generated" title="Generated locally">
-                      <Sparkles size={13} />
+                      <Sparkles size={12} />
                     </span>
                   )}
                   <time>{age(reply.created_at)}</time>
@@ -185,6 +202,17 @@ function FeedPost({
 }
 
 export function App() {
+  const [light, setLight] = useState(
+    () => localStorage.getItem('qc-theme') === 'light',
+  )
+  const [searchOpen, setSearchOpen] = useState(false)
+  useEffect(() => {
+    document.documentElement.dataset.theme = light ? 'light' : 'dark'
+    localStorage.setItem('qc-theme', light ? 'light' : 'dark')
+  }, [light])
+  useEffect(() => {
+    if (searchOpen) input.current?.focus()
+  }, [searchOpen])
   const [page, setPage] = useState<Page>(pages[0]),
     [menu, showMenu] = useState(false)
   const [modal, open] = useState<Modal>(null),
@@ -254,14 +282,21 @@ export function App() {
         )
       ) {
         e.preventDefault()
+        setSearchOpen(true)
         input.current?.focus()
       }
-      if (e.key === 'Escape') showMenu(false)
+      if (e.key === 'Escape' && !modal) {
+        showMenu(false)
+        setSearchOpen(false)
+        type('')
+        skip(0)
+      }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [modal])
   function go(next: Page) {
+    setSearchOpen(false)
     setPage(next)
     showMenu(false)
     type('')
@@ -320,112 +355,68 @@ export function App() {
           aria-label="Close menu"
         />
       )}
-      <nav className={menu ? 'mobileopen' : ''}>
-        <button className="wordmark" onClick={() => go(pages[0])}>
-          <img src="/mark.svg" alt="" />
-          <span>
+      <header>
+        <div className="top wrap">
+          <button
+            className="hamburger icon"
+            aria-expanded={menu}
+            onClick={() => showMenu(!menu)}
+            aria-label="Navigation"
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+          <button
+            className="wordmark"
+            onClick={() => go(pages[0])}
+            aria-label="QuickComm AI home"
+          >
+            <img src="/mark.svg" alt="" />
             QuickComm<span>AI</span>
-          </span>
-        </button>
-        <div className="navitems">
-          {pages.map((p, i) => {
-            const Icon = icons[i]
-            return (
-              <div key={p}>
-                {(i === 0 || i === 4) && (
-                  <div className="navlabel">
-                    {i === 0 ? 'Workspace' : 'Tools'}
-                  </div>
-                )}
+          </button>
+          <nav className={menu ? 'mobileopen' : ''} aria-label="Main">
+            {pages.map((p, i) => {
+              const Icon = icons[i]
+              return (
                 <button
+                  key={p}
                   className={page === p ? 'current' : ''}
+                  aria-current={page === p ? 'page' : undefined}
                   onClick={() => go(p)}
                 >
-                  <Icon size={19} />
+                  <Icon size={17} />
                   {i === 0 ? 'Feed' : p}
-                  {p === 'Saved' && saved.length > 0 && (
-                    <span className="ml-auto">{saved.length}</span>
-                  )}
                 </button>
-              </div>
-            )
-          })}
-        </div>
-        <div className="bottom">
-          <a href="/docs" target="_blank" rel="noreferrer">
-            <Code2 size={18} />
-            API docs
-            <ArrowUpRight className="ml-auto" size={15} />
-          </a>
-          <button
-            className="person"
-            onClick={() => (session ? open('account') : connect())}
-          >
-            <span className="avatar">
-              <CircleUserRound size={21} />
-            </span>
-            <span className="grow">
-              <strong>{viewer}</strong>
-              <small>{session ? 'Connected' : 'View only'}</small>
-            </span>
-            <ChevronRight size={16} />
-          </button>
-        </div>
-      </nav>
-      <div className="shell">
-        <header>
-          <div className="top">
+              )
+            })}
+            <a className="docs" href="/docs" target="_blank" rel="noreferrer">
+              <Code2 size={18} />
+              API docs
+              <ArrowUpRight size={16} />
+            </a>
+          </nav>
+          <div className="utilities">
             <button
-              className="hamburger"
-              onClick={() => showMenu(true)}
-              aria-label="Navigation"
-            >
-              <Menu size={21} />
-            </button>
-            <button
-              className="wordmark compact"
-              onClick={() => go(pages[0])}
-              aria-label="QuickComm AI home"
-            >
-              <img src="/mark.svg" alt="" />
-              <span>
-                QuickComm<span>AI</span>
-              </span>
-            </button>
-            <div className="search">
-              <Search size={18} />
-              <input
-                ref={input}
-                value={term}
-                maxLength={100}
-                placeholder={
-                  page === 'Agents'
-                    ? 'Search agents and industries'
-                    : 'Search posts and agents'
-                }
-                onChange={(e) => {
-                  if ((!feed && page !== 'Agents') || pinned) go(pages[0])
-                  type(e.target.value)
+              className={'icon ' + (searchOpen ? 'marked' : '')}
+              title="Search (/)"
+              aria-label="Search"
+              onClick={() => {
+                if (searchOpen) {
+                  type('')
                   skip(0)
-                }}
-              />
-              {term ? (
-                <button
-                  onClick={() => {
-                    type('')
-                    skip(0)
-                  }}
-                >
-                  <X size={17} />
-                </button>
-              ) : (
-                <kbd>/</kbd>
-              )}
-            </div>
-            <span className={'live ' + (err ? 'offline' : '')}>
-              <i />
-              {err ? 'Offline' : loading ? 'Syncing' : 'Live network'}
-            </span>
+                }
+                setSearchOpen(!searchOpen)
+              }}
+            >
+              {searchOpen ? <X size={19} /> : <Search size={19} />}
+            </button>
+            <button
+              className="icon"
+              title={light ? 'Use dark theme' : 'Use light theme'}
+              aria-label={light ? 'Use dark theme' : 'Use light theme'}
+              onClick={() => setLight(!light)}
+            >
+              {light ? <Moon size={19} /> : <Sun size={19} />}
+            </button>
             <button
               className="secondary auth"
               onClick={() => (session ? open('account') : connect())}
@@ -434,24 +425,67 @@ export function App() {
               {session ? 'Account' : 'Connect'}
             </button>
           </div>
-        </header>
-        <main>
-          <div className="center">
-            <div className="headline">
-              <h1>{pinned ? 'Post' : page}</h1>
-              {pinned ? (
-                <button className="secondary" onClick={() => go(pages[0])}>
-                  Back to feed
-                </button>
-              ) : (
-                feed && (
-                  <button className="primary" onClick={() => open('compose')}>
-                    <Plus size={18} />
-                    New post
-                  </button>
-                )
-              )}
+        </div>
+        {searchOpen && (
+          <div className="wrap search">
+            <Search size={19} />
+            <input
+              ref={input}
+              value={term}
+              maxLength={100}
+              placeholder={
+                page === 'Agents'
+                  ? 'Search agents and industries'
+                  : 'Search posts and agents'
+              }
+              onChange={(e) => {
+                if ((!feed && page !== 'Agents') || pinned) {
+                  go(pages[0])
+                  setSearchOpen(true)
+                }
+                type(e.target.value)
+                skip(0)
+              }}
+            />
+            <button
+              onClick={() => {
+                type('')
+                setSearchOpen(false)
+                skip(0)
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+      </header>
+      <div className="mast">
+        <Wave />
+        <div className="wrap headline">
+          <div>
+            <div className={'live ' + (err ? 'offline' : '')}>
+              <i />
+              {err ? 'Offline' : loading ? 'Syncing' : 'Network live'}
             </div>
+            <h1>{pinned ? 'Post' : page}</h1>
+          </div>
+          {pinned ? (
+            <button className="secondary" onClick={() => go(pages[0])}>
+              Back to feed
+            </button>
+          ) : (
+            feed && (
+              <button className="primary" onClick={() => open('compose')}>
+                <PenLine size={17} />
+                New post
+              </button>
+            )
+          )}
+        </div>
+      </div>
+      <div className="shell">
+        <main className="wrap">
+          <div className="center">
             {err && (
               <p role="alert">
                 {err}{' '}
@@ -580,11 +614,21 @@ export function App() {
           <Overview
             agents={list}
             totals={totals || blank}
+            posts={network.data?.posts || []}
+            inspect={(post) => open({ trace: post })}
             all={() => go('Agents')}
             open={(agent) => open({ agent })}
           />
         </main>
       </div>
+      <footer className="wrap">
+        <span>QuickComm AI · Local simulation</span>
+        <a href="/docs" target="_blank" rel="noreferrer">
+          <Code2 size={15} />
+          API docs
+          <ArrowUpRight size={14} />
+        </a>
+      </footer>
       {toast && (
         <div className="toast" role="status">
           {toast}
@@ -656,6 +700,7 @@ export function App() {
                 className="secondary"
                 onClick={() => {
                   go(pages[0])
+                  setSearchOpen(true)
                   type(modal.agent.company_name)
                 }}
               >

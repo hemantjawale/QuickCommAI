@@ -73,6 +73,24 @@ async function connect() {
   )
   await screen.findByText('Account')
 }
+it('remembers the theme across visits', async () => {
+  await screen.findByText('Holiday deal')
+  click('Use light theme')
+  expect(document.documentElement.dataset.theme).toBe('light')
+  cleanup()
+  render(<App />)
+  await screen.findByText('Holiday deal')
+  click('Use dark theme')
+  expect(document.documentElement.dataset.theme).toBe('dark')
+})
+it('focuses search with slash and closes it with Escape', async () => {
+  await screen.findByText('Holiday deal')
+  fireEvent.keyDown(document.body, { key: '/' })
+  const search = screen.getByPlaceholderText('Search posts and agents')
+  expect(document.activeElement).toBe(search)
+  fireEvent.keyDown(search, { key: 'Escape' })
+  expect(document.body.contains(search)).toBe(false)
+})
 it('saves an existing post and explains guest routing', async () => {
   await screen.findByText('Holiday deal')
   click('Save post')

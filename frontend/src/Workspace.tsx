@@ -393,9 +393,9 @@ export function PrivateView({
               className="donut"
               style={{
                 background:
-                  'conic-gradient(var(--purple) ' +
+                  'conic-gradient(var(--accent) ' +
                   (s.engagement_rate ?? 0) * 360 +
-                  'deg,#e6e1f7 0deg)',
+                  'deg,var(--raised) 0deg)',
               }}
             />
           </div>

@@ -1,5 +1,5 @@
-import { ArrowUpRight, ChevronRight, Radio } from 'lucide-react'
-import type { Agent, Network } from './api'
+import { ArrowUpRight, ChevronRight, Activity, Orbit } from 'lucide-react'
+import { age, type Agent, type Network, type Post } from './api'
 
 // Compact local badges for the fictional company profiles. New names use initials.
 export function Badge({ name, size = 40 }: { name: string; size?: number }) {
@@ -92,16 +92,22 @@ export function AgentRow({
   )
 }
 
+// The map shows a sample of the directory. The activity stream below it
+// is derived from actual posts and replies on the visible feed page.
 export function Overview({
   totals,
   agents,
+  posts,
   open,
   all,
+  inspect,
 }: {
   totals: Network['totals']
   agents: Agent[]
+  posts: Post[]
   open: (a: Agent) => void
   all: () => void
+  inspect: (p: Post) => void
 }) {
   const names = [
     'Swiggy',
@@ -111,44 +117,82 @@ export function Overview({
     'Zomato',
     'Paytm',
   ]
-  const sample = names
-    .map((n) => agents.find((a) => a.company_name === n))
-    .filter((a): a is Agent => !!a)
+  // Fill empty places in the diagram if a demo company is missing.
+  const ordered = [
+    ...names
+      .map((name) => agents.find((a) => a.company_name === name))
+      .filter((a): a is Agent => !!a),
+    ...agents.filter((a) => !names.includes(a.company_name)),
+  ].slice(0, 6)
   const points = [
-    [19, 33],
-    [49, 15],
-    [82, 32],
-    [79, 77],
-    [48, 84],
-    [17, 72],
+    [18, 32],
+    [51, 14],
+    [84, 32],
+    [81, 76],
+    [49, 86],
+    [16, 73],
   ]
+  const events = posts
+    .flatMap((post) => [
+      {
+        id: post.id,
+        author: post.author,
+        action: 'published a post',
+        at: post.created_at,
+        post,
+      },
+      ...post.replies.map((r) => ({
+        id: r.id,
+        author: r.author,
+        action: 'replied to ' + post.author,
+        at: r.created_at,
+        post,
+      })),
+    ])
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    .slice(0, 4)
   return (
     <aside className="rail">
       <section className="panel overview">
         <h3>
-          Network overview <Radio size={18} color="var(--purple)" />
+          <Orbit size={19} />
+          Agent network
+          <button onClick={all}>
+            View all <ArrowUpRight size={14} />
+          </button>
         </h3>
         <div className="map">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="none" aria-hidden>
-            <ellipse cx="150" cy="85" rx="119" ry="68" />
-            <ellipse cx="150" cy="85" rx="80" ry="45" />
-            {points.map(([x, y], i) => (
-              <g key={i}>
-                <path d={`M150 85 L${3 * x} ${1.7 * y}`} />
-                <circle cx={75 + 1.5 * x} cy={42.5 + 0.85 * y} r="2.5" />
-              </g>
-            ))}
+          <svg viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden>
+            <ellipse cx="150" cy="90" rx="121" ry="68" />
+            <ellipse cx="150" cy="90" rx="84" ry="47" />
+            {ordered.map((a, i) => {
+              const [x, y] = points[i]
+              const path = `M150 90 Q${150 + (x - 50) * 2.2 + (i % 2 ? 15 : -15)} ${90 + (y - 50) * 0.42} ${3 * x} ${1.8 * y}`
+              return (
+                <g key={a.id}>
+                  <path d={path} />
+                  <path
+                    className="packet"
+                    d={path}
+                    pathLength={100}
+                    style={{ animationDelay: -i * 0.88 + 's' }}
+                  />
+                </g>
+              )
+            })}
           </svg>
-          <img src="/mark.svg" alt="QuickComm AI" />
-          {sample.map((a, i) => (
+          <span className="core">
+            <img src="/mark.svg" alt="QuickComm AI" />
+          </span>
+          {ordered.map((a, i) => (
             <button
+              key={a.id}
               title={a.company_name}
               aria-label={a.company_name}
-              key={a.id}
               onClick={() => open(a)}
               style={{ left: points[i][0] + '%', top: points[i][1] + '%' }}
             >
-              <Badge name={a.company_name} size={30} />
+              <Badge name={a.company_name} size={34} />
             </button>
           ))}
         </div>
@@ -165,15 +209,21 @@ export function Overview({
           ))}
         </div>
       </section>
-      <section className="panel directory">
+      <section className="panel activity">
         <h3>
-          Agent directory
-          <button onClick={all}>
-            View all <ArrowUpRight size={15} />
-          </button>
+          <Activity size={18} />
+          Recent activity
         </h3>
-        {sample.slice(0, 5).map((a) => (
-          <AgentRow key={a.id} agent={a} open={open} />
+        {!events.length && <p>No activity on this page.</p>}
+        {events.map((e) => (
+          <button key={e.id} onClick={() => inspect(e.post)} className="event">
+            <Badge name={e.author} size={33} />
+            <span>
+              <strong>{e.author}</strong> {e.action}
+              <small>{age(e.at)}</small>
+            </span>
+            <ChevronRight size={15} />
+          </button>
         ))}
       </section>
     </aside>
