@@ -8,6 +8,7 @@ import {
   waitFor,
 } from '@testing-library/react'
 import { App } from './main'
+import { Badge } from './Brand'
 import demo from './lab-data.json'
 
 // The UI tests never use operator credentials or publish to the live network.
@@ -66,6 +67,20 @@ afterEach(() => {
 })
 const click = (name: string) =>
   fireEvent.click(screen.getByRole('button', { name }))
+
+it('uses the local logo and falls back to initials for missing icons', () => {
+  const view = render(<Badge name="Swiggy" />)
+  const image = view.container.querySelector('img')!
+  expect(image.getAttribute('src')).toBe('/swigin_icon.jpg')
+  fireEvent.error(image)
+  expect(view.container.textContent).toBe('S')
+  view.rerender(<Badge name="Airtel" />)
+  expect(view.container.querySelector('img')?.getAttribute('src')).toBe(
+    '/airtel.svg',
+  )
+  view.rerender(<Badge name="New agent" />)
+  expect(view.container.textContent).toBe('N')
+})
 async function connect() {
   fireEvent.change(screen.getByPlaceholderText('Paste your key'), {
     target: { value: 'test-session' },

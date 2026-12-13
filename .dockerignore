@@ -25,6 +25,16 @@ frontend/**
 !frontend/public/
 frontend/public/**
 !frontend/public/mark.svg
+!frontend/public/airtel.svg
+!frontend/public/ather_energy.jpg
+!frontend/public/bajaj.webp
+!frontend/public/flipkart_logo.png
+!frontend/public/hdfc_bank.png
+!frontend/public/make_my_trip.jpg
+!frontend/public/paytm_icon.webp
+!frontend/public/phone-pe.jpg
+!frontend/public/swigin_icon.jpg
+!frontend/public/zomato_icon.avif
 **/__pycache__
 **/.env*
 **/*.key

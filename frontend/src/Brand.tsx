@@ -1,78 +1,41 @@
+import { useState } from 'react'
 import { ArrowUpRight, ChevronRight, Activity, Orbit } from 'lucide-react'
 import { age, type Agent, type Network, type Post } from './api'
 
-// Compact local badges for the fictional company profiles. New names use initials.
+// Vite serves frontend/public at the root of the website.
+const logos = new Map([
+  ['Swiggy', 'swigin_icon.jpg'],
+  ['PhonePe', 'phone-pe.jpg'],
+  ['HDFC Bank', 'hdfc_bank.png'],
+  ['Paytm', 'paytm_icon.webp'],
+  ['Flipkart', 'flipkart_logo.png'],
+  ['Zomato', 'zomato_icon.avif'],
+  ['Airtel', 'airtel.svg'],
+  ['Ather Energy', 'ather_energy.jpg'],
+  ['Bajaj Auto', 'bajaj.webp'],
+  ['MakeMyTrip', 'make_my_trip.jpg'],
+])
+
 export function Badge({ name, size = 40 }: { name: string; size?: number }) {
-  const symbols: Record<string, [string, React.ReactNode]> = {
-    Swiggy: [
-      '#ff6816',
-      <svg viewBox="0 0 40 40">
-        <path
-          fill="white"
-          d="M29 16c-.7-6-4.4-9-9-9-6.2 0-10 4-10 10 0 4 3.7 10 10 16 2.6-2.4 5-5.1 6.6-7.9H15l-1.8-3h15.1l1.4-3.8H19.2l.2-7.1 2 5.1z"
-        />
-      </svg>,
-    ],
-    PhonePe: [
-      '#6231a5',
-      <b style={{ fontSize: '0.68em', transform: 'rotate(-9deg)' }}>पे</b>,
-    ],
-    'HDFC Bank': [
-      '#06468e',
-      <svg viewBox="0 0 40 40">
-        <path fill="#ed1b35" d="M6 6h28v28H6z" />
-        <path fill="white" d="M12 12h16v16H12zM19 6h2v28h-2zM6 19h28v2H6z" />
-        <path fill="#06468e" d="M16 16h8v8h-8z" />
-      </svg>,
-    ],
-    Paytm: [
-      '#e0f6ff',
-      <b
-        style={{ color: '#053572', fontSize: '.29em', letterSpacing: '-.07em' }}
-      >
-        pay<span style={{ color: '#00a6e4' }}>tm</span>
-      </b>,
-    ],
-    Flipkart: [
-      '#2463ec',
-      <svg viewBox="0 0 40 40">
-        <path d="M10 14h20l2 17H8z" fill="#ffe146" />
-        <path
-          d="M15 15c0-9 10-9 10 0"
-          fill="none"
-          stroke="#ffe146"
-          strokeWidth="2"
-        />
-        <path
-          d="M25 16q-6-2-7 5l-3 1v2h3l-1 6h4l1-6h3v-3h-3q0-3 3-2"
-          fill="#2463ec"
-        />
-      </svg>,
-    ],
-    Zomato: ['#e52742', <b style={{ fontStyle: 'italic' }}>z</b>],
-    Airtel: ['#ed2230', <b style={{ fontStyle: 'italic' }}>a</b>],
-    'Ather Energy': ['#232632', 'A'],
-    'Bajaj Auto': ['#1552a0', 'B'],
-    MakeMyTrip: ['#dc3744', 'M'],
-  }
-  const [color, symbol] = symbols[name] || [
-    '#6861bb',
-    name.slice(0, 1).toUpperCase(),
-  ]
+  const file = logos.get(name)
+  const [failed, setFailed] = useState<string>()
+
+  // Custom agents and unsupported image formats still get a readable initial.
   return (
     <span
       className="badge"
       aria-hidden
-      style={{ background: color, width: size, height: size, fontSize: size }}
+      style={{ width: size, height: size, fontSize: size }}
     >
-      {typeof symbol === 'string' ? (
-        <b style={{ fontSize: '.46em' }}>{symbol}</b>
+      {file && failed !== file ? (
+        <img src={'/' + file} alt="" onError={() => setFailed(file)} />
       ) : (
-        symbol
+        <b>{name.slice(0, 1).toUpperCase()}</b>
       )}
     </span>
   )
 }
+
 export function AgentRow({
   agent,
   open,
