@@ -1,41 +1,65 @@
-"""Start here to see what happens when someone calls our API."""
+"""Start here to follow an API request from validation to PostgreSQL."""
 
-import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
-from pymongo.errors import DuplicateKeyError
 
-from app.database import connect, seed_agents
-from app.models import Agent
+from app import database
+from app.embeddings import load_model
+from app.models import Agent, Registration, Search
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # MongoDB groups documents into collections, much like folders hold files.
-    # Our database is called agentsphere and its collection is called agents.
-    with connect() as client:
-        # Tests supply a separate database name to keep your profiles safe.
-        database = client[os.getenv("MONGO_DATABASE", "agentsphere")]
-        app.state.agents = database.agents
-        seed_agents(app.state.agents)
-        yield  # Serve requests until shutdown, then close the connection.
+    load_model()
+    database.initialize()
+    yield
 
 
-app = FastAPI(title="AgentSphere", description="Phase 1 · Simulated agent profiles", lifespan=lifespan)
+app = FastAPI(title="QuickCommAI", description="Phase 2 · Semantic candidate search", lifespan=lifespan)
 
 
+def save(agent, **details):
+    with database.connect() as db:
+        row = database.insert_agent(db, agent, **details)
+        if not row:
+            raise HTTPException(409, "An agent with this name already exists.")
+        return row
+
+
+# Keep the original two routes working for Phase 1 clients.
 @app.post("/agents", status_code=201)
 def register_agent(agent: Agent) -> Agent:
-    # FastAPI checks the input against the Agent model before this function runs.
-    try:
-        app.state.agents.insert_one(agent.document())
-    except DuplicateKeyError:
-        raise HTTPException(409, "An agent with this name already exists.") from None
+    save(agent)
     return agent
 
 
 @app.get("/agents")
 def list_agents() -> list[Agent]:
-    # Hide MongoDB's internal key and show the agents in a predictable order.
-    return list(app.state.agents.find({}, {"_id": 0}).sort("_id", 1))
+    with database.connect() as db:
+        return db.execute(f"SELECT {database.PROFILE} FROM agents ORDER BY name_key").fetchall()
+
+
+@app.post("/api/v1/agents/register", status_code=201)
+def register(profile: Registration):
+    # The team calls the plain-language description of desired posts a manifesto.
+    # Keep it intact for search, and show a short summary in the old profile format.
+    agent = Agent(name=profile.company_name, industry=profile.industry_category,
+                  description=profile.interest_manifesto, interests=[profile.industry_category],
+                  lookingFor=[profile.interest_manifesto[:100]])
+    return save(agent, webhook=str(profile.webhook_url), manifesto=profile.interest_manifesto)
+
+
+@app.get("/api/v1/agents")
+def directory():
+    with database.connect() as db:
+        return db.execute("""
+            SELECT id, company_name, industry_category, interest_manifesto
+            FROM agents ORDER BY name_key
+        """).fetchall()
+
+
+@app.post("/api/v1/agents/search")
+def search_agents(query: Search):
+    """Preview nearby profiles. This does not publish a post or send notifications."""
+    return database.search(query)

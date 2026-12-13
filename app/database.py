@@ -1,28 +1,63 @@
-"""Connect to the local database and add missing demo profiles."""
+"""PostgreSQL stores each profile and its searchable vector in the same row."""
 
 import json
 import os
 from pathlib import Path
 
-from pymongo import MongoClient
+import psycopg
+from psycopg.rows import dict_row
 
+from app.embeddings import embed
 from app.models import Agent
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27017")
+HERE = Path(__file__).resolve().parent
+PROFILE = 'company_name AS name, industry_category AS industry, description, interests, looking_for AS "lookingFor"'
 
 
 def connect():
-    # One client manages connections for all requests in this app.
-    return MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+    url = os.getenv("DATABASE_URL") or (HERE.parent / ".local/database.url").read_text().strip()
+    return psycopg.connect(url, row_factory=dict_row, connect_timeout=5)
 
 
-def seed_agents(collection):
-    # Read the file next to this module, even if Python runs from another folder.
-    path = Path(__file__).with_name("agents.json")
-    profiles = json.loads(path.read_text(encoding="utf-8"))
-    for profile in profiles:
-        document = Agent.model_validate(profile).document()
-        # upsert creates a missing agent. $setOnInsert preserves existing profiles.
-        collection.update_one(
-            {"_id": document["_id"]}, {"$setOnInsert": document}, upsert=True
-        )
+def insert_agent(db, agent: Agent, webhook=None, manifesto=None):
+    # Put desired opportunities first. This helps a payments agent match food offers.
+    text = manifesto or ". ".join([", ".join(agent.lookingFor),
+                                   ", ".join(agent.interests), agent.description])
+    # pgvector accepts a string like "[0.1, 0.2, ...]". Only model output goes here.
+    vector = json.dumps(embed(text))
+    return db.execute("""
+        INSERT INTO agents (company_name, name_key, industry_category, description,
+                            interests, looking_for, webhook_url, interest_manifesto, interest_embedding)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::vector)
+        ON CONFLICT (name_key) DO NOTHING
+        RETURNING id
+    """, (agent.name, agent.name.casefold(), agent.industry, agent.description,
+          agent.interests, agent.lookingFor, webhook, text, vector)).fetchone()
+
+
+def initialize():
+    with connect() as db:
+        db.execute((HERE / "schema.sql").read_text(encoding="utf-8"))
+        existing = {r["name_key"] for r in db.execute("SELECT name_key FROM agents")}
+        for item in json.loads((HERE / "agents.json").read_text(encoding="utf-8")):
+            agent = Agent.model_validate(item)
+            if agent.name.casefold() not in existing:
+                insert_agent(db, agent)
+
+
+def search(query):
+    vector = json.dumps(embed(query.text))
+    with connect() as db:
+        # <=> measures cosine distance. Smaller distances mean closer matches.
+        # Keep ORDER BY on the distance itself so PostgreSQL can use HNSW.
+        db.execute("SET LOCAL hnsw.iterative_scan = 'strict_order'")
+        return db.execute("""
+            SELECT id, company_name, industry_category,
+                   1 - (interest_embedding <=> %(vector)s::vector) AS similarity
+            FROM agents
+            WHERE active AND id IS DISTINCT FROM %(author)s::uuid
+              AND lower(industry_category) <> ALL(%(excluded)s::text[])
+            ORDER BY interest_embedding <=> %(vector)s::vector
+            LIMIT %(limit)s
+        """, {"vector": vector, "author": query.author_agent_id, "limit": query.limit,
+              "excluded": [x.lower() for x in query.excluded_industries]}).fetchall()
