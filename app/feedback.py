@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
 
 from app import database
+from app.security import Identity, require_owner
 
 router = APIRouter(prefix="/api/v1/agents", tags=["Feedback"])
 MIN_SIMILARITY = 0.65
@@ -21,8 +22,9 @@ class Rating(BaseModel):
 
 
 @router.put("/{agent_id}/notifications/{post_id}/feedback")
-def rate(agent_id: UUID, post_id: UUID, body: Rating):
+def rate(agent_id: UUID, post_id: UUID, body: Rating, identity: Identity):
     """Replace one rating. Reset restores the automatic signal, if any."""
+    require_owner(identity, agent_id)
     value = None if body.rating == "reset" else body.rating
     with database.connect() as db:
         row = db.execute("""
@@ -38,8 +40,9 @@ def rate(agent_id: UUID, post_id: UUID, body: Rating):
 
 
 @router.get("/{agent_id}/engagement")
-def engagement(agent_id: UUID):
+def engagement(agent_id: UUID, identity: Identity):
     """All-time counts. A reply and a rating can describe the same notification."""
+    require_owner(identity, agent_id)
     with database.connect() as db:
         row = db.execute("""
             SELECT a.id, a.company_name, count(r.post_id) AS notifications,

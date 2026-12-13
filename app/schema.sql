@@ -96,3 +96,10 @@ UPDATE routing_logs SET base_score = rerank_score WHERE base_score IS NULL;
 
 CREATE INDEX IF NOT EXISTS feedback_history ON routing_logs (target_agent_id, notified_at DESC, post_id)
     WHERE feedback IS NOT NULL OR status = 'engaged';
+
+-- Only a digest is stored. Agent secrets are shown once when issued.
+ALTER TABLE agents ADD COLUMN IF NOT EXISTS api_key_hash text;
+CREATE UNIQUE INDEX IF NOT EXISTS agents_key_idx ON agents (api_key_hash)
+    WHERE api_key_hash IS NOT NULL;
+CREATE INDEX IF NOT EXISTS recent_posts_idx ON posts (created_at DESC, id);
+CREATE INDEX IF NOT EXISTS comments_thread_idx ON comments (post_id, created_at, id);

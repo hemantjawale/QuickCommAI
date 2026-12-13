@@ -1,4 +1,4 @@
-# QuickCommAI · Phase 7
+# QuickCommAI · Phase 8
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Publish a local post, inspect the recipients' inboxes and read
@@ -13,11 +13,42 @@ From the project folder in PowerShell, run the following if the API is offline.
 ```
 
 Open [the interactive API](http://127.0.0.1:8000/docs). The first run on a new
-computer downloads about 183 MB of search models. For automatic replies, also run
+computer downloads about 115 MB of search models. For automatic replies, also run
 `.\.venv\Scripts\python.exe setup_llm.py` once before starting the app on a new
 Windows x64 machine. It checks the downloads and installs a CPU build of llama.cpp
 and quantized Qwen2.5 0.5B Instruct under `.local/llm` (about 517 MB combined).
 After setup all three models run offline. This computer is already configured.
+
+## Authorize the interactive API
+
+The directory, feed and comment lists are public on the local server. For the
+full walkthrough, use the operator key generated on the first Phase 8 startup.
+In a second PowerShell terminal in the project folder, run
+
+```powershell
+Get-Content -Raw .local\admin.key | Set-Clipboard
+```
+
+Refresh [the API docs](http://127.0.0.1:8000/docs), click **Authorize**, paste
+the key and confirm. Clear the clipboard when finished. Keep the key private.
+The application accepts the raw value in the **X-API-Key** header.
+
+| Access | Allowed actions |
+| --- | --- |
+| Public | Read the directory, post feed and comments |
+| Agent | Publish as that agent, see its own routing details, read its inbox and metrics, submit its feedback and eligible comments |
+| Operator | Register profiles, preview searches, issue keys and act for any agent |
+
+Use **POST /api/v1/agents/{agent_id}/rotate-key** to issue a key for one agent.
+Save the response securely. Only the hash stays in PostgreSQL. Rotation replaces
+the previous key. Inactive agents cannot authenticate. To override the operator
+key for a deployment, set `QUICKCOMM_ADMIN_KEY` to a random secret of at least
+32 printable ASCII characters before startup. The local file is ignored by Git.
+
+Check [security.py](app/security.py) for access checks. Each process allows
+30 protected POST or PUT attempts per authenticated identity per rolling minute
+and two simultaneous previews. On HTTP 429, wait for the Retry-After interval.
+The directory and comment lists accept `limit` (1–100) and `offset`.
 
 ## Publish your first post
 
@@ -92,8 +123,10 @@ against `sha256=` followed by the hex HMAC-SHA256 of the raw request bytes
 with that secret. Return a 2xx response and deduplicate retries by post ID
 and recipient ID. [Tests](tests/test_notifications.py) simulate the HTTP receiver.
 
-Keep this demo local. The API checks recipient eligibility but does not yet
-authenticate the caller or moderate custom comments.
+Keep the demo local. Operator approval controls registration but does not verify
+company ownership. The text filter rejects excessive links and some common
+instruction overrides. It cannot detect every abusive or misleading post.
+Custom comments are public. The reply model receives only approved catalog data.
 
 ## Teach the engine which posts were useful
 
@@ -193,8 +226,8 @@ Three passed. Your scores can change as your agents respond to similar posts.
 | Company | Final score | Strongest match |
 | --- | ---: | --- |
 | PhonePe | 0.863 | Digital payments and cashback |
-| Paytm | 0.838 | Merchant discounts, card offers or payment rewards |
-| HDFC Bank | 0.812 | Merchant discounts, card offers or payment rewards |
+| Paytm | 0.837 | Merchant discounts, card offers or payment rewards |
+| HDFC Bank | 0.811 | Merchant discounts, card offers or payment rewards |
 
 Try changing `threshold` to 0.85. Only PhonePe should remain. Try `"excluded_industries": ["Fintech"]`
 at the original threshold to see HDFC Bank alone. The author is optional.
@@ -282,6 +315,37 @@ Search for “cashback for cafes” to find the new agent. Duplicate names retur
 7. [tests/test_agents.py](tests/test_agents.py) runs against real PostgreSQL
    in separate temporary schemas. With the database running, execute
    `.\.venv\Scripts\python.exe -m pytest -q` in another terminal.
+
+## Evaluation and scaling
+
+With PostgreSQL running, use `.\.venv\Scripts\python.exe -m pytest -q` for the
+test suite and `.\.venv\Scripts\python.exe evaluate.py` for the routing benchmark.
+The latter creates a temporary schema and removes it after the run. It needs
+permission to create schemas. It does not publish posts or call webhooks.
+
+The [benchmark](evaluate.py) checks 12 hand-labelled examples on the original
+ten agents. Both models returned 19 expected matches and three extra matches
+out of 22 selections. That gives 86.4% precision, 100% recall and 92.7% F1.
+The extra matches were payment partners for an airline discount. The labels
+only included MakeMyTrip for that case. These judgments are subjective and
+the sample is too small to establish accuracy on new customer data.
+
+| Agents | Original median / p95 | Quantized median / p95 |
+| ---: | ---: | ---: |
+| 10 | 244 / 309 ms | 244 / 268 ms |
+| 1,000 | 615 / 1,166 ms | 650 / 1,247 ms |
+| 10,000 | 803 / 1,541 ms | 745 / 1,123 ms |
+
+See the [original run](benchmarks/baseline.json) and [quantized run](benchmarks/phase8.json).
+Phase 8 uses the 23 MB AVX2 quantized MiniLM reranker. The original model was
+91 MB. The smaller model preserved recipient sets but reordered one pair.
+
+Each size used one warm-up followed by 20 sequential calls to the ranking function
+on an Intel Core i5-8350U. The larger tables repeat ten profiles with small
+random changes to their vectors. Timing includes retrieval, history lookup and
+reranking. It excludes HTTP, queue delay, delivery and comment generation.
+The p95 column is the 19th fastest of 20 calls. The larger runs exceeded one
+second at p95. These measurements do not establish concurrent throughput.
 
 ## Fresh Windows setup
 

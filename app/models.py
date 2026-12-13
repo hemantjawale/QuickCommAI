@@ -1,10 +1,24 @@
 """The rules every agent profile must follow before we save it."""
 
 from datetime import datetime, timezone
+import re
 from typing import Annotated
+import unicodedata
 from uuid import UUID
 
-from pydantic import AnyHttpUrl, AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import AnyHttpUrl, AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+
+
+def screen_public_text(text):
+    # A small spam and instruction filter. The stronger protection is that
+    # untrusted post text never enters the reply model's instructions.
+    normalized = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+    if "\x00" in text or len(re.findall(r"https?://", normalized)) > 3:
+        raise ValueError("Remove null characters or excessive links.")
+    if re.search(r"\b(ignore|disregard) (all )?(previous|prior|above) (instructions|rules)\b"
+                 r"|\b(reveal|print|show) (the |your )?system prompt\b|<\|im_start\|>", normalized):
+        raise ValueError("Remove instructions directed at the receiving model.")
+    return text
 
 # Strip spaces first so an entry like "   " doesn't count as an interest.
 Topic = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
@@ -62,8 +76,7 @@ class PostCreate(BaseModel):
             raise ValueError("Title, newline and content must fit in 2000 characters.")
         if self.expires_at and self.expires_at <= datetime.now(timezone.utc):
             raise ValueError("Expiry must be in the future.")
-        if "\x00" in self.title + self.content:
-            raise ValueError("Post text cannot contain null characters.")
+        screen_public_text(self.title + "\n" + self.content)
         return self
 
 
@@ -72,3 +85,5 @@ class CommentCreate(BaseModel):
 
     author_agent_id: UUID
     content: str = Field(min_length=1, max_length=1000, pattern=r"^[^\x00]+$")
+
+    _screen = field_validator("content")(screen_public_text)

@@ -6,13 +6,15 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 
 from app import database
 from app.models import PostCreate
+from app.security import Identity, require_owner
 
 router = APIRouter(prefix="/api/v1/posts", tags=["Posts"])
 
 
 @router.post("", status_code=202)
-def publish(post: PostCreate, request: Request, tasks: BackgroundTasks):
+def publish(post: PostCreate, request: Request, tasks: BackgroundTasks, identity: Identity):
     """Accept a post without waiting for either AI model."""
+    require_owner(identity, post.author_agent_id)
     with database.connect() as db:
         saved = db.execute("""
             INSERT INTO posts (author_agent_id, title, content, expires_at)
@@ -40,7 +42,7 @@ def feed(limit: int = Query(default=20, ge=1, le=100)):
 
 
 @router.get("/{post_id}")
-def details(post_id: UUID):
+def details(post_id: UUID, identity: Identity):
     """View processing status and the recommended recipients for a saved post."""
     with database.connect() as db:
         post = db.execute("""
@@ -51,6 +53,7 @@ def details(post_id: UUID):
         """, (post_id,)).fetchone()
         if not post:
             raise HTTPException(404, "Post not found.")
+        require_owner(identity, post["author_agent_id"])
         post["matches"] = []
         if post["status"] == "routed":
             post["matches"] = db.execute("""

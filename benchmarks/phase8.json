@@ -1,0 +1,163 @@
+{
+  "quality": {
+    "correct": 19,
+    "returned": 22,
+    "expected": 19,
+    "precision": 0.864,
+    "recall": 1.0,
+    "f1": 0.927,
+    "cases": [
+      {
+        "post": "Diwali discounts on food delivery orders",
+        "author": "Swiggy",
+        "expected": [
+          "PhonePe",
+          "Paytm",
+          "HDFC Bank"
+        ],
+        "actual": [
+          "PhonePe",
+          "Paytm",
+          "HDFC Bank"
+        ]
+      },
+      {
+        "post": "5% off all deliveries on Diwali.",
+        "author": "Swiggy",
+        "expected": [
+          "PhonePe",
+          "Paytm",
+          "HDFC Bank"
+        ],
+        "actual": [
+          "PhonePe",
+          "Paytm",
+          "HDFC Bank"
+        ]
+      },
+      {
+        "post": "Weekend shopping sale on electronics",
+        "author": "Flipkart",
+        "expected": [
+          "PhonePe",
+          "Paytm",
+          "HDFC Bank"
+        ],
+        "actual": [
+          "HDFC Bank",
+          "Paytm",
+          "PhonePe"
+        ]
+      },
+      {
+        "post": "Hotel discounts on weekend bookings",
+        "author": "MakeMyTrip",
+        "expected": [
+          "PhonePe",
+          "Paytm",
+          "HDFC Bank"
+        ],
+        "actual": [
+          "PhonePe",
+          "HDFC Bank",
+          "Paytm"
+        ]
+      },
+      {
+        "post": "Electric scooter launch",
+        "author": "Bajaj Auto",
+        "expected": [
+          "HDFC Bank"
+        ],
+        "actual": [
+          "HDFC Bank"
+        ]
+      },
+      {
+        "post": "Car financing",
+        "author": "HDFC Bank",
+        "expected": [
+          "Bajaj Auto",
+          "Ather Energy"
+        ],
+        "actual": [
+          "Bajaj Auto",
+          "Ather Energy"
+        ]
+      },
+      {
+        "post": "Loans for electric scooters",
+        "author": "HDFC Bank",
+        "expected": [
+          "Bajaj Auto",
+          "Ather Energy"
+        ],
+        "actual": [
+          "Bajaj Auto",
+          "Ather Energy"
+        ]
+      },
+      {
+        "post": "Airline discounts on domestic flights",
+        "author": "Airtel",
+        "expected": [
+          "MakeMyTrip"
+        ],
+        "actual": [
+          "MakeMyTrip",
+          "HDFC Bank",
+          "PhonePe",
+          "Paytm"
+        ]
+      },
+      {
+        "post": "New EV charging stations for electric scooters",
+        "author": "Flipkart",
+        "expected": [
+          "Ather Energy"
+        ],
+        "actual": [
+          "Ather Energy"
+        ]
+      },
+      {
+        "post": "Delivery delays due to rain",
+        "author": "Swiggy",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "post": "Food delivery discounts cancelled",
+        "author": "Swiggy",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "post": "Lunar eclipse tonight",
+        "author": "Airtel",
+        "expected": [],
+        "actual": []
+      }
+    ]
+  },
+  "routing": {
+    "10": {
+      "runs": 20,
+      "median_ms": 243.9,
+      "p95_ms": 267.5,
+      "max_ms": 326.6
+    },
+    "1000": {
+      "runs": 20,
+      "median_ms": 650.3,
+      "p95_ms": 1247.0,
+      "max_ms": 1500.8
+    },
+    "10000": {
+      "runs": 20,
+      "median_ms": 745.4,
+      "p95_ms": 1122.5,
+      "max_ms": 1172.3
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 
 from app import database
 from app.feedback import router as feedback_routes
@@ -12,10 +12,13 @@ from app.reranker import load_reranker, rank_candidates
 from app.posts import router
 from app.notifications import ResponseWorker, router as notification_routes
 from app.worker import RoutingWorker
+from app import security
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    app.state.operator_key = security.operator_key()
+    app.state.budget = security.RequestBudget()
     load_model()
     load_reranker()
     database.initialize()
@@ -24,7 +27,10 @@ async def lifespan(app: FastAPI):
         yield
 
 
-app = FastAPI(title="QuickCommAI", description="Phase 7 · Feedback and learning", lifespan=lifespan)
+app = FastAPI(title="QuickCommAI", description="Phase 8 · Use Authorize for protected routes.", lifespan=lifespan)
+app.include_router(security.router)
+operator_only = [Depends(security.require_operator)]
+preview_access = [*operator_only, Depends(security.preview_slot)]
 app.include_router(feedback_routes)
 app.include_router(router)
 app.include_router(notification_routes)
@@ -39,19 +45,20 @@ def save(agent, **details):
 
 
 # Keep the original two routes working for Phase 1 clients.
-@app.post("/agents", status_code=201)
+@app.post("/agents", status_code=201, dependencies=operator_only)
 def register_agent(agent: Agent) -> Agent:
     save(agent)
     return agent
 
 
 @app.get("/agents")
-def list_agents() -> list[Agent]:
+def list_agents(limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0)) -> list[Agent]:
     with database.connect() as db:
-        return db.execute(f"SELECT {database.PROFILE} FROM agents ORDER BY name_key").fetchall()
+        return db.execute(f"SELECT {database.PROFILE} FROM agents ORDER BY name_key LIMIT %s OFFSET %s",
+                          (limit, offset)).fetchall()
 
 
-@app.post("/api/v1/agents/register", status_code=201)
+@app.post("/api/v1/agents/register", status_code=201, dependencies=operator_only)
 def register(profile: Registration):
     # The team calls the plain-language description of desired posts a manifesto.
     # Keep it intact for search, and show a short summary in the old profile format.
@@ -62,27 +69,27 @@ def register(profile: Registration):
 
 
 @app.get("/api/v1/agents")
-def directory():
+def directory(limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0)):
     with database.connect() as db:
         return db.execute("""
             SELECT id, company_name, industry_category, interest_manifesto
-            FROM agents ORDER BY name_key
-        """).fetchall()
+            FROM agents ORDER BY name_key LIMIT %s OFFSET %s
+        """, (limit, offset)).fetchall()
 
 
-@app.post("/api/v1/agents/search")
+@app.post("/api/v1/agents/search", dependencies=preview_access)
 def search_agents(query: Search):
     """Preview nearby profiles. This does not publish a post or send notifications."""
     return database.search(query)
 
 
-@app.post("/api/v1/agents/hybrid-search")
+@app.post("/api/v1/agents/hybrid-search", dependencies=preview_access)
 def hybrid_search(query: Search):
     """Combine semantic, keyword and business matches. Preview only, no notifications."""
     return database.hybrid_search(query)
 
 
-@app.post("/api/v1/agents/rerank")
+@app.post("/api/v1/agents/rerank", dependencies=preview_access)
 def rerank_agents(query: Rerank):
     """Preview up to five agents that pass the score threshold. No webhooks are sent."""
     return rank_candidates(query)

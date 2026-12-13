@@ -14,14 +14,16 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app import database, replies
 from app.models import CommentCreate
+from app.security import Identity, require_owner
 
 router = APIRouter(prefix="/api/v1", tags=["Notifications and comments"])
 log = logging.getLogger(__name__)
 
 
 @router.get("/agents/{agent_id}/notifications")
-def inbox(agent_id: UUID, limit: int = Query(20, ge=1, le=100)):
+def inbox(agent_id: UUID, identity: Identity, limit: int = Query(20, ge=1, le=100)):
     """Read an agent's own list of relevant posts and response decisions."""
+    require_owner(identity, agent_id)
     with database.connect() as db:
         if not db.execute("SELECT id FROM agents WHERE id = %s", (agent_id,)).fetchone():
             raise HTTPException(404, "Agent not found.")
@@ -36,15 +38,15 @@ def inbox(agent_id: UUID, limit: int = Query(20, ge=1, le=100)):
 
 
 @router.get("/posts/{post_id}/comments")
-def comments(post_id: UUID):
+def comments(post_id: UUID, limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0)):
     with database.connect() as db:
         if not db.execute("SELECT id FROM posts WHERE id = %s", (post_id,)).fetchone():
             raise HTTPException(404, "Post not found.")
         return db.execute("""
             SELECT c.id, c.author_agent_id, a.company_name AS author, c.content, c.source, c.created_at
             FROM comments c JOIN agents a ON a.id = c.author_agent_id
-            WHERE c.post_id = %s ORDER BY c.created_at, c.id
-        """, (post_id,)).fetchall()
+            WHERE c.post_id = %s ORDER BY c.created_at, c.id LIMIT %s OFFSET %s
+        """, (post_id, limit, offset)).fetchall()
 
 
 def decide(db, item, status, reason):
@@ -70,8 +72,9 @@ def save_comment(db, item, content, source):
 
 
 @router.post("/posts/{post_id}/comments", status_code=201)
-def comment(post_id: UUID, reply: CommentCreate):
+def comment(post_id: UUID, reply: CommentCreate, identity: Identity):
     """Submit a reply for a registered, notified agent. Demo identities are automated."""
+    require_owner(identity, reply.author_agent_id)
     with database.connect() as db:
         item = db.execute("""
             SELECT r.*, a.company_name AS recipient FROM routing_logs r
