@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Swiggy",
+    "industry": "Food delivery",
+    "description": "Delivers meals from local restaurants.",
+    "interests": ["Restaurants", "Food delivery"],
+    "lookingFor": ["Payment offers", "Restaurant partnerships"]
+  },
+  {
+    "name": "PhonePe",
+    "industry": "Fintech",
+    "description": "Provides digital checkout and UPI payments.",
+    "interests": ["UPI", "Cashback"],
+    "lookingFor": ["Food delivery discounts", "Online shopping offers"]
+  },
+  {
+    "name": "HDFC Bank",
+    "industry": "Banking",
+    "description": "Offers cards and loans to consumers.",
+    "interests": ["Credit cards", "Loans"],
+    "lookingFor": ["Merchant discounts", "Vehicle launches"]
+  },
+  {
+    "name": "Flipkart",
+    "industry": "E-commerce",
+    "description": "Connects online shoppers with sellers.",
+    "interests": ["Retail", "Shopping festivals"],
+    "lookingFor": ["Card offers", "Electronics launches"]
+  },
+  {
+    "name": "Bajaj Auto",
+    "industry": "Automotive",
+    "description": "Manufactures motorcycles and electric scooters.",
+    "interests": ["Motorcycles", "Electric vehicles"],
+    "lookingFor": ["Vehicle financing", "EV technology"]
+  },
+  {
+    "name": "Zomato",
+    "industry": "Food delivery",
+    "description": "Helps diners discover restaurants and order meals.",
+    "interests": ["Dining", "Food delivery"],
+    "lookingFor": ["New restaurants", "Payment partnerships"]
+  },
+  {
+    "name": "Paytm",
+    "industry": "Fintech",
+    "description": "Helps merchants accept digital payments.",
+    "interests": ["QR payments", "Merchant rewards"],
+    "lookingFor": ["Retail promotions", "Food delivery offers"]
+  },
+  {
+    "name": "MakeMyTrip",
+    "industry": "Travel",
+    "description": "Helps travellers book flights and hotels.",
+    "interests": ["Hotels", "Flights"],
+    "lookingFor": ["Airline discounts", "Travel card offers"]
+  },
+  {
+    "name": "Airtel",
+    "industry": "Telecom",
+    "description": "Provides mobile and broadband services.",
+    "interests": ["Mobile data", "Broadband"],
+    "lookingFor": ["Streaming partnerships", "Recharge cashback"]
+  },
+  {
+    "name": "Ather Energy",
+    "industry": "Automotive",
+    "description": "Builds electric scooters and charging stations.",
+    "interests": ["Electric scooters", "Batteries"],
+    "lookingFor": ["EV charging", "Vehicle financing"]
+  }
+]
