@@ -27,7 +27,8 @@ def inbox(agent_id: UUID, limit: int = Query(20, ge=1, le=100)):
             raise HTTPException(404, "Agent not found.")
         return db.execute("""
             SELECT r.post_id, a.company_name AS author, p.title, p.content, p.expires_at,
-                   r.notified_at, r.status, r.decision_reason, r.rerank_score, r.matched_on
+                   r.notified_at, r.status, r.decision_reason, r.rerank_score, r.matched_on,
+                   r.feedback, r.feedback_at, r.base_score, r.feedback_adjustment, r.feedback_samples
             FROM routing_logs r JOIN posts p ON p.id = r.post_id
             JOIN agents a ON a.id = p.author_agent_id
             WHERE r.target_agent_id = %s ORDER BY r.notified_at DESC, r.post_id LIMIT %s

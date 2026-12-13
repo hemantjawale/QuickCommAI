@@ -44,6 +44,7 @@ class Rerank(Search):
     # Score up to 50 candidates, then keep at most five for the preview.
     limit: int = Field(default=5, ge=1, le=5)
     threshold: float = Field(default=0.75, ge=0, le=1)
+    use_feedback: bool = True
 
 
 class PostCreate(BaseModel):

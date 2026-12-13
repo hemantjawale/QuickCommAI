@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 
 from app import database
+from app.feedback import router as feedback_routes
 from app.embeddings import load_model
 from app.models import Agent, Registration, Rerank, Search
 from app.reranker import load_reranker, rank_candidates
@@ -23,7 +24,8 @@ async def lifespan(app: FastAPI):
         yield
 
 
-app = FastAPI(title="QuickCommAI", description="Phase 6 · Agent inboxes and replies", lifespan=lifespan)
+app = FastAPI(title="QuickCommAI", description="Phase 7 · Feedback and learning", lifespan=lifespan)
+app.include_router(feedback_routes)
 app.include_router(router)
 app.include_router(notification_routes)
 

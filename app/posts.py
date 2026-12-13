@@ -55,7 +55,8 @@ def details(post_id: UUID):
         if post["status"] == "routed":
             post["matches"] = db.execute("""
                 SELECT r.target_agent_id, a.company_name, r.vector_score,
-                       r.rerank_score, r.matched_on, r.status, r.notified_at, r.decision_reason
+                       r.rerank_score, r.matched_on, r.status, r.notified_at, r.decision_reason,
+                       r.base_score, r.feedback_adjustment, r.feedback_samples
                 FROM routing_logs r JOIN agents a ON a.id = r.target_agent_id
                 WHERE r.post_id = %s ORDER BY r.rerank_score DESC, a.company_name
             """, (post_id,)).fetchall()

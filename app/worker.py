@@ -38,9 +38,12 @@ def route(db, post):
 
     for match in result["matches"]:
         db.execute("""
-            INSERT INTO routing_logs (post_id, target_agent_id, vector_score, rerank_score, matched_on)
-            VALUES (%s, %s, %s, %s, %s)
-        """, (post["id"], match["id"], match["similarity"], match["final_score"], match["matched_on"]))
+            INSERT INTO routing_logs (post_id, target_agent_id, vector_score, rerank_score,
+                                      matched_on, base_score, feedback_adjustment, feedback_samples)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        """, (post["id"], match["id"], match["similarity"], match["final_score"],
+              match["matched_on"], match["base_score"], match["feedback_adjustment"],
+              match["feedback_samples"]))
 
 
 def mark_expired(db, post_id):

@@ -8,10 +8,10 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
-from app import database
+from app import database, feedback
 from app.models import Search
 from app.compatibility import RULES
-from app.embeddings import download_files
+from app.embeddings import download_files, embed
 
 MODEL = Path(__file__).resolve().parents[1] / ".local" / "reranker"
 BASE = ("https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/"
@@ -53,12 +53,16 @@ def score_pairs(pairs):
 
 def rank_candidates(query, embedding=None):
     # Share one routing pipeline between the preview and the background worker.
-    shortlist = Search(**query.model_dump(exclude={"threshold", "limit"}), limit=50)
+    shortlist = Search(text=query.text, author_agent_id=query.author_agent_id,
+                       excluded_industries=query.excluded_industries, limit=50)
+    if embedding is None:
+        embedding = embed(query.text)
     candidates = database.hybrid_search(shortlist, include_profiles=True, embedding=embedding)
-    return rerank(query, candidates)
+    history = feedback.history(candidates, embedding) if query.use_feedback else {}
+    return rerank(query, candidates, history)
 
 
-def rerank(query, candidates):
+def rerank(query, candidates, history):
     # Treat explicit withdrawals conservatively until posts have expiry metadata.
     if re.search(r"\b(cancelled|canceled|expired|withdrawn|no longer available)\b",
                  query.text, re.IGNORECASE):
@@ -92,9 +96,11 @@ def rerank(query, candidates):
             partner_score = 0.75 * capability + 0.25 * context
             if partner_score > final:
                 winner, final = name, partner_score
-        if final >= query.threshold:
+        # Apply the adjustment before filtering so a close call can change.
+        scores_for_agent = feedback.personalize(final, history.get(row["id"], {}))
+        if scores_for_agent["final_score"] >= query.threshold:
             result = {k: v for k, v in row.items() if k != "interest_manifesto"}
-            result.update(final_score=final, matched_on=winner, checks=checks)
+            result.update(scores_for_agent, matched_on=winner, checks=checks)
             ranked.append(result)
 
     # Python's stable sort keeps the Phase 3 order for tied model scores.

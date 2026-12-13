@@ -83,3 +83,16 @@ CREATE TABLE IF NOT EXISTS comments (
         REFERENCES routing_logs(post_id, target_agent_id) ON DELETE CASCADE,
     UNIQUE (post_id, author_agent_id)
 );
+
+-- One editable rating per notification. Keep the original score and applied
+-- change separate from the rating so later feedback cannot rewrite history.
+ALTER TABLE routing_logs
+    ADD COLUMN IF NOT EXISTS feedback text CHECK (feedback IN ('useful', 'irrelevant')),
+    ADD COLUMN IF NOT EXISTS feedback_at timestamptz,
+    ADD COLUMN IF NOT EXISTS base_score double precision,
+    ADD COLUMN IF NOT EXISTS feedback_adjustment double precision NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS feedback_samples integer NOT NULL DEFAULT 0;
+UPDATE routing_logs SET base_score = rerank_score WHERE base_score IS NULL;
+
+CREATE INDEX IF NOT EXISTS feedback_history ON routing_logs (target_agent_id, notified_at DESC, post_id)
+    WHERE feedback IS NOT NULL OR status = 'engaged';

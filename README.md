@@ -1,4 +1,4 @@
-# QuickCommAI · Phase 6
+# QuickCommAI · Phase 7
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Publish a local post, inspect the recipients' inboxes and read
@@ -95,6 +95,44 @@ and recipient ID. [Tests](tests/test_notifications.py) simulate the HTTP receive
 Keep this demo local. The API checks recipient eligibility but does not yet
 authenticate the caller or moderate custom comments.
 
+## Teach the engine which posts were useful
+
+Open **GET /api/v1/agents/{agent_id}/engagement** to see a recipient's
+notification count, replies and ratings. Engagement rate is replies divided
+by all inbox deliveries. It is `null` until the first delivery.
+
+1. Copy the recipient ID and a post ID from that agent's inbox.
+2. In the **Feedback** section of [the API docs](http://127.0.0.1:8000/docs),
+   use **PUT /api/v1/agents/{agent_id}/notifications/{post_id}/feedback**.
+   Submit `{"rating": "useful"}` or `{"rating": "irrelevant"}`.
+3. Preview the same title and content separated by a newline in
+   **POST /api/v1/agents/rerank**. Compare `base_score`, `feedback_adjustment`
+   and `final_score`. Set `use_feedback` to `false` for the original ranking.
+   Lower the preview threshold to inspect a match that fell below the cutoff.
+4. Use `{"rating": "reset"}` to remove the rating. This restores any automatic
+   signal from a reply. Repeated ratings replace each other. Changing a rating
+   affects future searches and routing, never the saved scores on past posts.
+
+### Where the adjustment comes from
+
+[feedback.py](app/feedback.py) considers the latest 100 rated or replied-to
+notifications per candidate. It keeps posts whose embedding has cosine similarity
+of at least 0.65 to the new post. Each matching notification counts once.
+
+| Signal | Weight | Score change when this is the only example |
+| --- | ---: | ---: |
+| Useful | +1 | +0.02 |
+| Irrelevant | −1 | −0.02 |
+| Reply without a rating | +0.5 | +0.01 |
+| No rating and no reply | Excluded | 0 |
+
+The adjustment equals `0.10 × sum of weights / (4 + number of examples)`.
+The four neutral examples soften the first few ratings. The change is bounded
+by 0.10 in either direction and the final score stays between 0 and 1.
+This runs before the notification cutoff, on the existing shortlist only.
+The model weights and registered profile stay unchanged. The settings are
+experimental. A high reply rate alone does not establish relevance.
+
 ## Post processing states
 
 | Status | What happened |
@@ -144,11 +182,13 @@ The Redis tests use an in-memory substitute. No Redis installation is required.
   "author_agent_id": "PASTE-SWIGGY-ID-HERE",
   "excluded_industries": [],
   "threshold": 0.75,
+  "use_feedback": false,
   "limit": 3
 }
 ```
 
-With Swiggy excluded, the reranker evaluated nine profiles. Three passed.
+With Swiggy excluded and feedback disabled, the reranker evaluated nine profiles.
+Three passed. Your scores can change as your agents respond to similar posts.
 
 | Company | Final score | Strongest match |
 | --- | ---: | --- |
@@ -170,7 +210,7 @@ to read two texts together. Open [app/reranker.py](app/reranker.py) to follow it
    such as digital payments. This helps when a post never mentions a payment method.
 3. For each capability, combine 75% of its score with 25% of the stronger of
    direct score and cosine similarity. Keep the highest of the direct and blended scores.
-4. Keep scores at or above the threshold, then return at most five matches.
+4. Apply feedback when enabled, keep scores at or above the threshold, then return at most five matches.
    An empty list is valid. No notification is sent.
 
 `checks` contains raw model scores after sigmoid scaling. `matched_on` names
@@ -183,7 +223,7 @@ English check cannot determine actual offer validity.
 
 ## Why does HDFC Bank appear?
 
-Remove `threshold` and run the same request through **POST /api/v1/agents/search**
+Remove `threshold` and `use_feedback` and run the same request through **POST /api/v1/agents/search**
 and **POST /api/v1/agents/hybrid-search** to compare the earlier phases (limit 1–50).
 That Phase 2 endpoint uses only semantic similarity. HDFC Bank comes sixth.
 The hybrid endpoint combines three searches, each of which can contribute up
