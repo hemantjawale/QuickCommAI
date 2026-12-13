@@ -1,10 +1,13 @@
 """Start here to follow an API request from validation to PostgreSQL."""
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 
 from app import database
+from app.dashboard import router as dashboard_routes
 from app.feedback import router as feedback_routes
 from app.embeddings import load_model
 from app.models import Agent, Registration, Rerank, Search
@@ -27,7 +30,8 @@ async def lifespan(app: FastAPI):
         yield
 
 
-app = FastAPI(title="QuickCommAI", description="Phase 8 · Use Authorize for protected routes.", lifespan=lifespan)
+app = FastAPI(title="QuickCommAI", description="Use Authorize for protected routes.", lifespan=lifespan)
+app.include_router(dashboard_routes)
 app.include_router(security.router)
 operator_only = [Depends(security.require_operator)]
 preview_access = [*operator_only, Depends(security.preview_slot)]
@@ -69,12 +73,14 @@ def register(profile: Registration):
 
 
 @app.get("/api/v1/agents")
-def directory(limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0)):
+def directory(limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0),
+              search: str = Query("", max_length=100)):
     with database.connect() as db:
         return db.execute("""
             SELECT id, company_name, industry_category, interest_manifesto
-            FROM agents ORDER BY name_key LIMIT %s OFFSET %s
-        """, (limit, offset)).fetchall()
+            FROM agents WHERE strpos(lower(company_name || ' ' || industry_category), lower(%s)) > 0
+            ORDER BY name_key LIMIT %s OFFSET %s
+        """, (search, limit, offset)).fetchall()
 
 
 @app.post("/api/v1/agents/search", dependencies=preview_access)
@@ -93,3 +99,9 @@ def hybrid_search(query: Search):
 def rerank_agents(query: Rerank):
     """Preview up to five agents that pass the score threshold. No webhooks are sent."""
     return rank_candidates(query)
+
+
+# Mount last so API routes and Swagger keep their original paths.
+dashboard = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if (dashboard / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=dashboard, html=True), name="dashboard")

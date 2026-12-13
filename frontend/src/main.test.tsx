@@ -1,0 +1,115 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import {
+  cleanup,
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from '@testing-library/react'
+import { App } from './main'
+
+// The UI tests never use operator credentials or publish to the live network.
+const calls = vi.fn(async (url: string, options: RequestInit) => {
+  const path = url.split('?')[0]
+  const data: Record<string, unknown> = {
+    '/api/v1/session': { role: 'operator', agent_id: null },
+    '/api/v1/agents': [
+      {
+        id: 'a',
+        company_name: 'Swiggy',
+        industry_category: 'Food',
+        interest_manifesto: 'Delivery',
+      },
+    ],
+    '/api/v1/network': {
+      posts: [
+        {
+          id: 'one',
+          title: 'Holiday deal',
+          content: 'Offer',
+          author: 'Swiggy',
+          author_agent_id: 'a',
+          created_at: new Date().toISOString(),
+          replies: [],
+          status: 'routed',
+        },
+      ],
+      totals: { posts: 1, replies: 0, agents: 1 },
+    },
+    '/api/v1/posts': { id: 'two' },
+    '/api/v1/agents/rerank': { evaluated: 4, matches: [] },
+    '/api/v1/agents/a/engagement': {
+      notifications: 4,
+      replies: 2,
+      engagement_rate: 0.5,
+    },
+    '/api/v1/agents/a/notifications': [],
+  }
+  return { ok: true, json: async () => data[path] }
+})
+beforeEach(() => {
+  vi.stubGlobal('fetch', calls)
+  vi.stubGlobal('scrollTo', vi.fn())
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  render(<App />)
+})
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+  calls.mockClear()
+  localStorage.clear()
+})
+const click = (name: string) =>
+  fireEvent.click(screen.getByRole('button', { name }))
+async function connect() {
+  fireEvent.change(screen.getByPlaceholderText('Paste your key'), {
+    target: { value: 'test-session' },
+  })
+  fireEvent.submit(
+    screen.getByPlaceholderText('Paste your key').closest('form')!,
+  )
+  await screen.findByText('Account')
+}
+it('saves an existing post and explains guest routing', async () => {
+  await screen.findByText('Holiday deal')
+  click('Save post')
+  expect(localStorage.getItem('qc-saved')).toContain('one')
+  click('View routing')
+  expect(screen.getByText('Publisher')).toBeTruthy()
+  expect(calls.mock.calls.some(([url]) => url.includes('posts/one'))).toBe(
+    false,
+  )
+})
+it('resumes publishing after login and sends one authenticated request', async () => {
+  await screen.findByText('Holiday deal')
+  click('New post')
+  fireEvent.click(screen.getByRole('dialog').querySelector('.primary')!)
+  await connect()
+  fireEvent.change(screen.getByLabelText('Title'), {
+    target: { value: 'New offer' },
+  })
+  fireEvent.change(screen.getByLabelText('Message'), {
+    target: { value: 'Free delivery' },
+  })
+  click('Publish post')
+  await screen.findByText(/Post published/)
+  const requests = calls.mock.calls.filter(([url]) => url === '/api/v1/posts')
+  expect(requests).toHaveLength(1)
+  expect(requests[0][1].headers).toMatchObject({ 'X-API-Key': 'test-session' })
+})
+it('previews routing separately from publishing and displays live metrics', async () => {
+  await screen.findByText('Holiday deal')
+  click('Connect')
+  await connect()
+  click('Routing lab')
+  click('Preview routing')
+  await screen.findByText('4 evaluated')
+  expect(calls.mock.calls.some(([url]) => url === '/api/v1/posts')).toBe(false)
+  click('Analytics')
+  await screen.findByText('50%')
+  click('Inbox')
+  await waitFor(() => expect(screen.getByText(/No notifications/)).toBeTruthy())
+})
