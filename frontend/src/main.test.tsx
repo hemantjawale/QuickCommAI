@@ -8,6 +8,7 @@ import {
   waitFor,
 } from '@testing-library/react'
 import { App } from './main'
+import demo from './lab-data.json'
 
 // The UI tests never use operator credentials or publish to the live network.
 const calls = vi.fn(async (url: string, options: RequestInit) => {
@@ -39,6 +40,7 @@ const calls = vi.fn(async (url: string, options: RequestInit) => {
     },
     '/api/v1/posts': { id: 'two' },
     '/api/v1/agents/rerank': { evaluated: 4, matches: [] },
+    '/api/v1/agents/compare': demo.examples[0],
     '/api/v1/agents/a/engagement': {
       notifications: 4,
       replies: 2,
@@ -123,6 +125,16 @@ it('previews routing separately from publishing and displays live metrics', asyn
   click('Connect')
   await connect()
   click('Routing lab')
+  click('Custom preview')
+  click('Compare models')
+  await screen.findByText('2 of 9 selected')
+  const compare = calls.mock.calls.find(([url]) => url.endsWith('/compare'))
+  expect(compare?.[1].headers).toMatchObject({ 'X-API-Key': 'test-session' })
+  fireEvent.change(screen.getByLabelText('Message'), {
+    target: { value: 'New message' },
+  })
+  expect(screen.queryByText('2 of 9 selected')).toBeNull()
+  click('Live router')
   click('Preview routing')
   await screen.findByText('4 evaluated')
   expect(calls.mock.calls.some(([url]) => url === '/api/v1/posts')).toBe(false)
@@ -130,4 +142,25 @@ it('previews routing separately from publishing and displays live metrics', asyn
   await screen.findByText('50%')
   click('Inbox')
   await waitFor(() => expect(screen.getByText(/No notifications/)).toBeTruthy())
+})
+it('supports offline examples, threshold changes and fallback explanations', async () => {
+  await screen.findByText('Holiday deal')
+  click('Routing lab')
+  expect(screen.getByText('2 of 9 selected')).toBeTruthy()
+  const slider = screen.getByRole('slider')
+  fireEvent.change(slider, { target: { value: '100' } })
+  expect(screen.getByText('0 of 9 selected')).toBeTruthy()
+  click('EV charging')
+  expect(screen.getByText('1 of 9 selected')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: /Ather Energy/ }))
+  expect(screen.getByText('Kept by fallback')).toBeTruthy()
+  click('Reset')
+  expect(slider.getAttribute('aria-valuetext')).toBe('0.30')
+  click('Expired')
+  expect(screen.getByText(/Scoring stopped/)).toBeTruthy()
+  click('Custom preview')
+  expect(screen.getByText('Operator access required')).toBeTruthy()
+  expect(
+    calls.mock.calls.every(([, options]) => options.method === 'GET'),
+  ).toBe(true)
 })

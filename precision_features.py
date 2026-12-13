@@ -35,10 +35,11 @@ def profiles():
                                    embed(", ".join(r["lookingFor"]))) for r in data}
 
 
-def augment(text, author, candidates):
+def augment(text, author, candidates, directory=None):
     if not candidates:
         return []
-    directory = profiles()
+    if directory is None:
+        directory = profiles()
     industry = directory[author.casefold()][0]
     post = np.array(embed(text))
     hints = [int(bool(pattern.search(text))) for pattern in (REQUEST, CLOSED, STATUS)]

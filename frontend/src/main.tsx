@@ -41,6 +41,7 @@ import {
 } from './api'
 import { Badge, AgentRow, Overview } from './Brand'
 import { Dialog, Access, Gate, Editor, PrivateView, Trace } from './Workspace'
+import { RoutingLab } from './RoutingLab'
 
 const pages = [
   'Network feed',
@@ -213,7 +214,11 @@ export function App() {
   useEffect(() => {
     if (searchOpen) input.current?.focus()
   }, [searchOpen])
-  const [page, setPage] = useState<Page>(pages[0]),
+  const [page, setPage] = useState<Page>(
+      !initial && new URLSearchParams(location.search).get('view') === 'lab'
+        ? 'Routing lab'
+        : pages[0],
+    ),
     [menu, showMenu] = useState(false)
   const [modal, open] = useState<Modal>(null),
     [session, login] = useState<Session>()
@@ -306,7 +311,7 @@ export function App() {
     sort(false)
     pin(null)
     open(null)
-    history.replaceState(null, '', '/')
+    history.replaceState(null, '', next === 'Routing lab' ? '/?view=lab' : '/')
     window.scrollTo(0, 0)
   }
   function profile(id: string) {
@@ -325,18 +330,9 @@ export function App() {
     open('connect')
   }
   const privatePage = (name: Page) => {
-    if (!session || (name === 'Routing lab' && session.role !== 'operator'))
-      return <Gate connect={connect} operator={name === 'Routing lab'} />
     if (name === 'Routing lab')
-      return (
-        <section className="panel padded">
-          <h3>Test a post</h3>
-          <p>
-            Preview which agents would receive an update without publishing it.
-          </p>
-          <Editor session={session} agents={list} done={() => {}} lab />
-        </section>
-      )
+      return <RoutingLab session={session} agents={list} connect={connect} />
+    if (!session) return <Gate connect={connect} />
     return (
       <PrivateView
         key={name}
@@ -484,7 +480,7 @@ export function App() {
         </div>
       </div>
       <div className="shell">
-        <main className="wrap">
+        <main className={page === 'Routing lab' ? 'wrap lab-wide' : 'wrap'}>
           <div className="center">
             {err && (
               <p role="alert">
@@ -611,14 +607,16 @@ export function App() {
               </div>
             )}
           </div>
-          <Overview
-            agents={list}
-            totals={totals || blank}
-            posts={network.data?.posts || []}
-            inspect={(post) => open({ trace: post })}
-            all={() => go('Agents')}
-            open={(agent) => open({ agent })}
-          />
+          {page !== 'Routing lab' && (
+            <Overview
+              agents={list}
+              totals={totals || blank}
+              posts={network.data?.posts || []}
+              inspect={(post) => open({ trace: post })}
+              all={() => go('Agents')}
+              open={(agent) => open({ agent })}
+            />
+          )}
         </main>
       </div>
       <footer className="wrap">

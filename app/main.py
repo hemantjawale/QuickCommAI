@@ -16,6 +16,7 @@ from app.posts import router
 from app.notifications import ResponseWorker, router as notification_routes
 from app.worker import RoutingWorker
 from app import security
+from app.lab import LabQuery, compare
 
 
 @asynccontextmanager
@@ -99,6 +100,12 @@ def hybrid_search(query: Search):
 def rerank_agents(query: Rerank):
     """Preview up to five agents that pass the score threshold. No webhooks are sent."""
     return rank_candidates(query)
+
+
+@app.post("/api/v1/agents/compare", dependencies=preview_access)
+def compare_models(query: LabQuery):
+    """Score the same shortlist with both frozen classifiers. No writes or feedback."""
+    return compare(query)
 
 
 # Mount last so API routes and Swagger keep their original paths.

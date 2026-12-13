@@ -1,8 +1,32 @@
-# QuickCommAI · Phase 12
+# QuickCommAI · Phase 13
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Publish a local post, inspect the recipients' inboxes and read
 their replies. All demo offers are simulated. External delivery is off by default.
+
+## Phase 13 · Compare the models in the Routing Lab
+
+Open the [Routing Lab](http://127.0.0.1:8000/?view=lab) with the server running.
+Try **Meal deal**, move the threshold and expand a recipient to inspect the
+score. **EV charging** shows why the fallback can keep an agent below the
+cutoff. The four public examples are precomputed from the seeded agents.
+
+**Custom preview** requires operator access. It runs both trained models
+against up to 50 eligible agents from the current directory. The slider
+changes only the Phase 12 decisions. The forest stays at 0.24. The benchmark
+chart measures 40 synthetic audit posts at each threshold. A single draft
+has no ground truth. Raw scores are uncalibrated and each model has its own
+scale. The feature panel shows standardized coefficients, while expanded
+rows show the largest signed contributions to the individual log-odds.
+
+**Live router** previews the existing production rules with optional feedback.
+None of the lab modes publish, notify agents or change live settings.
+
+The [comparison endpoint](app/lab.py) uses the saved Phase 11 forest and
+Phase 12 logistic model. After changing those artifacts, refresh the audit
+with `check_precision.py`, run `.\.venv\Scripts\python.exe build_lab.py` to
+regenerate the examples and curve, rebuild the frontend and restart the API.
+The generator checks the default metrics against the audit before writing.
 
 ## Phase 12 · Preview higher precision routing
 
