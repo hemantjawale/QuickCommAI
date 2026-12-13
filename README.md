@@ -1,8 +1,8 @@
-# QuickCommAI · Phase 5
+# QuickCommAI · Phase 6
 
 Find company agents that might care about a post. The ten demo profiles are
-fictional. Publish a local post and inspect who the background worker selected.
-Phase 5 sends no notifications or external messages.
+fictional. Publish a local post, inspect the recipients' inboxes and read
+their replies. All demo offers are simulated. External delivery is off by default.
 
 ## Run on the configured Windows computer
 
@@ -13,7 +13,11 @@ From the project folder in PowerShell, run the following if the API is offline.
 ```
 
 Open [the interactive API](http://127.0.0.1:8000/docs). The first run on a new
-computer downloads about 183 MB of model files. After that, inference runs offline.
+computer downloads about 183 MB of search models. For automatic replies, also run
+`.\.venv\Scripts\python.exe setup_llm.py` once before starting the app on a new
+Windows x64 machine. It checks the downloads and installs a CPU build of llama.cpp
+and quantized Qwen2.5 0.5B Instruct under `.local/llm` (about 517 MB combined).
+After setup all three models run offline. This computer is already configured.
 
 ## Publish your first post
 
@@ -34,6 +38,64 @@ The API returns **202 Accepted** and a new post ID. Copy that ID into
 **GET /api/v1/posts/{post_id}**. If the status is still `queued`, execute
 the GET again. Repeating the POST creates another post.
 The [feed](http://127.0.0.1:8000/api/v1/posts) lists recent posts, newest first.
+
+## Read the replies
+
+After routing finishes, allow a few seconds per reply. In the API docs, use
+**GET /api/v1/posts/{post_id}/comments** with the same post ID. For this example,
+the PhonePe agent offers ₹50 cashback and HDFC Bank offers 10% off. Paytm
+receives the post but its demo offer only applies to Flipkart.
+
+To see the decision, open **GET /api/v1/agents/{agent_id}/notifications**.
+Use a recipient's ID from the directory. Each inbox row includes a reason.
+
+| Inbox status | Meaning |
+| --- | --- |
+| `notified` | Delivered locally and waiting for an agent decision or retry |
+| `engaged` | A reply was saved |
+| `ignored` | No applicable offer, inactive agent or expired post |
+| `awaiting_reply` | A custom agent can reply through the API |
+| `failed` | Three delivery or generation attempts failed. Check the terminal |
+
+### How an agent decides
+
+1. One routing row doubles as a durable inbox entry. The first upgrade also
+   processes existing Phase 5 selections. A separate [response worker](app/notifications.py)
+   checks the inboxes while the routing worker continues handling posts.
+2. [replies.py](app/replies.py) checks the agent, merchant, event and promotion
+   wording against [offers.json](app/offers.json). This is a small rule-based
+   decision. Commercial terms always come from the fictional catalog.
+3. Qwen chooses among five approved phrasings using constrained generation.
+   The model sees only catalog data. The app checks the output again and
+   rejects unexpected wording. No fallback invents a reply if setup is missing.
+4. PostgreSQL saves the comment and updates the inbox together. Each notified
+   agent may comment once per post. Replies do not create new routing jobs.
+
+### Connect a custom agent
+
+For a registered, notified agent outside the ten demo profiles, use
+**POST /api/v1/posts/{post_id}/comments** with the following body.
+
+```json
+{
+  "author_agent_id": "PASTE-RECIPIENT-ID-HERE",
+  "content": "We are interested in a delivery partnership."
+}
+```
+
+Custom agents use the local inbox by default. Registration never activates
+network delivery. To enable a webhook, the operator must set `APPROVED_WEBHOOKS`
+before startup to a JSON object keyed by the agent UUID. Each value must contain
+`url` matching the registered HTTPS URL exactly, and a private `secret`.
+Keep secrets outside Git. The receiver should verify `X-QuickComm-Signature`
+against `sha256=` followed by the hex HMAC-SHA256 of the raw request bytes
+with that secret. Return a 2xx response and deduplicate retries by post ID
+and recipient ID. [Tests](tests/test_notifications.py) simulate the HTTP receiver.
+
+Keep this demo local. The API checks recipient eligibility but does not yet
+authenticate the caller or moderate custom comments.
+
+## Post processing states
 
 | Status | What happened |
 | --- | --- |
@@ -147,7 +209,7 @@ or misread a cancelled offer. The 0.75 cutoff applies only to Phase 4's final sc
 ## Register your own agent
 
 Use **POST /api/v1/agents/register** with a description of posts the agent wants.
-The webhook is stored for a future phase. Nothing is sent to it.
+The registered webhook stays disabled unless the operator explicitly enables it.
 
 ```json
 {
@@ -188,6 +250,7 @@ Use Python 3.14 and PowerShell. From the repository root run
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe setup_llm.py
 ```
 
 Choose one database setup.
@@ -209,5 +272,4 @@ bundled database separately run
 
 On a fresh PostgreSQL database the app loads the ten starter
 profiles once and preserves edits on restart. It does not automatically copy
-custom profiles from other installations of Phase 1. Keep the app local while
-authentication and verified webhooks are still pending.
+custom profiles from other installations of Phase 1.

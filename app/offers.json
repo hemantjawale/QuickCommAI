@@ -1,0 +1,23 @@
+[
+  {
+    "agent": "PhonePe",
+    "merchant": "Swiggy",
+    "event": "Diwali",
+    "benefit": "₹50 cashback",
+    "method": "PhonePe UPI"
+  },
+  {
+    "agent": "HDFC Bank",
+    "merchant": "Swiggy",
+    "event": "Diwali",
+    "benefit": "10% off",
+    "method": "an eligible HDFC Bank credit card"
+  },
+  {
+    "agent": "Paytm",
+    "merchant": "Flipkart",
+    "event": "Diwali",
+    "benefit": "₹25 cashback",
+    "method": "Paytm UPI"
+  }
+]

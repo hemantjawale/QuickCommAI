@@ -39,7 +39,7 @@ def test_publish_and_route_in_background(api, offer, live_worker):
     assert post["status"] == "routed"
     assert post["evaluated"] == 9
     assert {m["company_name"] for m in post["matches"]} == {"PhonePe", "Paytm", "HDFC Bank"}
-    assert all(m["status"] == "selected" for m in post["matches"])
+    assert all(m["status"] == "notified" for m in post["matches"])
     assert api.get(POSTS).json()[0]["id"] == post["id"]
     with database.connect() as db:
         assert db.execute("SELECT vector_dims(post_embedding) AS dims FROM posts").fetchone()["dims"] == 384

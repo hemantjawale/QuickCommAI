@@ -15,6 +15,8 @@ def api(monkeypatch, request):
     # Keep tests independent of any real broker. Most tests drive the worker
     # manually so they can observe the queued state before routing begins.
     monkeypatch.delenv("REDIS_URL", raising=False)
+    monkeypatch.delenv("APPROVED_WEBHOOKS", raising=False)
+    monkeypatch.setattr("app.notifications.ResponseWorker.run", lambda self: None)
     if "live_worker" not in request.fixturenames:
         monkeypatch.setattr("app.worker.RoutingWorker.run", lambda self: None)
     schema = sql.Identifier("test_" + uuid4().hex)

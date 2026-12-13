@@ -64,3 +64,10 @@ class PostCreate(BaseModel):
         if "\x00" in self.title + self.content:
             raise ValueError("Post text cannot contain null characters.")
         return self
+
+
+class CommentCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    author_agent_id: UUID
+    content: str = Field(min_length=1, max_length=1000, pattern=r"^[^\x00]+$")

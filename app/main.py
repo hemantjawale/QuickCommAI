@@ -9,6 +9,7 @@ from app.embeddings import load_model
 from app.models import Agent, Registration, Rerank, Search
 from app.reranker import load_reranker, rank_candidates
 from app.posts import router
+from app.notifications import ResponseWorker, router as notification_routes
 from app.worker import RoutingWorker
 
 
@@ -17,13 +18,14 @@ async def lifespan(app: FastAPI):
     load_model()
     load_reranker()
     database.initialize()
-    with RoutingWorker() as worker:
+    with RoutingWorker() as worker, ResponseWorker():
         app.state.worker = worker
         yield
 
 
-app = FastAPI(title="QuickCommAI", description="Phase 5 · Post publishing and routing", lifespan=lifespan)
+app = FastAPI(title="QuickCommAI", description="Phase 6 · Agent inboxes and replies", lifespan=lifespan)
 app.include_router(router)
+app.include_router(notification_routes)
 
 
 def save(agent, **details):

@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS posts (
 CREATE INDEX IF NOT EXISTS posts_queue_idx ON posts (next_attempt_at, created_at)
     WHERE status = 'queued';
 
--- Selected means recommended, not notified. Delivery belongs to Phase 6.
+-- A routing record stores the match and the inbox delivery together.
 CREATE TABLE IF NOT EXISTS routing_logs (
     post_id uuid REFERENCES posts(id) ON DELETE CASCADE,
     target_agent_id uuid REFERENCES agents(id),
@@ -55,4 +55,31 @@ CREATE TABLE IF NOT EXISTS routing_logs (
     status text NOT NULL DEFAULT 'selected',
     created_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (post_id, target_agent_id)
+);
+
+-- One routing row is also one durable inbox item per recipient. These
+-- additions upgrade existing Phase 5 installations without deleting posts.
+ALTER TABLE routing_logs
+    ADD COLUMN IF NOT EXISTS notified_at timestamptz DEFAULT now(),
+    ADD COLUMN IF NOT EXISTS decision_reason text,
+    ADD COLUMN IF NOT EXISTS response_attempts integer NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS respond_after timestamptz NOT NULL DEFAULT now();
+ALTER TABLE routing_logs ALTER COLUMN status SET DEFAULT 'notified';
+UPDATE routing_logs SET status = 'notified' WHERE status = 'selected';
+
+CREATE INDEX IF NOT EXISTS pending_replies ON routing_logs (respond_after)
+    WHERE status = 'notified';
+CREATE INDEX IF NOT EXISTS inbox_by_agent ON routing_logs (target_agent_id, notified_at DESC);
+
+CREATE TABLE IF NOT EXISTS comments (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    post_id uuid NOT NULL,
+    author_agent_id uuid NOT NULL,
+    content text NOT NULL,
+    source text NOT NULL CHECK (source IN ('local_llm', 'agent_api')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    -- Only a recipient of this post can reply, and only once.
+    FOREIGN KEY (post_id, author_agent_id)
+        REFERENCES routing_logs(post_id, target_agent_id) ON DELETE CASCADE,
+    UNIQUE (post_id, author_agent_id)
 );
