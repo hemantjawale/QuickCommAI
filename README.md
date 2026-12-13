@@ -1,8 +1,19 @@
-# QuickCommAI · Phase 9
+# QuickCommAI · Phase 10
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Publish a local post, inspect the recipients' inboxes and read
 their replies. All demo offers are simulated. External delivery is off by default.
+
+## Phase 10 · How well does routing work?
+
+Run `.\.venv\Scripts\python.exe evaluate_relevance.py` after database and
+model setup. See the [dataset and evaluation guide](benchmarks/README.md)
+and [post-by-post results](benchmarks/predictions.csv).
+
+On 50 held-out synthetic posts, hybrid search put 56 of 65 intended recipients
+in its first three places. Only three intended recipients survived the default
+routing cutoff, all on one post. The older 12-example demo below substantially
+overstates performance on these scenarios. The live settings remain unchanged.
 
 ## Open the dashboard
 

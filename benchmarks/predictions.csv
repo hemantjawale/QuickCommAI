@@ -1,0 +1,501 @@
+id,split,variant,text,expected,actual,missed,extra,withdrawal_filter,at_dev_cutoff
+lunch-1,train,clean,Save 60 rupees on your next lunch delivery,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+lunch-1,train,typo,Save 60 rupees on your next lunch dleivery,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+lunch-2,train,clean,We're cutting delivery fees in half on office thalis,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+lunch-2,train,typo,We're cutting dleivery fees in half on office thalis,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+lunch-3,train,clean,Weekday food delivery discounts go live at noon,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank",,,False,"PhonePe,Paytm,HDFC Bank,Zomato"
+lunch-3,train,typo,Weekday food delivery dsicounts go live at noon,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,"Zomato,Paytm"
+lunch-4,train,clean,Every second biryani order ships free this Monday,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+lunch-4,train,typo,Every second briyani order ships free this Monday,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+lunch-5,train,clean,Use LUNCH for 15% off meals delivered to work,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank",,,False,"PhonePe,Paytm,HDFC Bank"
+lunch-5,train,typo,Use LUNCH for 15% off meals dleivered to work,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank",,,False,"PhonePe,Paytm,HDFC Bank"
+sweets-1,train,clean,Seeking card and UPI offers for our dessert delivery sale,"PhonePe,Paytm,HDFC Bank","PhonePe,HDFC Bank,Paytm",,,False,"PhonePe,HDFC Bank,Paytm,Flipkart,Swiggy"
+sweets-1,train,typo,Seeking card and UPI offers for our dessert dleivery sale,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,"PhonePe,Flipkart"
+sweets-2,train,clean,Cake deliveries are 20 percent cheaper through Sunday,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+sweets-2,train,typo,Cake dleiveries are 20 percent cheaper through Sunday,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+sweets-3,train,clean,Cashback partners wanted for online ice cream orders,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank",,,False,"PhonePe,Paytm,HDFC Bank,Airtel"
+sweets-3,train,typo,Csahback partners wanted for online ice cream orders,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,PhonePe
+sweets-4,train,clean,Discounts on home delivered sweets start tomorrow,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,PhonePe
+sweets-4,train,typo,Dsicounts on home delivered sweets start tomorrow,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+sweets-5,train,clean,Our bakery partners will take Rs 80 off prepaid delivery orders,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+sweets-5,train,typo,Our bakery pratners will take Rs 80 off prepaid delivery orders,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+meal-wallet-1,train,clean,UPI cashback available for food delivery platforms,"Swiggy,Zomato","Paytm,HDFC Bank","Swiggy,Zomato","HDFC Bank,Paytm",False,"Paytm,HDFC Bank,Swiggy,Zomato,Airtel"
+meal-wallet-1,train,typo,UPI cashback aavilable for food delivery platforms,"Swiggy,Zomato","Paytm,HDFC Bank","Swiggy,Zomato","HDFC Bank,Paytm",False,"Paytm,HDFC Bank,Swiggy,Zomato,Airtel"
+meal-wallet-2,train,clean,We need restaurant ordering apps for a payment pilot,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Zomato,Swiggy,Paytm"
+meal-wallet-2,train,typo,We need rsetaurant ordering apps for a payment pilot,"Swiggy,Zomato",,"Swiggy,Zomato",,False,
+meal-wallet-3,train,clean,Partner with us to give diners a refund on digital payments,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Zomato,Paytm,Swiggy"
+meal-wallet-3,train,typo,Partner with us to give diners a refund on digital pyaments,"Swiggy,Zomato",,"Swiggy,Zomato",,False,Zomato
+meal-wallet-4,train,clean,Looking for meal delivery apps to accept our wallet rewards,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Paytm,Zomato,Swiggy"
+meal-wallet-4,train,typo,Looking for meal dleivery apps to accept our wallet rewards,"Swiggy,Zomato",,"Swiggy,Zomato",,False,Paytm
+meal-wallet-5,train,clean,We can fund the first checkout on restaurant delivery apps,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Swiggy,Zomato,Paytm"
+meal-wallet-5,train,typo,We can fund the first checkout on rsetaurant delivery apps,"Swiggy,Zomato",,"Swiggy,Zomato",,False,
+midnight-1,dev,clean,Night owls get 10% off food delivery after midnight,"PhonePe,Paytm,HDFC Bank","Paytm,PhonePe,HDFC Bank",,,False,"Paytm,PhonePe,HDFC Bank"
+midnight-1,dev,typo,Night owls get 10% off food dleivery after midnight,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+midnight-2,dev,clean,Order dinner after ten and we'll waive the delivery fee,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,Zomato
+midnight-2,dev,typo,Order dinner after ten and we'll waive the dleivery fee,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+midnight-3,dev,clean,Late night snack deliveries now cost Rs 40 less,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+midnight-3,dev,typo,Late night snack dleiveries now cost Rs 40 less,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+midnight-4,dev,clean,New midnight food delivery sale needs payment partners,"PhonePe,Paytm,HDFC Bank","Paytm,PhonePe,HDFC Bank",,,False,"Paytm,PhonePe,HDFC Bank,Zomato"
+midnight-4,dev,typo,New mdinight food delivery sale needs payment partners,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank",,,False,"PhonePe,Paytm,HDFC Bank,Zomato"
+midnight-5,dev,clean,Save on pizzas delivered between eleven and two,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+midnight-5,dev,typo,Save on pizzas dleivered between eleven and two,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+group-orders-1,test,clean,Group food delivery discount for teams of six,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank",,,False,"PhonePe,Paytm,HDFC Bank,Swiggy"
+group-orders-1,test,typo,Group food dleivery discount for teams of six,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,PhonePe
+group-orders-2,test,clean,Hosting friends? Get a quarter off your party platter delivery,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+group-orders-2,test,typo,Hosting friends? Get a quarter off your party platter dleivery,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+group-orders-3,test,clean,Bulk lunch orders over 1000 rupees qualify for instant savings,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+group-orders-3,test,typo,Bulk lunch orders over 1000 rupees qaulify for instant savings,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+group-orders-4,test,clean,Split the bill and save 15% on shared meal deliveries,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,Swiggy
+group-orders-4,test,typo,Split the bill and save 15% on shared meal dleiveries,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+group-orders-5,test,clean,Card and wallet partners invited to our catering delivery promotion,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,"Paytm,Swiggy"
+group-orders-5,test,typo,Card and wallet partners invited to our catering delivery pormotion,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,Swiggy
+fashion-1,train,clean,Online shopping discounts on ethnic wear this week,"PhonePe,Paytm,HDFC Bank","PhonePe,Paytm,HDFC Bank",,,False,"PhonePe,Paytm,HDFC Bank"
+fashion-1,train,typo,Online shopping dsicounts on ethnic wear this week,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+fashion-2,train,clean,Our fashion sale is looking for payment partners,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,"Swiggy,Zomato"
+fashion-2,train,typo,Our fashion sale is looking for payment pratners,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+fashion-3,train,clean,Buy two shirts online and pay for one,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+fashion-3,train,typo,Buy two sihrts online and pay for one,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+fashion-4,train,clean,All footwear marked down for the shopping festival,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+fashion-4,train,typo,All fotowear marked down for the shopping festival,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+fashion-5,train,clean,We need bank and wallet sponsors for our denim sale,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+fashion-5,train,typo,We need bank and wallet sopnsors for our denim sale,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+debit-1,train,clean,New debit card offers for online shopping platforms,Flipkart,"Paytm,PhonePe",Flipkart,"Paytm,PhonePe",False,"Paytm,PhonePe,Flipkart"
+debit-1,train,typo,New debit card offers for online shopping paltforms,Flipkart,"Paytm,PhonePe",Flipkart,"Paytm,PhonePe",False,"Paytm,PhonePe,Flipkart"
+debit-2,train,clean,Retail marketplaces can join our debit card sale,Flipkart,"Paytm,PhonePe",Flipkart,"Paytm,PhonePe",False,"Paytm,PhonePe,Flipkart"
+debit-2,train,typo,Retail mraketplaces can join our debit card sale,Flipkart,"Paytm,PhonePe",Flipkart,"Paytm,PhonePe",False,"Paytm,PhonePe,Flipkart"
+debit-3,train,clean,Seeking ecommerce sites to display our card discounts,Flipkart,,Flipkart,,False,"MakeMyTrip,Flipkart"
+debit-3,train,typo,Seeking eocmmerce sites to display our card discounts,Flipkart,,Flipkart,,False,"MakeMyTrip,Flipkart"
+debit-4,train,clean,Our card rewards are open to online retail stores,Flipkart,Flipkart,,,False,"Flipkart,Paytm,PhonePe"
+debit-4,train,typo,Our card rweards are open to online retail stores,Flipkart,,Flipkart,,False,"Flipkart,PhonePe"
+debit-5,train,clean,We can subsidize card payments for marketplace purchases,Flipkart,,Flipkart,,False,Paytm
+debit-5,train,typo,We can subsidize card payments for mraketplace purchases,Flipkart,,Flipkart,,False,
+phones-1,train,clean,New smartphone launch needs an online retail partner,Flipkart,,Flipkart,,False,Flipkart
+phones-1,train,typo,New samrtphone launch needs an online retail partner,Flipkart,,Flipkart,,False,Flipkart
+phones-2,train,clean,Who can take preorders for our first 5G handset?,Flipkart,,Flipkart,,False,
+phones-2,train,typo,Who can take perorders for our first 5G handset?,Flipkart,,Flipkart,,False,
+phones-3,train,clean,Looking for an electronics marketplace for a phone debut,Flipkart,,Flipkart,,False,Flipkart
+phones-3,train,typo,Looking for an eelctronics marketplace for a phone debut,Flipkart,,Flipkart,,False,
+phones-4,train,clean,Our new mobile phones are ready for online distribution,Flipkart,,Flipkart,,False,
+phones-4,train,typo,Our new mobile phones are ready for online dsitribution,Flipkart,,Flipkart,,False,
+phones-5,train,clean,Handset makers seek ecommerce listings for launch day,Flipkart,,Flipkart,,False,
+phones-5,train,typo,Handset makers seek eocmmerce listings for launch day,Flipkart,,Flipkart,,False,
+appliances-1,dev,clean,Refrigerators are 30% off in our online sale,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+appliances-1,dev,typo,Rferigerators are 30% off in our online sale,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+appliances-2,dev,clean,Seeking digital payment and card partners for appliance discounts,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,"PhonePe,Paytm,HDFC Bank"
+appliances-2,dev,typo,Seeking digital payment and card partners for aplpiance discounts,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,"PhonePe,Paytm,HDFC Bank"
+appliances-3,dev,clean,Weekend retail promotion on washing machines,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,Paytm
+appliances-3,dev,typo,Weekend retail pormotion on washing machines,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+appliances-4,dev,clean,Our shoppers get instant savings on kitchen appliances,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+appliances-4,dev,typo,Our shoppers get instant savings on kitchen aplpiances,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+appliances-5,dev,clean,Home appliance clearance starts Friday with reduced prices,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+appliances-5,dev,typo,Home aplpiance clearance starts Friday with reduced prices,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",,False,
+wearables-1,test,clean,Our first fitness tracker needs an ecommerce launch partner,Flipkart,,Flipkart,,False,
+wearables-1,test,typo,Our first fitness tracker needs an eocmmerce launch partner,Flipkart,,Flipkart,,False,
+wearables-2,test,clean,New smartwatch launch for electronics retailers,Flipkart,,Flipkart,,False,Flipkart
+wearables-2,test,typo,New smartwatch launch for eelctronics retailers,Flipkart,,Flipkart,,False,Flipkart
+wearables-3,test,clean,We are looking for an online store to sell connected watches,Flipkart,,Flipkart,,False,Flipkart
+wearables-3,test,typo,We are looking for an online store to sell cnonected watches,Flipkart,,Flipkart,,False,Flipkart
+wearables-4,test,clean,Taking marketplace proposals for our new wireless earbuds,Flipkart,,Flipkart,,False,
+wearables-4,test,typo,Taking mraketplace proposals for our new wireless earbuds,Flipkart,,Flipkart,,False,
+wearables-5,test,clean,Where can we list the new range of wearable devices?,Flipkart,,Flipkart,,False,
+wearables-5,test,typo,Where can we list the new range of waerable devices?,Flipkart,,Flipkart,,False,
+motorcycles-1,train,clean,New motorcycle launch in Pune,HDFC Bank,HDFC Bank,,,False,HDFC Bank
+motorcycles-1,train,typo,New mtoorcycle launch in Pune,HDFC Bank,,HDFC Bank,,False,
+motorcycles-2,train,clean,Lending partner wanted for our upcoming touring bike,HDFC Bank,,HDFC Bank,,False,
+motorcycles-2,train,typo,Lending partner wanted for our ucpoming touring bike,HDFC Bank,,HDFC Bank,,False,
+motorcycles-3,train,clean,Our latest motorbike goes on sale in May,HDFC Bank,,HDFC Bank,,False,
+motorcycles-3,train,typo,Our latest mtoorbike goes on sale in May,HDFC Bank,,HDFC Bank,,False,
+motorcycles-4,train,clean,Vehicle financing needed at the launch of our new motorcycle,HDFC Bank,"Ather Energy,HDFC Bank",,Ather Energy,False,"Ather Energy,HDFC Bank"
+motorcycles-4,train,typo,Vehicle financing needed at the launch of our new mtoorcycle,HDFC Bank,"HDFC Bank,Ather Energy",,Ather Energy,False,"HDFC Bank,Ather Energy"
+motorcycles-5,train,clean,Can a bank support instalments on our newest bike?,HDFC Bank,,HDFC Bank,,False,
+motorcycles-5,train,typo,Can a bank support isntalments on our newest bike?,HDFC Bank,,HDFC Bank,,False,
+dealer-credit-1,train,clean,Vehicle financing for two wheeler manufacturers,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,,False,"Bajaj Auto,Ather Energy"
+dealer-credit-1,train,typo,Vehicle financing for two wheeler mnaufacturers,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,,False,"Bajaj Auto,Ather Energy"
+dealer-credit-2,train,clean,Low interest loans for electric scooter buyers,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,,False,"Bajaj Auto,Ather Energy"
+dealer-credit-2,train,typo,Low itnerest loans for electric scooter buyers,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,,False,"Bajaj Auto,Ather Energy"
+dealer-credit-3,train,clean,We are offering credit to motorcycle and scooter dealerships,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Bajaj Auto,Ather Energy"
+dealer-credit-3,train,typo,We are offering credit to motorcycle and scooter daelerships,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Bajaj Auto,Ather Energy"
+dealer-credit-4,train,clean,Electric vehicle loans with no down payment,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,,False,"Bajaj Auto,Ather Energy"
+dealer-credit-4,train,typo,Eelctric vehicle loans with no down payment,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,,False,"Bajaj Auto,Ather Energy"
+dealer-credit-5,train,clean,Two wheeler makers can integrate our new financing plan,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,Bajaj Auto
+dealer-credit-5,train,typo,Two wheeler makers can itnegrate our new financing plan,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,
+battery-1,train,clean,New battery technology for electric two wheelers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Ather Energy,Bajaj Auto"
+battery-1,train,typo,New battery tcehnology for electric two wheelers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,Ather Energy
+battery-2,train,clean,We need scooter manufacturers to test a connected battery pack,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Ather Energy,Bajaj Auto"
+battery-2,train,typo,We need scooter mnaufacturers to test a connected battery pack,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,Ather Energy
+battery-3,train,clean,Our battery health sensors are ready for electric vehicle factories,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Ather Energy,Bajaj Auto"
+battery-3,train,typo,Our battery health sensors are ready for electric vehicle fcatories,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,Ather Energy
+battery-4,train,clean,EV makers invited to pilot longer lasting batteries,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Ather Energy,Bajaj Auto"
+battery-4,train,typo,EV makers invited to pilot longer lasting btateries,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,Bajaj Auto
+battery-5,train,clean,Seeking electric scooter builders for battery safety trials,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Ather Energy,Bajaj Auto"
+battery-5,train,typo,Seeking eelctric scooter builders for battery safety trials,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,Ather Energy
+station-1,dev,clean,EV charging station operators wanted for QR checkout,Ather Energy,,Ather Energy,,False,Ather Energy
+station-1,dev,typo,EV charging station oeprators wanted for QR checkout,Ather Energy,,Ather Energy,,False,Ather Energy
+station-2,dev,clean,Who can install electric scooter chargers at our stores?,Ather Energy,,Ather Energy,,False,"Ather Energy,Bajaj Auto"
+station-2,dev,typo,Who can install eelctric scooter chargers at our stores?,Ather Energy,,Ather Energy,,False,Ather Energy
+station-3,dev,clean,We need a partner to run public EV charging points,Ather Energy,,Ather Energy,,False,Ather Energy
+station-3,dev,typo,We need a partner to run public EV cahrging points,Ather Energy,,Ather Energy,,False,
+station-4,dev,clean,Seeking charging station networks for a payments integration,Ather Energy,,Ather Energy,,False,
+station-4,dev,typo,Seeking charging station networks for a payments itnegration,Ather Energy,,Ather Energy,,False,
+station-5,dev,clean,Can a charging operator connect our kiosks to scooter chargers?,Ather Energy,,Ather Energy,,False,Ather Energy
+station-5,dev,typo,Can a cahrging operator connect our kiosks to scooter chargers?,Ather Energy,,Ather Energy,,False,Ather Energy
+lease-1,test,clean,Scooter makers can now offer lease to own plans,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Bajaj Auto,Ather Energy"
+lease-1,test,typo,Socoter makers can now offer lease to own plans,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,
+lease-2,test,clean,Monthly financing available for electric two wheelers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Bajaj Auto,Ather Energy"
+lease-2,test,typo,Monthly fniancing available for electric two wheelers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,
+lease-3,test,clean,Our leasing programme needs two wheeler manufacturers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,
+lease-3,test,typo,Our leasing programme needs two wheeler mnaufacturers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,
+lease-4,test,clean,Electric scooter dealers can use our new vehicle credit line,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Ather Energy,Bajaj Auto"
+lease-4,test,typo,Eelctric scooter dealers can use our new vehicle credit line,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Bajaj Auto,Ather Energy"
+lease-5,test,clean,We will finance scooter fleets for participating manufacturers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Bajaj Auto,Ather Energy"
+lease-5,test,typo,We will finance scooter fleets for praticipating manufacturers,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",,False,"Bajaj Auto,Ather Energy"
+airfare-1,train,clean,Airline discounts available to booking portals,MakeMyTrip,MakeMyTrip,,,False,"MakeMyTrip,HDFC Bank,PhonePe"
+airfare-1,train,typo,Airline dsicounts available to booking portals,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+airfare-2,train,clean,We need a travel app to list cheaper domestic flights,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+airfare-2,train,typo,We need a travel app to list cheaper dmoestic flights,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+airfare-3,train,clean,Airfare promotion open to online ticketing agencies,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+airfare-3,train,typo,Airfare pormotion open to online ticketing agencies,MakeMyTrip,,MakeMyTrip,,False,
+airfare-4,train,clean,Who can show our airline fares to holiday travellers?,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+airfare-4,train,typo,Who can show our airline fares to holiday tarvellers?,MakeMyTrip,,MakeMyTrip,,False,
+airfare-5,train,clean,Seeking a flight booking platform for a special fare,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+airfare-5,train,typo,Seeking a flight booking paltform for a special fare,MakeMyTrip,,MakeMyTrip,,False,
+travel-card-1,train,clean,Travel card offers for flight booking apps,MakeMyTrip,"MakeMyTrip,PhonePe,Paytm",,"Paytm,PhonePe",False,"MakeMyTrip,PhonePe,Paytm,Flipkart"
+travel-card-1,train,typo,Travel card offers for flight bokoing apps,MakeMyTrip,"PhonePe,Paytm",MakeMyTrip,"Paytm,PhonePe",False,"PhonePe,Paytm,MakeMyTrip"
+travel-card-2,train,clean,Our credit cards now include hotel booking rewards,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+travel-card-2,train,typo,Our credit cards now icnlude hotel booking rewards,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+travel-card-3,train,clean,Looking for a travel partner to distribute flight vouchers,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+travel-card-3,train,typo,Looking for a travel partner to dsitribute flight vouchers,MakeMyTrip,,MakeMyTrip,,False,
+travel-card-4,train,clean,Get card discounts on international airline bookings,MakeMyTrip,MakeMyTrip,,,False,"MakeMyTrip,PhonePe"
+travel-card-4,train,typo,Get card discounts on itnernational airline bookings,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+travel-card-5,train,clean,We need a holiday portal for our travel card launch,MakeMyTrip,,MakeMyTrip,,False,"Flipkart,MakeMyTrip"
+travel-card-5,train,typo,We need a hloiday portal for our travel card launch,MakeMyTrip,,MakeMyTrip,,False,Flipkart
+hotel-1,train,clean,Independent hotels seeking a booking partner,MakeMyTrip,,MakeMyTrip,,False,
+hotel-1,train,typo,Idnependent hotels seeking a booking partner,MakeMyTrip,,MakeMyTrip,,False,
+hotel-2,train,clean,Can a travel site list our partner guesthouses?,MakeMyTrip,,MakeMyTrip,,False,
+hotel-2,train,typo,Can a travel site list our partner geusthouses?,MakeMyTrip,,MakeMyTrip,,False,
+hotel-3,train,clean,We need a hotel reservation platform for beach resorts,MakeMyTrip,,MakeMyTrip,,False,
+hotel-3,train,typo,We need a hotel rseervation platform for beach resorts,MakeMyTrip,,MakeMyTrip,,False,
+hotel-4,train,clean,Seeking online distribution for boutique hotel rooms,MakeMyTrip,,MakeMyTrip,,False,
+hotel-4,train,typo,Seeking online dsitribution for boutique hotel rooms,MakeMyTrip,,MakeMyTrip,,False,
+hotel-5,train,clean,Our hotel members want a booking app integration,MakeMyTrip,,MakeMyTrip,,False,
+hotel-5,train,typo,Our hotel members want a booking app itnegration,MakeMyTrip,,MakeMyTrip,,False,
+holiday-1,dev,clean,Our tour operators want a holiday booking portal,MakeMyTrip,,MakeMyTrip,,False,
+holiday-1,dev,typo,Our tour oeprators want a holiday booking portal,MakeMyTrip,,MakeMyTrip,,False,
+holiday-2,dev,clean,Seeking a travel agency for flight and hotel bundles,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+holiday-2,dev,typo,Sekeing a travel agency for flight and hotel bundles,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+holiday-3,dev,clean,Who can distribute our new holiday packages online?,MakeMyTrip,,MakeMyTrip,,False,PhonePe
+holiday-3,dev,typo,Who can dsitribute our new holiday packages online?,MakeMyTrip,,MakeMyTrip,,False,
+holiday-4,dev,clean,Travel booking sites wanted for resort and airfare deals,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+holiday-4,dev,typo,Travel bokoing sites wanted for resort and airfare deals,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+holiday-5,dev,clean,We need a partner to book flights with weekend stays,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+holiday-5,dev,typo,We need a pratner to book flights with weekend stays,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+seats-1,test,clean,An airline needs a booking app for unsold seats,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+seats-1,test,typo,An ariline needs a booking app for unsold seats,MakeMyTrip,,MakeMyTrip,,False,
+seats-2,test,clean,Seeking flight ticket agents for last minute departures,MakeMyTrip,,MakeMyTrip,,False,
+seats-2,test,typo,Seeking flight ticket agents for last minute dpeartures,MakeMyTrip,,MakeMyTrip,,False,
+seats-3,test,clean,Our staff need an online portal to book domestic flights,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+seats-3,test,typo,Our staff need an online portal to book dmoestic flights,MakeMyTrip,,MakeMyTrip,,False,
+seats-4,test,clean,Can a travel partner manage airline reservations for sellers?,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+seats-4,test,typo,Can a travel partner manage airline rseervations for sellers?,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+seats-5,test,clean,Flight booking service needed for our company trips,MakeMyTrip,,MakeMyTrip,,False,MakeMyTrip
+seats-5,test,typo,Flight bokoing service needed for our company trips,MakeMyTrip,,MakeMyTrip,,False,
+recharge-1,train,clean,Recharge cashback for mobile operators,Airtel,Airtel,,,False,"Airtel,PhonePe"
+recharge-1,train,typo,Recharge cashback for mobile oeprators,Airtel,Airtel,,,False,Airtel
+recharge-2,train,clean,We need a telecom partner for prepaid top up rewards,Airtel,,Airtel,,False,
+recharge-2,train,typo,We need a tleecom partner for prepaid top up rewards,Airtel,,Airtel,,False,
+recharge-3,train,clean,Mobile data providers can offer our recharge coupons,Airtel,Airtel,,,False,Airtel
+recharge-3,train,typo,Mobile data porviders can offer our recharge coupons,Airtel,,Airtel,,False,Airtel
+recharge-4,train,clean,Cashback on prepaid mobile plans begins next week,Airtel,,Airtel,,False,"Airtel,PhonePe"
+recharge-4,train,typo,Csahback on prepaid mobile plans begins next week,Airtel,,Airtel,,False,Airtel
+recharge-5,train,clean,Seeking a carrier to pilot mobile recharge incentives,Airtel,,Airtel,,False,Airtel
+recharge-5,train,typo,Seeking a carrier to pilot mobile recharge icnentives,Airtel,,Airtel,,False,Airtel
+streaming-1,train,clean,Streaming partnership open to broadband providers,Airtel,Airtel,,,False,Airtel
+streaming-1,train,typo,Streaming pratnership open to broadband providers,Airtel,,Airtel,,False,Airtel
+streaming-2,train,clean,Our travel video channel needs a mobile data partner,Airtel,,Airtel,,False,Airtel
+streaming-2,train,typo,Our travel video cahnnel needs a mobile data partner,Airtel,,Airtel,,False,Airtel
+streaming-3,train,clean,We want an internet provider to bundle film subscriptions,Airtel,,Airtel,,False,
+streaming-3,train,typo,We want an internet provider to bundle film sbuscriptions,Airtel,,Airtel,,False,
+streaming-4,train,clean,Seeking a telecom partner for our streaming service,Airtel,,Airtel,,False,Airtel
+streaming-4,train,typo,Seeking a telecom partner for our srteaming service,Airtel,,Airtel,,False,
+streaming-5,train,clean,Can a broadband company distribute our video library?,Airtel,,Airtel,,False,Airtel
+streaming-5,train,typo,Can a broadband company dsitribute our video library?,Airtel,,Airtel,,False,
+connectivity-1,train,clean,Looking for broadband installation in restaurant kitchens,Airtel,,Airtel,,False,
+connectivity-1,train,typo,Looking for broadband isntallation in restaurant kitchens,Airtel,,Airtel,,False,
+connectivity-2,train,clean,We need mobile data plans for delivery riders,Airtel,,Airtel,,False,Airtel
+connectivity-2,train,typo,We need mobile data plans for dleivery riders,Airtel,,Airtel,,False,
+connectivity-3,train,clean,Seeking an internet provider for our dispatch centres,Airtel,,Airtel,,False,
+connectivity-3,train,typo,Seeking an itnernet provider for our dispatch centres,Airtel,,Airtel,,False,
+connectivity-4,train,clean,Which carrier can supply SIM cards for drivers?,Airtel,,Airtel,,False,
+connectivity-4,train,typo,Which crarier can supply SIM cards for drivers?,Airtel,,Airtel,,False,
+connectivity-5,train,clean,Fibre broadband required at our new warehouses,Airtel,,Airtel,,False,
+connectivity-5,train,typo,Fibre broadband required at our new wraehouses,Airtel,,Airtel,,False,
+roaming-1,dev,clean,International mobile data partner wanted,Airtel,,Airtel,,False,Airtel
+roaming-1,dev,typo,Itnernational mobile data partner wanted,Airtel,,Airtel,,False,Airtel
+roaming-2,dev,clean,Our travellers need roaming packs for Europe,Airtel,,Airtel,,False,
+roaming-2,dev,typo,Our tarvellers need roaming packs for Europe,Airtel,,Airtel,,False,
+roaming-3,dev,clean,Seeking a telecom provider for tourist SIM plans,Airtel,,Airtel,,False,
+roaming-3,dev,typo,Seeking a telecom porvider for tourist SIM plans,Airtel,,Airtel,,False,
+roaming-4,dev,clean,Who can supply mobile internet for holidaymakers abroad?,Airtel,,Airtel,,False,Airtel
+roaming-4,dev,typo,Who can supply mobile internet for hloidaymakers abroad?,Airtel,,Airtel,,False,
+roaming-5,dev,clean,We need phone service for overseas tour guides,Airtel,,Airtel,,False,
+roaming-5,dev,typo,We need phone service for oevrseas tour guides,Airtel,,Airtel,,False,
+wifi-1,test,clean,Restaurant chains need guest WiFi installations,Airtel,,Airtel,,False,
+wifi-1,test,typo,Restaurant chains need guest WiFi isntallations,Airtel,,Airtel,,False,
+wifi-2,test,clean,Broadband provider wanted for new cafes,Airtel,,Airtel,,False,Airtel
+wifi-2,test,typo,Boradband provider wanted for new cafes,Airtel,,Airtel,,False,
+wifi-3,test,clean,Can a telecom operator set up wireless internet in dining halls?,Airtel,,Airtel,,False,
+wifi-3,test,typo,Can a telecom oeprator set up wireless internet in dining halls?,Airtel,,Airtel,,False,
+wifi-4,test,clean,We are sourcing internet connections for food courts,Airtel,,Airtel,,False,
+wifi-4,test,typo,We are sourcing internet cnonections for food courts,Airtel,,Airtel,,False,
+wifi-5,test,clean,Looking for fibre plans for our network of kitchens,Airtel,,Airtel,,False,
+wifi-5,test,typo,Looking for fibre plans for our network of ktichens,Airtel,,Airtel,,False,
+restaurants-1,train,clean,New restaurants looking for food delivery partners,"Swiggy,Zomato","Zomato,Swiggy",,,False,"Zomato,Swiggy,PhonePe"
+restaurants-1,train,typo,New rsetaurants looking for food delivery partners,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Zomato,Swiggy,PhonePe"
+restaurants-2,train,clean,Our partner cafes want to list their menus on ordering apps,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Zomato,Swiggy"
+restaurants-2,train,typo,Our partner cafes want to list their menus on odrering apps,"Swiggy,Zomato",,"Swiggy,Zomato",,False,
+restaurants-3,train,clean,Seeking a restaurant discovery and delivery platform,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Zomato,Swiggy,PhonePe"
+restaurants-3,train,typo,Seeking a rsetaurant discovery and delivery platform,"Swiggy,Zomato",,"Swiggy,Zomato",,False,
+restaurants-4,train,clean,Cloud kitchens are ready to join meal delivery networks,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Zomato,Swiggy"
+restaurants-4,train,typo,Cloud ktichens are ready to join meal delivery networks,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Swiggy,Zomato"
+restaurants-5,train,clean,Who can take online food orders for our restaurant clients?,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"Zomato,Swiggy,PhonePe"
+restaurants-5,train,typo,Who can take online food orders for our rsetaurant clients?,"Swiggy,Zomato",,"Swiggy,Zomato",,False,"PhonePe,Zomato"
+upi-1,train,clean,We need a UPI checkout provider for hotel bookings,PhonePe,,PhonePe,,False,PhonePe
+upi-1,train,typo,We need a UPI cehckout provider for hotel bookings,PhonePe,,PhonePe,,False,PhonePe
+upi-2,train,clean,Looking for UPI integration in our travel app,PhonePe,,PhonePe,,False,PhonePe
+upi-2,train,typo,Looking for UPI itnegration in our travel app,PhonePe,,PhonePe,,False,PhonePe
+upi-3,train,clean,Can a UPI partner process flight payments?,PhonePe,,PhonePe,,False,PhonePe
+upi-3,train,typo,Can a UPI partner process flight pyaments?,PhonePe,,PhonePe,,False,
+upi-4,train,clean,Accepting proposals for a UPI payment gateway,PhonePe,,PhonePe,,False,PhonePe
+upi-4,train,typo,Acecpting proposals for a UPI payment gateway,PhonePe,,PhonePe,,False,PhonePe
+upi-5,train,clean,Seeking a UPI provider for ticket checkout,PhonePe,,PhonePe,,False,PhonePe
+upi-5,train,typo,Seeking a UPI porvider for ticket checkout,PhonePe,,PhonePe,,False,PhonePe
+qr-1,train,clean,Seeking a QR payment partner for dealerships,Paytm,,Paytm,,False,Paytm
+qr-1,train,typo,Seeking a QR payment partner for daelerships,Paytm,,Paytm,,False,Paytm
+qr-2,train,clean,Our showroom counters need merchant QR codes,Paytm,,Paytm,,False,Paytm
+qr-2,train,typo,Our sohwroom counters need merchant QR codes,Paytm,,Paytm,,False,Paytm
+qr-3,train,clean,Who can provide scan to pay QR signs for service centres?,Paytm,,Paytm,,False,Paytm
+qr-3,train,typo,Who can porvide scan to pay QR signs for service centres?,Paytm,,Paytm,,False,Paytm
+qr-4,train,clean,We want QR payments for spare parts shops,Paytm,,Paytm,,False,Paytm
+qr-4,train,typo,We want QR pyaments for spare parts shops,Paytm,,Paytm,,False,
+qr-5,train,clean,Merchant QR acceptance needed at bike repair outlets,Paytm,,Paytm,,False,Paytm
+qr-5,train,typo,Merchant QR acecptance needed at bike repair outlets,Paytm,,Paytm,,False,Paytm
+card-issuer-1,dev,clean,Seeking a bank to issue travel credit cards,HDFC Bank,,HDFC Bank,,False,HDFC Bank
+card-issuer-1,dev,typo,Sekeing a bank to issue travel credit cards,HDFC Bank,,HDFC Bank,,False,
+card-issuer-2,dev,clean,Our frequent flyers want a cobranded credit card,HDFC Bank,,HDFC Bank,,False,
+card-issuer-2,dev,typo,Our frequent flyers want a cboranded credit card,HDFC Bank,,HDFC Bank,,False,
+card-issuer-3,dev,clean,Looking for a card issuer to support hotel points,HDFC Bank,,HDFC Bank,,False,
+card-issuer-3,dev,typo,Lokoing for a card issuer to support hotel points,HDFC Bank,,HDFC Bank,,False,
+card-issuer-4,dev,clean,We need a banking partner for a new credit card,HDFC Bank,,HDFC Bank,,False,
+card-issuer-4,dev,typo,We need a bnaking partner for a new credit card,HDFC Bank,,HDFC Bank,,False,
+card-issuer-5,dev,clean,Calling banks interested in airline reward cards,HDFC Bank,,HDFC Bank,,False,
+card-issuer-5,dev,typo,Calling banks itnerested in airline reward cards,HDFC Bank,,HDFC Bank,,False,
+merchant-app-1,test,clean,Looking for digital wallet partners for restaurant checkout,"PhonePe,Paytm",,"Paytm,PhonePe",,False,"PhonePe,Zomato,Paytm"
+merchant-app-1,test,typo,Looking for digital wallet partners for rsetaurant checkout,"PhonePe,Paytm",,"Paytm,PhonePe",,False,PhonePe
+merchant-app-2,test,clean,Can mobile payment apps handle our online orders?,"PhonePe,Paytm",,"Paytm,PhonePe",,False,"PhonePe,Paytm"
+merchant-app-2,test,typo,Can mobile pyament apps handle our online orders?,"PhonePe,Paytm",,"Paytm,PhonePe",,False,
+merchant-app-3,test,clean,Our cafes want to accept digital payments through wallets,"PhonePe,Paytm",,"Paytm,PhonePe",,False,"Paytm,PhonePe"
+merchant-app-3,test,typo,Our cafes want to accept digital pyaments through wallets,"PhonePe,Paytm",,"Paytm,PhonePe",,False,Paytm
+merchant-app-4,test,clean,Payment apps invited to integrate with our delivery platform,"PhonePe,Paytm",,"Paytm,PhonePe",,False,"Paytm,PhonePe,Zomato"
+merchant-app-4,test,typo,Payment apps invited to itnegrate with our delivery platform,"PhonePe,Paytm",,"Paytm,PhonePe",,False,"PhonePe,Paytm"
+merchant-app-5,test,clean,We need wallet providers to process refunds on food orders,"PhonePe,Paytm",,"Paytm,PhonePe",,False,"Zomato,Paytm,PhonePe"
+merchant-app-5,test,typo,We need wallet porviders to process refunds on food orders,"PhonePe,Paytm",,"Paytm,PhonePe",,False,
+dine-data-1,train,clean,Card rewards for delivery apps plus a tender for branch broadband,"Swiggy,Zomato,Airtel",,"Airtel,Swiggy,Zomato",,False,Paytm
+dine-data-1,train,typo,Card rewards for delivery apps plus a tender for branch boradband,"Swiggy,Zomato,Airtel",,"Airtel,Swiggy,Zomato",,False,Paytm
+dine-data-2,train,clean,We need meal ordering partners for cashback and SIMs for our staff,"Swiggy,Zomato,Airtel","PhonePe,Paytm","Airtel,Swiggy,Zomato","Paytm,PhonePe",False,"PhonePe,Paytm,Zomato,Airtel,Swiggy"
+dine-data-2,train,typo,We need meal odrering partners for cashback and SIMs for our staff,"Swiggy,Zomato,Airtel","PhonePe,Paytm","Airtel,Swiggy,Zomato","Paytm,PhonePe",False,"PhonePe,Paytm,Airtel,Zomato,Swiggy"
+dine-data-3,train,clean,Seeking food delivery partners for payment offers and a telecom provider,"Swiggy,Zomato,Airtel","PhonePe,Paytm,Swiggy","Airtel,Zomato","Paytm,PhonePe",False,"PhonePe,Paytm,Swiggy,Zomato"
+dine-data-3,train,typo,Seeking food dleivery partners for payment offers and a telecom provider,"Swiggy,Zomato,Airtel",,"Airtel,Swiggy,Zomato",,False,"Swiggy,Paytm,Zomato,PhonePe"
+dine-data-4,train,clean,Our cards fund meal deliveries. We also need mobile data plans,"Swiggy,Zomato,Airtel",,"Airtel,Swiggy,Zomato",,False,"Swiggy,Zomato,Airtel,Paytm,PhonePe"
+dine-data-4,train,typo,Our cards fund meal dleiveries. We also need mobile data plans,"Swiggy,Zomato,Airtel",,"Airtel,Swiggy,Zomato",,False,Airtel
+dine-data-5,train,clean,Two requests today. Restaurant apps for card deals and internet for branches,"Swiggy,Zomato,Airtel","PhonePe,Paytm","Airtel,Swiggy,Zomato","Paytm,PhonePe",False,"PhonePe,Paytm,Flipkart,Swiggy"
+dine-data-5,train,typo,Two requests today. Rsetaurant apps for card deals and internet for branches,"Swiggy,Zomato,Airtel",,"Airtel,Swiggy,Zomato",,False,Flipkart
+loan-flight-1,train,clean,New scooter loans and travel card offers for flight bookings,"Bajaj Auto,Ather Energy,MakeMyTrip","PhonePe,Bajaj Auto,Ather Energy,Paytm",MakeMyTrip,"Paytm,PhonePe",False,"PhonePe,Bajaj Auto,Ather Energy,Paytm,MakeMyTrip"
+loan-flight-1,train,typo,New scooter loans and travel card offers for flight bokoings,"Bajaj Auto,Ather Energy,MakeMyTrip","Bajaj Auto,PhonePe,Ather Energy,Paytm",MakeMyTrip,"Paytm,PhonePe",False,"Bajaj Auto,PhonePe,Ather Energy,Paytm,MakeMyTrip"
+loan-flight-2,train,clean,Electric vehicle financing is live alongside hotel card discounts,"Bajaj Auto,Ather Energy,MakeMyTrip","Ather Energy,Bajaj Auto,PhonePe,Paytm",MakeMyTrip,"Paytm,PhonePe",False,"Ather Energy,Bajaj Auto,PhonePe,Paytm,MakeMyTrip"
+loan-flight-2,train,typo,Electric vehicle fniancing is live alongside hotel card discounts,"Bajaj Auto,Ather Energy,MakeMyTrip","PhonePe,Paytm","Ather Energy,Bajaj Auto,MakeMyTrip","Paytm,PhonePe",False,"PhonePe,Paytm,MakeMyTrip"
+loan-flight-3,train,clean,Seeking scooter dealers for loans and holiday sites for card rewards,"Bajaj Auto,Ather Energy,MakeMyTrip","Bajaj Auto,Ather Energy",MakeMyTrip,,False,"Bajaj Auto,Ather Energy,Flipkart"
+loan-flight-3,train,typo,Sekeing scooter dealers for loans and holiday sites for card rewards,"Bajaj Auto,Ather Energy,MakeMyTrip","Bajaj Auto,Ather Energy",MakeMyTrip,,False,"Bajaj Auto,Ather Energy,Flipkart"
+loan-flight-4,train,clean,We offer two wheeler credit plus card benefits for airline bookings,"Bajaj Auto,Ather Energy,MakeMyTrip",,"Ather Energy,Bajaj Auto,MakeMyTrip",,False,MakeMyTrip
+loan-flight-4,train,typo,We offer two wheeler credit plus card bneefits for airline bookings,"Bajaj Auto,Ather Energy,MakeMyTrip",,"Ather Energy,Bajaj Auto,MakeMyTrip",,False,MakeMyTrip
+loan-flight-5,train,clean,Vehicle loans for manufacturers and a travel card for booking portals,"Bajaj Auto,Ather Energy,MakeMyTrip","Bajaj Auto,Ather Energy",MakeMyTrip,,False,"Bajaj Auto,Ather Energy,MakeMyTrip"
+loan-flight-5,train,typo,Vehicle loans for mnaufacturers and a travel card for booking portals,"Bajaj Auto,Ather Energy,MakeMyTrip","Bajaj Auto,Ather Energy",MakeMyTrip,,False,"Bajaj Auto,Ather Energy,MakeMyTrip"
+connect-pay-1,train,clean,We need broadband and UPI checkout for local shops,"Airtel,PhonePe",,"Airtel,PhonePe",,False,PhonePe
+connect-pay-1,train,typo,We need boradband and UPI checkout for local shops,"Airtel,PhonePe",,"Airtel,PhonePe",,False,PhonePe
+connect-pay-2,train,clean,Seeking UPI providers and telecom operators for our kiosks,"Airtel,PhonePe",,"Airtel,PhonePe",,False,PhonePe
+connect-pay-2,train,typo,Seeking UPI porviders and telecom operators for our kiosks,"Airtel,PhonePe",,"Airtel,PhonePe",,False,
+connect-pay-3,train,clean,Our new outlets require fibre internet and UPI integration,"Airtel,PhonePe",,"Airtel,PhonePe",,False,PhonePe
+connect-pay-3,train,typo,Our new outlets require fibre internet and UPI itnegration,"Airtel,PhonePe",,"Airtel,PhonePe",,False,
+connect-pay-4,train,clean,Looking for a mobile data plan and a UPI gateway,"Airtel,PhonePe",,"Airtel,PhonePe",,False,"PhonePe,Airtel"
+connect-pay-4,train,typo,Lokoing for a mobile data plan and a UPI gateway,"Airtel,PhonePe",,"Airtel,PhonePe",,False,"PhonePe,Airtel"
+connect-pay-5,train,clean,Warehouse stores need WiFi connections plus UPI payments,"Airtel,PhonePe",,"Airtel,PhonePe",,False,PhonePe
+connect-pay-5,train,typo,Warehouse stores need WiFi cnonections plus UPI payments,"Airtel,PhonePe",,"Airtel,PhonePe",,False,PhonePe
+charge-card-1,dev,clean,We seek EV charging operators and a credit card issuer,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,"Ather Energy,Bajaj Auto"
+charge-card-1,dev,typo,We seek EV charging oeprators and a credit card issuer,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,Ather Energy
+charge-card-2,dev,clean,Install scooter chargers at our offices and issue staff credit cards,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,"Ather Energy,Bajaj Auto"
+charge-card-2,dev,typo,Install scooter cahrgers at our offices and issue staff credit cards,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,"Bajaj Auto,Ather Energy"
+charge-card-3,dev,clean,Seeking a bank for company cards plus a charging station partner,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,
+charge-card-3,dev,typo,Seeking a bank for company cards plus a cahrging station partner,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,
+charge-card-4,dev,clean,Our pickup hubs need electric chargers. We also need a card issuing bank,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,Ather Energy
+charge-card-4,dev,typo,Our pickup hubs need eelctric chargers. We also need a card issuing bank,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,
+charge-card-5,dev,clean,Two open contracts for EV charging stations and corporate credit cards,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,"Ather Energy,Bajaj Auto"
+charge-card-5,dev,typo,Two open cnotracts for EV charging stations and corporate credit cards,"Ather Energy,HDFC Bank",,"Ather Energy,HDFC Bank",,False,"Ather Energy,Bajaj Auto"
+stay-meal-1,test,clean,Looking for hotel reservations and food delivery for conference guests,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,"Swiggy,Zomato,PhonePe,Paytm"
+stay-meal-1,test,typo,Looking for hotel rseervations and food delivery for conference guests,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,"PhonePe,Paytm,Swiggy,Zomato"
+stay-meal-2,test,clean,We need a hotel booking site and restaurant ordering apps,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,"Zomato,Swiggy,MakeMyTrip"
+stay-meal-2,test,typo,We need a hotel booking site and rsetaurant ordering apps,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,MakeMyTrip
+stay-meal-3,test,clean,Seeking travel agents for rooms and delivery partners for meals,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,"Swiggy,Zomato"
+stay-meal-3,test,typo,Seeking travel agents for rooms and dleivery partners for meals,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,"Swiggy,Zomato"
+stay-meal-4,test,clean,Our teams need help booking hotels and ordering dinner online,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,"Zomato,MakeMyTrip,Swiggy"
+stay-meal-4,test,typo,Our teams need help booking hotels and odrering dinner online,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,MakeMyTrip
+stay-meal-5,test,clean,Hotel booking and lunch delivery services wanted for training week,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,
+stay-meal-5,test,typo,Hotel booking and lunch dleivery services wanted for training week,"MakeMyTrip,Swiggy,Zomato",,"MakeMyTrip,Swiggy,Zomato",,False,
+expired-food-1,train,clean,Our food delivery discount expired yesterday,,,,,True,
+expired-food-1,train,typo,Our food delivery discount expired yseterday,,,,,True,
+expired-food-2,train,clean,The pizza cashback campaign is closed,,,,,False,
+expired-food-2,train,typo,The pizza csahback campaign is closed,,,,,False,
+expired-food-3,train,clean,We have withdrawn all delivery coupons,,,,,True,
+expired-food-3,train,typo,We have wtihdrawn all delivery coupons,,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",False,"PhonePe,Paytm,HDFC Bank"
+expired-food-4,train,clean,Lunch delivery discounts are no longer available,,,,,True,
+expired-food-4,train,typo,Lunch delivery dsicounts are no longer available,,,,,True,
+expired-food-5,train,clean,Last month's meal sale has ended,,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",False,"PhonePe,Paytm,HDFC Bank"
+expired-food-5,train,typo,Last mnoth's meal sale has ended,,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",False,"PhonePe,Paytm,HDFC Bank"
+cancel-bike-1,train,clean,The electric scooter launch was cancelled,,,,,True,
+cancel-bike-1,train,typo,The electric scooter launch was cnacelled,,,,,False,"HDFC Bank,Ather Energy"
+cancel-bike-2,train,clean,We scrapped our new motorcycle release,,,,,False,
+cancel-bike-2,train,typo,We scrapped our new mtoorcycle release,,,,,False,
+cancel-bike-3,train,clean,The planned vehicle launch will not go ahead,,,,,False,HDFC Bank
+cancel-bike-3,train,typo,The palnned vehicle launch will not go ahead,,HDFC Bank,,HDFC Bank,False,HDFC Bank
+cancel-bike-4,train,clean,Our new bike debut has been called off,,,,,False,
+cancel-bike-4,train,typo,Our new bike debut has been claled off,,,,,False,
+cancel-bike-5,train,clean,No launch this season for the touring motorcycle,,,,,False,HDFC Bank
+cancel-bike-5,train,typo,No launch this season for the touring mtoorcycle,,,,,False,
+retail-pause-1,train,clean,The electronics sale is postponed indefinitely,,,,,False,
+retail-pause-1,train,typo,The electronics sale is postponed idnefinitely,,,,,False,
+retail-pause-2,train,clean,We cancelled all online shopping discounts,,,,,True,
+retail-pause-2,train,typo,We cnacelled all online shopping discounts,,"PhonePe,HDFC Bank,Paytm",,"HDFC Bank,Paytm,PhonePe",False,"PhonePe,HDFC Bank,Paytm"
+retail-pause-3,train,clean,Retail promotions have been suspended,,,,,False,Paytm
+retail-pause-3,train,typo,Retail pormotions have been suspended,,,,,False,
+retail-pause-4,train,clean,The weekend marketplace offer is no longer available,,,,,True,
+retail-pause-4,train,typo,The weekend mraketplace offer is no longer available,,,,,True,
+retail-pause-5,train,clean,There will be no flash sale on phones,,,,,False,
+retail-pause-5,train,typo,There will be no flash sale on pohnes,,,,,False,
+closed-credit-1,dev,clean,Vehicle financing programme withdrawn,,,,,True,
+closed-credit-1,dev,typo,Vehicle fniancing programme withdrawn,,,,,True,
+closed-credit-2,dev,clean,Our scooter loan application window has closed,,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",False,"Bajaj Auto,Ather Energy"
+closed-credit-2,dev,typo,Our scooter loan aplpication window has closed,,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",False,"Bajaj Auto,Ather Energy"
+closed-credit-3,dev,clean,We stopped offering electric vehicle credit,,,,,False,"Bajaj Auto,Ather Energy"
+closed-credit-3,dev,typo,We stopped ofefring electric vehicle credit,,,,,False,Bajaj Auto
+closed-credit-4,dev,clean,Two wheeler loans are no longer available,,,,,True,
+closed-credit-4,dev,typo,Two wheeler loans are no longer aavilable,,,,,False,
+closed-credit-5,dev,clean,Motorcycle financing is on hold until further notice,,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",False,"Bajaj Auto,Ather Energy"
+closed-credit-5,dev,typo,Mtoorcycle financing is on hold until further notice,,,,,False,
+recharge-end-1,test,clean,Recharge cashback has been cancelled,,,,,True,
+recharge-end-1,test,typo,Recharge cashback has been cnacelled,,,,,False,Airtel
+recharge-end-2,test,clean,Mobile top up rewards ended last night,,,,,False,
+recharge-end-2,test,typo,Mobile top up rweards ended last night,,,,,False,
+recharge-end-3,test,clean,No more refunds on prepaid recharges,,,,,False,Airtel
+recharge-end-3,test,typo,No more refunds on prepaid rceharges,,,,,False,
+recharge-end-4,test,clean,We discontinued telecom cashback this morning,,,,,False,Airtel
+recharge-end-4,test,typo,We dsicontinued telecom cashback this morning,,,,,False,Airtel
+recharge-end-5,test,clean,Our mobile recharge promotion expired in April,,,,,True,
+recharge-end-5,test,typo,Our mobile recharge pormotion expired in April,,,,,True,
+delay-1,train,clean,Heavy traffic is delaying dinner deliveries,,,,,False,
+delay-1,train,typo,Heavy traffic is delaying dinner dleiveries,,,,,False,
+delay-2,train,clean,Food orders are running twenty minutes late,,,,,False,
+delay-2,train,typo,Food orders are rnuning twenty minutes late,,,,,False,
+delay-3,train,clean,Our delivery riders have resumed work after the storm,,,,,False,
+delay-3,train,typo,Our dleivery riders have resumed work after the storm,,,,,False,
+delay-4,train,clean,Restaurant pickup times are longer than usual,,,,,False,
+delay-4,train,typo,Rsetaurant pickup times are longer than usual,,,,,False,
+delay-5,train,clean,A road closure will affect lunch delivery today,,,,,False,
+delay-5,train,typo,A road closure will affect lunch dleivery today,,,,,False,
+bank-outage-1,train,clean,Credit card statements will arrive late,,,,,False,
+bank-outage-1,train,typo,Credit card sattements will arrive late,,,,,False,
+bank-outage-2,train,clean,Our loan application website is under maintenance,,,,,False,
+bank-outage-2,train,typo,Our loan aplpication website is under maintenance,,,,,False,
+bank-outage-3,train,clean,Card payments are back online after an outage,,,,,False,PhonePe
+bank-outage-3,train,typo,Card pyaments are back online after an outage,,,,,False,
+bank-outage-4,train,clean,Bank branches will close early today,,,,,False,
+bank-outage-4,train,typo,Bank barnches will close early today,,,,,False,
+bank-outage-5,train,clean,Scheduled downtime for vehicle loan accounts tonight,,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",False,"Bajaj Auto,Ather Energy"
+bank-outage-5,train,typo,Shceduled downtime for vehicle loan accounts tonight,,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",False,"Bajaj Auto,Ather Energy"
+travel-stats-1,train,clean,Hotel bookings increased last quarter,,,,,False,
+travel-stats-1,train,typo,Hotel bookings icnreased last quarter,,,,,False,
+travel-stats-2,train,clean,We processed a million flight reservations last year,,,,,False,
+travel-stats-2,train,typo,We processed a million flight rseervations last year,,,,,False,
+travel-stats-3,train,clean,Holiday travellers stayed an average of three nights,,,,,False,
+travel-stats-3,train,typo,Holiday tarvellers stayed an average of three nights,,,,,False,
+travel-stats-4,train,clean,Our annual report shows fewer airline bookings,,,,,False,
+travel-stats-4,train,typo,Our annual report shows fewer airline bokoings,,,,,False,
+travel-stats-5,train,clean,Hotel searches peaked in December,,,,,False,
+travel-stats-5,train,typo,Hotel saerches peaked in December,,,,,False,
+network-fault-1,dev,clean,Broadband is down in three districts,,,,,False,
+network-fault-1,dev,typo,Boradband is down in three districts,,,,,False,
+network-fault-2,dev,clean,Our mobile data service has been restored,,,,,False,
+network-fault-2,dev,typo,Our mobile data service has been rsetored,,,,,False,
+network-fault-3,dev,clean,Planned maintenance on the prepaid recharge portal,,,,,False,
+network-fault-3,dev,typo,Planned miantenance on the prepaid recharge portal,,,,,False,
+network-fault-4,dev,clean,Internet connections may be slow this evening,,,,,False,
+network-fault-4,dev,typo,Internet cnonections may be slow this evening,,,,,False,
+network-fault-5,dev,clean,Streaming traffic is normal after the fibre repair,,,,,False,
+network-fault-5,dev,typo,Srteaming traffic is normal after the fibre repair,,,,,False,
+ev-notice-1,test,clean,Our electric scooter factory is closed today for cleaning,,,,,False,Bajaj Auto
+ev-notice-1,test,typo,Our eelctric scooter factory is closed today for cleaning,,,,,False,
+ev-notice-2,test,clean,Battery inventory counts are complete for the quarter,,,,,False,
+ev-notice-2,test,typo,Battery ivnentory counts are complete for the quarter,,,,,False,
+ev-notice-3,test,clean,We have updated employee parking rules for motorcycles,,,,,False,
+ev-notice-3,test,typo,We have updated employee parking rules for mtoorcycles,,,,,False,
+ev-notice-4,test,clean,Our charging station maintenance team won an internal award,,,,,False,
+ev-notice-4,test,typo,Our charging station miantenance team won an internal award,,,,,False,
+ev-notice-5,test,clean,The electric vehicle assembly line is back on schedule,,,,,False,Bajaj Auto
+ev-notice-5,test,typo,The eelctric vehicle assembly line is back on schedule,,,,,False,
+nature-1,train,clean,A meteor shower will peak before sunrise,,,,,False,
+nature-1,train,typo,A meteor shower will peak before snurise,,,,,False,
+nature-2,train,clean,Monsoon clouds arrived early this year,,,,,False,
+nature-2,train,typo,Mnosoon clouds arrived early this year,,,,,False,
+nature-3,train,clean,Rare birds were spotted near the lake,,,,,False,
+nature-3,train,typo,Rare birds were soptted near the lake,,,,,False,
+nature-4,train,clean,The botanical garden has a new orchid,,,,,False,
+nature-4,train,typo,The btoanical garden has a new orchid,,,,,False,
+nature-5,train,clean,Snow fell on the mountain overnight,,,,,False,
+nature-5,train,typo,Snow fell on the mountain oevrnight,,,,,False,
+hiring-1,train,clean,Hiring engineers for our mobile payments team,,,,,False,
+hiring-1,train,typo,Hiring egnineers for our mobile payments team,,,,,False,
+hiring-2,train,clean,Applications open for summer internships,,,,,False,
+hiring-2,train,typo,Aplpications open for summer internships,,,,,False,
+hiring-3,train,clean,Looking for experienced technical writers,,,,,False,
+hiring-3,train,typo,Looking for epxerienced technical writers,,,,,False,
+hiring-4,train,clean,We have a vacancy for a finance analyst,,,,,False,
+hiring-4,train,typo,We have a vcaancy for a finance analyst,,,,,False,
+hiring-5,train,clean,Join our graduate recruitment event next week,,,,,False,
+hiring-5,train,typo,Join our graduate rceruitment event next week,,,,,False,
+homonyms-1,train,clean,The actor delivered a memorable performance,,,,,False,
+homonyms-1,train,typo,The actor delivered a memorable preformance,,,,,False,
+homonyms-2,train,clean,Our office book club is reading about river banks,,,,,False,
+homonyms-2,train,typo,Our office book club is raeding about river banks,,,,,False,
+homonyms-3,train,clean,The band will release a new single on Friday,,,,,False,
+homonyms-3,train,typo,The band will rleease a new single on Friday,,,,,False,
+homonyms-4,train,clean,We are playing card games in the break room,,,,,False,
+homonyms-4,train,typo,We are palying card games in the break room,,,,,False,
+homonyms-5,train,clean,The football team is charging up the league table,,,,,False,
+homonyms-5,train,typo,The fotoball team is charging up the league table,,,,,False,
+arts-1,dev,clean,An exhibition of landscape paintings opens today,,,,,False,
+arts-1,dev,typo,An ehxibition of landscape paintings opens today,,,,,False,
+arts-2,dev,clean,Our choir performed at the town hall,,,,,False,
+arts-2,dev,typo,Our choir preformed at the town hall,,,,,False,
+arts-3,dev,clean,The local theatre announced a new play,,,,,False,
+arts-3,dev,typo,The local theatre anonunced a new play,,,,,False,
+arts-4,dev,clean,A photography contest is accepting entries,,,,,False,
+arts-4,dev,typo,A pohtography contest is accepting entries,,,,,False,
+arts-5,dev,clean,The museum reopened its sculpture wing,,,,,False,
+arts-5,dev,typo,The museum reopened its suclpture wing,,,,,False,
+sports-1,test,clean,Our cricket team won the final by two runs,,,,,False,
+sports-1,test,typo,Our circket team won the final by two runs,,,,,False,
+sports-2,test,clean,The city marathon will start near the bridge,,,,,False,
+sports-2,test,typo,The city mraathon will start near the bridge,,,,,False,
+sports-3,test,clean,Chess tournament results are out,,,,,False,
+sports-3,test,typo,Chess tuornament results are out,,,,,False,
+sports-4,test,clean,Badminton practice starts after work,,,,,False,
+sports-4,test,typo,Bdaminton practice starts after work,,,,,False,
+sports-5,test,clean,Congratulations to the winners of the swimming relay,,,,,False,
+sports-5,test,typo,Cnogratulations to the winners of the swimming relay,,,,,False,
