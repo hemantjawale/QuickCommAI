@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: quickcomm-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: QUICKCOMM_ADMIN_KEY
+        generateValue: true
+      - key: QUICKCOMM_FREE
+        value: "1"

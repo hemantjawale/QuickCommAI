@@ -1,6 +1,7 @@
 """Start here to follow an API request from validation to PostgreSQL."""
 
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
+import os
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Query
@@ -21,12 +22,16 @@ from app.lab import LabQuery, compare
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    hosted = os.getenv("QUICKCOMM_FREE") == "1"
+    if hosted and (not os.getenv("DATABASE_URL") or not os.getenv("QUICKCOMM_ADMIN_KEY")):
+        raise RuntimeError("Set DATABASE_URL and QUICKCOMM_ADMIN_KEY in Render Environment.")
     app.state.operator_key = security.operator_key()
     app.state.budget = security.RequestBudget()
     load_model()
     load_reranker()
     database.initialize()
-    with RoutingWorker() as worker, ResponseWorker():
+    # The single free instance drains both queues from the same thread.
+    with RoutingWorker() as worker, (nullcontext() if hosted else ResponseWorker()):
         app.state.worker = worker
         yield
 
@@ -39,6 +44,12 @@ preview_access = [*operator_only, Depends(security.preview_slot)]
 app.include_router(feedback_routes)
 app.include_router(router)
 app.include_router(notification_routes)
+
+
+@app.get("/healthz", include_in_schema=False)
+def health():
+    # Probes should not wake a sleeping Neon database.
+    return {"status": "ok"}
 
 
 def save(agent, **details):

@@ -153,8 +153,15 @@ def respond_one():
                     offer = replies.eligible_offer(item)
                     if not offer:
                         decide(db, item, "ignored", "No matching demo offer.")
-                    elif not save_comment(db, item, replies.draft(offer), "local_llm"):
-                        decide(db, item, "ignored", "Expired post or inactive agent.")
+                    else:
+                        # Render Free cannot run the local Windows Qwen executable.
+                        if os.getenv("QUICKCOMM_FREE") == "1":
+                            text = "Demo offer: " + replies.allowed_replies(offer)[0]
+                            source = "template"
+                        else:
+                            text, source = replies.draft(offer), "local_llm"
+                        if not save_comment(db, item, text, source):
+                            decide(db, item, "ignored", "Expired post or inactive agent.")
         except Exception:
             log.exception("Response failed for post %s", item["post_id"])
             db.execute("""

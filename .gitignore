@@ -1,6 +1,9 @@
 .venv/
 .local/
 .env
+.env.*
+*.pem
+*.key
 __pycache__/
 .pytest_cache/
 frontend/node_modules/

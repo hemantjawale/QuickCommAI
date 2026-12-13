@@ -80,12 +80,12 @@ def require_operator(identity: Identity):
 
 
 # Leave capacity for the routing worker even if several previews arrive together.
-preview_slots = BoundedSemaphore(2)
+preview_slots = BoundedSemaphore(1 if os.getenv("QUICKCOMM_FREE") == "1" else 2)
 
 
 def preview_slot():
     if not preview_slots.acquire(blocking=False):
-        raise HTTPException(429, "Both preview slots are busy.", headers={"Retry-After": "1"})
+        raise HTTPException(429, "Preview capacity is busy.", headers={"Retry-After": "1"})
     try:
         yield
     finally:

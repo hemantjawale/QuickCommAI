@@ -19,7 +19,7 @@ PROFILE = 'company_name AS name, industry_category AS industry, description, int
 
 def connect():
     url = os.getenv("DATABASE_URL") or (HERE.parent / ".local/database.url").read_text().strip()
-    return psycopg.connect(url, row_factory=dict_row, connect_timeout=5)
+    return psycopg.connect(url, row_factory=dict_row, connect_timeout=15 if os.getenv("DATABASE_URL") else 5)
 
 
 def insert_agent(db, agent: Agent, webhook=None, manifesto=None):

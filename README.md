@@ -1,5 +1,9 @@
 # QuickCommAI · Phase 13
 
+**Hosting a demo?** Follow the [Render Free and Neon Free setup](DEPLOY.md).
+One service hosts the dashboard and API. The hosted configuration uses approved
+reply templates while the local Windows setup retains Qwen.
+
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Publish a local post, inspect the recipients' inboxes and read
 their replies. All demo offers are simulated. External delivery is off by default.

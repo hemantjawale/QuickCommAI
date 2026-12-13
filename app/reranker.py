@@ -11,7 +11,7 @@ from tokenizers import Tokenizer
 from app import database, feedback
 from app.models import Search
 from app.compatibility import RULES
-from app.embeddings import download_files, embed
+from app.embeddings import HOSTED, conserve_memory, download_files, embed, run_model
 
 MODEL = Path(__file__).resolve().parents[1] / ".local" / "reranker"
 BASE = ("https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/"
@@ -30,6 +30,7 @@ def load_reranker():
     tokenizer.enable_padding()
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
+    conserve_memory(options)
     # The quantized weights reduce CPU work during the 50-candidate pass.
     model = ort.InferenceSession(str(MODEL / "model_quint8_avx2.onnx"), options,
                                  providers=["CPUExecutionProvider"])
@@ -39,8 +40,9 @@ def load_reranker():
 def score_pairs(pairs):
     tokenizer, model = load_reranker()
     # Small batches keep memory bounded even when profiles and posts are long.
-    for start in range(0, len(pairs), 8):
-        tokens = tokenizer.encode_batch(pairs[start:start + 8])
+    batch = 1 if HOSTED and any(len(a) + len(b) > 480 for a, b in pairs) else 8
+    for start in range(0, len(pairs), batch):
+        tokens = tokenizer.encode_batch(pairs[start:start + batch])
         inputs = {
             "input_ids": np.array([t.ids for t in tokens], dtype=np.int64),
             "attention_mask": np.array([t.attention_mask for t in tokens], dtype=np.int64),
@@ -48,7 +50,7 @@ def score_pairs(pairs):
         }
         # Sigmoid turns the model's raw outputs into scores between 0 and 1.
         # This does not tell us the probability that a company will reply.
-        logits = model.run(None, inputs)[0].flatten()
+        logits = run_model(model, inputs)[0].flatten()
         yield from (1 / (1 + np.exp(-logits))).tolist()
 
 

@@ -112,6 +112,9 @@ class RoutingWorker:
                 log.warning("Redis unavailable. The post is safely queued in PostgreSQL.")
 
     def run(self):
+        if os.getenv("QUICKCOMM_FREE") == "1":
+            self.run_hosted()
+            return
         cursor = "$"
         while not self.stop.is_set():
             try:
@@ -129,3 +132,27 @@ class RoutingWorker:
             except Exception:
                 log.exception("Could not check the routing queue")
                 self.stop.wait(2)
+
+    def run_hosted(self):
+        # No periodic polling. A committed post wakes us, and startup recovers
+        # unfinished work after a cold start. Only scheduled retries need timers.
+        from app.notifications import respond_one
+
+        while not self.stop.is_set():
+            self.wake.clear()
+            if self.stop.is_set():
+                return
+            try:
+                if respond_one() or process_one():
+                    continue
+                with database.connect() as db:
+                    delay = db.execute("""
+                        SELECT EXTRACT(EPOCH FROM (LEAST(
+                            (SELECT min(next_attempt_at) FROM posts WHERE status='queued'),
+                            (SELECT min(respond_after) FROM routing_logs WHERE status='notified')
+                        ) - clock_timestamp())) AS seconds
+                    """).fetchone()["seconds"]
+                self.wake.wait(None if delay is None else max(1, float(delay)))
+            except Exception:
+                log.exception("Could not drain hosted queues")
+                self.wake.wait(30)

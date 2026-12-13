@@ -76,13 +76,24 @@ CREATE TABLE IF NOT EXISTS comments (
     post_id uuid NOT NULL,
     author_agent_id uuid NOT NULL,
     content text NOT NULL,
-    source text NOT NULL CHECK (source IN ('local_llm', 'agent_api')),
+    source text NOT NULL CHECK (source IN ('local_llm', 'agent_api', 'template')),
     created_at timestamptz NOT NULL DEFAULT now(),
     -- Only a recipient of this post can reply, and only once.
     FOREIGN KEY (post_id, author_agent_id)
         REFERENCES routing_logs(post_id, target_agent_id) ON DELETE CASCADE,
     UNIQUE (post_id, author_agent_id)
 );
+
+-- Upgrade older installations once, keeping every existing comment.
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'comments'::regclass
+               AND conname = 'comments_source_check'
+               AND pg_get_constraintdef(oid) NOT LIKE '%template%') THEN
+        ALTER TABLE comments DROP CONSTRAINT comments_source_check,
+            ADD CONSTRAINT comments_source_check CHECK (source IN ('local_llm', 'agent_api', 'template'));
+    END IF;
+END $$;
 
 -- One editable rating per notification. Keep the original score and applied
 -- change separate from the rating so later feedback cannot rewrite history.

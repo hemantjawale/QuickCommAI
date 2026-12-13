@@ -1,11 +1,4 @@
-fastapi==0.168.0
-pydantic==2.14.4
-psycopg[binary]==3.3.10
-numpy==2.5.5
-onnxruntime==1.32.0
-tokenizers==0.23.3
-uvicorn==0.56.0
+-r requirements-render.txt
 httpx2==2.18.1
 pytest==9.2.0
-redis==8.2.0
 fakeredis==2.41.0

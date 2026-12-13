@@ -2,12 +2,33 @@
 
 from functools import cache
 import hashlib
+import os
+from threading import Lock
 from pathlib import Path
 from urllib.request import urlretrieve
 
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
+
+HOSTED = os.getenv("QUICKCOMM_FREE") == "1"
+inference_lock = Lock()
+
+
+def conserve_memory(options):
+    # Do not retain large temporary buffers between requests on Render Free.
+    if HOSTED:
+        options.intra_op_num_threads = 1
+        options.inter_op_num_threads = 1
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
+
+
+def run_model(model, inputs):
+    if HOSTED:
+        with inference_lock:
+            return model.run(None, inputs)
+    return model.run(None, inputs)
 
 MODEL = Path(__file__).resolve().parents[1] / ".local" / "model"
 BASE = ("https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/"
@@ -38,7 +59,9 @@ def load_model():
     # Don't let those blanks affect the average of a short sentence.
     tokenizer.no_padding()
     tokenizer.enable_truncation(max_length=256)
-    session = ort.InferenceSession(str(MODEL / "model.onnx"), providers=["CPUExecutionProvider"])
+    options = ort.SessionOptions()
+    conserve_memory(options)
+    session = ort.InferenceSession(str(MODEL / "model.onnx"), options, providers=["CPUExecutionProvider"])
     return tokenizer, session
 
 
@@ -53,6 +76,6 @@ def embed(text: str) -> list[float]:
     }
     # We encode one sentence at a time, so there are no padding tokens to skip.
     # Average its token vectors to get one vector for the whole sentence.
-    vectors = model.run(None, inputs)[0][0]
+    vectors = run_model(model, inputs)[0][0]
     sentence = vectors.mean(axis=0)
     return (sentence / np.linalg.norm(sentence)).tolist()

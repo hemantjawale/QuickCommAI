@@ -117,12 +117,30 @@ export function useLive<T>(path: string, key = '', revision = 0) {
       }
     }
     read()
-    const id = setInterval(read, 5000)
-    document.addEventListener('visibilitychange', read)
+    // An unattended public demo should let Render and Neon go to sleep.
+    const hosted = location.hostname.endsWith('.onrender.com')
+    let lastActivity = Date.now()
+    const resume = () => {
+      if (document.hidden) return
+      if (Date.now() - lastActivity > 120000) read()
+      lastActivity = Date.now()
+    }
+    const id = setInterval(() => {
+      if (!hosted || Date.now() - lastActivity <= 120000) read()
+    }, hosted ? 15000 : 5000)
+    const wake = () => {
+      lastActivity = Date.now()
+      read()
+    }
+    document.addEventListener('visibilitychange', wake)
+    window.addEventListener('pointerdown', resume)
+    window.addEventListener('keydown', resume)
     return () => {
       active = false
       clearInterval(id)
-      document.removeEventListener('visibilitychange', read)
+      document.removeEventListener('visibilitychange', wake)
+      window.removeEventListener('pointerdown', resume)
+      window.removeEventListener('keydown', resume)
     }
   }, [path, key, revision])
   return state.path === path ? state : { path }
