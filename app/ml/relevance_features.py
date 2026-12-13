@@ -6,7 +6,7 @@ from pathlib import Path
 from app import database, reranker
 from app.models import Rerank, Search
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 FEATURES = ["similarity", "shared_words", "business_bonus", "log_direct",
             "log_blended", "similarity_gap", "log_direct_gap"]
 
@@ -34,21 +34,3 @@ def features(text, author):
                   row["similarity"] - best_similarity, raw - best_direct]
         result.append({"name": row["company_name"], "values": values, "baseline": row["base_score"]})
     return result
-
-
-def extract(rows):
-    from evaluate import isolated
-    from evaluate_relevance import typo
-
-    # Only the ten original profiles are present. No live feedback is read.
-    with isolated():
-        with database.connect() as db:
-            agents = {r["company_name"]: r["id"] for r in db.execute("SELECT id, company_name FROM agents")}
-        for n, row in enumerate(rows, 1):
-            for variant, text in [("clean", row["text"]), ("typo", typo(row["text"]))]:
-                candidates = features(text, agents[row["author"]])
-                if len(candidates) != (0 if reranker.withdrawn(text) else 9):
-                    raise ValueError(f"Unexpected candidate count for {row['id']}")
-                yield {"id": row["id"], "variant": variant, "candidates": candidates}
-            if n % 25 == 0:
-                print(f"Extracted features for {n} posts and their typo variants", flush=True)

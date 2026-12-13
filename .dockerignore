@@ -1,15 +1,15 @@
 # Only send files used by the production image. Never upload local credentials.
 **
-!requirements-render.txt
+!requirements/
+requirements/**
+!requirements/render.txt
 !app/
 app/**
 !app/*.py
 !app/*.sql
 !app/*.json
-!evaluate.py
-!precision_features.py
-!relevance_features.py
-!preview_classifier.py
+!app/ml/
+!app/ml/*.py
 !benchmarks/
 benchmarks/**
 !benchmarks/classifier.json

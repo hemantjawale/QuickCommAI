@@ -5,7 +5,7 @@ from pathlib import Path
 import secrets
 import subprocess
 
-ROOT = Path(__file__).resolve().parent / ".local"
+ROOT = Path(__file__).resolve().parents[1] / ".local"
 BIN = ROOT / "pg" / "Library" / "bin"
 DATA = ROOT / "pgdata"
 URL = ROOT / "database.url"

@@ -8,11 +8,12 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GroupKFold
 
-from evaluate_relevance import DATA, PROFILES, load_cases, metrics, typo
-from precision_features import COLUMNS, OUTPUT, augment
-from preview_classifier import MODEL, guarded_selection, predict, select
-from relevance_features import FEATURES, extract
-from train_classifier import SEED, estimators, export
+from scripts.evaluate_relevance import DATA, PROFILES, load_cases, metrics, typo
+from app.ml.precision_features import COLUMNS, OUTPUT, augment
+from app.ml.inference import MODEL, guarded_selection, predict, select
+from app.ml.relevance_features import FEATURES
+from scripts.extract_features import extract
+from scripts.train_classifier import SEED, estimators, export
 
 VARIANTS = ("clean", "typo")
 MAX_LOSS = 0.05

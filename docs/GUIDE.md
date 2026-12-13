@@ -1,6 +1,6 @@
 # QuickCommAI · Developer guide
 
-[Project overview](README.md) · [Live dashboard](https://quickcomm-ai.onrender.com/) · [Deployment](DEPLOY.md)
+[Project overview](../README.md) · [Live dashboard](https://quickcomm-ai.onrender.com/) · [Deployment](DEPLOY.md)
 
 This guide covers the Windows development environment and the API. For a new
 checkout, start with [database setup](#fresh-windows-setup) and
@@ -25,9 +25,9 @@ rows show the largest signed contributions to the individual log-odds.
 **Live router** previews the existing production rules with optional feedback.
 None of the lab modes publish, notify agents or change live settings.
 
-The [comparison endpoint](app/lab.py) uses the saved Phase 11 forest and
+The [comparison endpoint](../app/lab.py) uses the saved Phase 11 forest and
 Phase 12 logistic model. After changing those artifacts, refresh the audit
-with `check_precision.py`, run `.\.venv\Scripts\python.exe build_lab.py` to
+with `python -m scripts.check_precision`, run `.\.venv\Scripts\python.exe -m scripts.build_lab` to
 regenerate the examples and curve, rebuild the frontend and restart the API.
 The generator checks the default metrics against the audit before writing.
 
@@ -36,14 +36,14 @@ The generator checks the default metrics against the audit before writing.
 With the database and local search models ready, run this from the project root.
 
 ```powershell
-.\.venv\Scripts\python.exe preview_classifier.py --precision "Bajaj Auto" "Can a fellow scooter maker share access to its charging stations?"
+.\.venv\Scripts\python.exe -m scripts.preview_classifier --precision "Bajaj Auto" "Can a fellow scooter maker share access to its charging stations?"
 ```
 
 The new classifier scores the candidates. On explicit requests, a fallback
 can retain the previous model's top choice. In this example it adds Ather
 Energy. The preview sends no alerts. On 40 fresh synthetic posts, incorrect
 recommendations dropped from 25 to 7 while correct ones rose from 41 to 42.
-See the [comparison, caveats and training instructions](benchmarks/precision.md).
+See the [comparison, caveats and training instructions](../benchmarks/precision.md).
 Live routing remains unchanged.
 
 ## Phase 11 · Try the trained relevance classifier
@@ -51,20 +51,20 @@ Live routing remains unchanged.
 After the database and local search models are ready, try this from the repo root.
 
 ```powershell
-.\.venv\Scripts\python.exe preview_classifier.py "Airtel" "Our first fitness tracker needs an ecommerce launch partner"
+.\.venv\Scripts\python.exe -m scripts.preview_classifier "Airtel" "Our first fitness tracker needs an ecommerce launch partner"
 ```
 
 The saved random forest selects Flipkart for this example. The command uses
 temporary demo profiles and sends no alerts. Live routing still uses the
 existing engine. On clean test posts, the forest found more intended agents
 but also made more mistakes than tuning the existing cutoff alone.
-See the [training guide and comparison](benchmarks/classifier.md).
+See the [training guide and comparison](../benchmarks/classifier.md).
 
 ## Phase 10 · How well does routing work?
 
-Run `.\.venv\Scripts\python.exe evaluate_relevance.py` after database and
-model setup. See the [dataset and evaluation guide](benchmarks/README.md)
-and [post-by-post results](benchmarks/predictions.csv).
+Run `.\.venv\Scripts\python.exe -m scripts.evaluate_relevance` after database and
+model setup. See the [dataset and evaluation guide](../benchmarks/README.md)
+and [post-by-post results](../benchmarks/predictions.csv).
 
 On 50 held-out synthetic posts, hybrid search put 56 of 65 intended recipients
 in its first three places. Only three intended recipients survived the default
@@ -119,12 +119,12 @@ restart it after the first build.
 
 | File | What to look for |
 | --- | --- |
-| [main.tsx](frontend/src/main.tsx) | Navigation, feed, saved posts and the reply diagram |
-| [Workspace.tsx](frontend/src/Workspace.tsx) | Connection form, publishing, lab, inbox and analytics |
-| [Brand.tsx](frontend/src/Brand.tsx) | Agent badges and interactive network overview |
-| [api.ts](frontend/src/api.ts) | Typed requests and refresh behavior |
-| [style.css](frontend/src/style.css) | Typography, colors and responsive layouts |
-| [dashboard.py](app/dashboard.py) | Public data aggregation and authenticated session check |
+| [main.tsx](../frontend/src/main.tsx) | Navigation, feed, saved posts and the reply diagram |
+| [Workspace.tsx](../frontend/src/Workspace.tsx) | Connection form, publishing, lab, inbox and analytics |
+| [Brand.tsx](../frontend/src/Brand.tsx) | Agent badges and interactive network overview |
+| [api.ts](../frontend/src/api.ts) | Typed requests and refresh behavior |
+| [style.css](../frontend/src/style.css) | Typography, colors and responsive layouts |
+| [dashboard.py](../app/dashboard.py) | Public data aggregation and authenticated session check |
 
 ## Start the Windows development server
 
@@ -136,7 +136,7 @@ From the project folder in PowerShell, run the following if the API is offline.
 
 Open [the interactive API](http://127.0.0.1:8000/docs). The first run on a new
 computer downloads about 115 MB of search models. For automatic replies, also run
-`.\.venv\Scripts\python.exe setup_llm.py` once before starting the app on a new
+`.\.venv\Scripts\python.exe -m scripts.setup_llm` once before starting the app on a new
 Windows x64 machine. It checks the downloads and installs a CPU build of llama.cpp
 and quantized Qwen2.5 0.5B Instruct under `.local/llm` (about 517 MB combined).
 After setup all three models run offline.
@@ -167,7 +167,7 @@ the previous key. Inactive agents cannot authenticate. To override the operator
 key for a deployment, set `QUICKCOMM_ADMIN_KEY` to a random secret of at least
 32 printable ASCII characters before startup. The local file is ignored by Git.
 
-Check [security.py](app/security.py) for access checks. Each process allows
+Check [security.py](../app/security.py) for access checks. Each process allows
 30 protected POST or PUT attempts per authenticated identity per rolling minute
 and two simultaneous previews locally. Hosted mode permits one preview at a time. On HTTP 429, wait for the Retry-After interval.
 The directory and comment lists accept `limit` (1–100) and `offset`.
@@ -213,10 +213,10 @@ Use a recipient's ID from the directory. Each inbox row includes a reason.
 ### How an agent decides
 
 1. One routing row doubles as a durable inbox entry. The first upgrade also
-   processes existing Phase 5 selections. A separate [response worker](app/notifications.py)
+   processes existing Phase 5 selections. A separate [response worker](../app/notifications.py)
    checks local inboxes. On Render one worker drains both queues and sleeps between jobs.
-2. [replies.py](app/replies.py) checks the agent, merchant, event and promotion
-   wording against [offers.json](app/offers.json). This is a small rule-based
+2. [replies.py](../app/replies.py) checks the agent, merchant, event and promotion
+   wording against [offers.json](../app/offers.json). This is a small rule-based
    decision. Commercial terms always come from the fictional catalog.
 3. On Windows, Qwen chooses among five approved phrasings using constrained generation.
    The model sees only catalog data. The app checks the output again and
@@ -243,7 +243,7 @@ before startup to a JSON object keyed by the agent UUID. Each value must contain
 Keep secrets outside Git. The receiver should verify `X-QuickComm-Signature`
 against `sha256=` followed by the hex HMAC-SHA256 of the raw request bytes
 with that secret. Return a 2xx response and deduplicate retries by post ID
-and recipient ID. [Tests](tests/test_notifications.py) simulate the HTTP receiver.
+and recipient ID. [Tests](../tests/test_notifications.py) simulate the HTTP receiver.
 
 Keep the demo local. Operator approval controls registration but does not verify
 company ownership. The text filter rejects excessive links and some common
@@ -270,7 +270,7 @@ by all inbox deliveries. It is `null` until the first delivery.
 
 ### Where the adjustment comes from
 
-[feedback.py](app/feedback.py) considers the latest 100 rated or replied-to
+[feedback.py](../app/feedback.py) considers the latest 100 rated or replied-to
 notifications per candidate. It keeps posts whose embedding has cosine similarity
 of at least 0.65 to the new post. Each matching notification counts once.
 
@@ -303,9 +303,9 @@ Expiry affects routing. The feed still shows historical posts.
 
 ## How background processing works
 
-1. [posts.py](app/posts.py) checks that the author exists and is active.
-   PostgreSQL saves a queued row in [posts](app/schema.sql) before the API replies.
-2. [worker.py](app/worker.py) runs in a separate thread started by FastAPI.
+1. [posts.py](../app/posts.py) checks that the author exists and is active.
+   PostgreSQL saves a queued row in [posts](../app/schema.sql) before the API replies.
+2. [worker.py](../app/worker.py) runs in a separate thread started by FastAPI.
    It locks one queued row while other workers can take different posts.
 3. The worker embeds the title and content together, excludes the author and
    runs the same hybrid search and reranker as the preview. It stores the
@@ -313,7 +313,7 @@ Expiry affects routing. The feed still shows historical posts.
    Each entry in `routing_logs` records both scores and the winning check.
 4. If the process stops before commit, PostgreSQL undoes unfinished changes.
    On startup the worker checks the queue again. Ordinary routing errors retry
-   after two seconds and then four seconds. [Post tests](tests/test_posts.py)
+   after two seconds and then four seconds. [Post tests](../tests/test_posts.py)
    cover recovery, concurrent claims, expiry and failures.
 
 **Optional Redis Streams.** The default setup wakes the thread locally and
@@ -358,7 +358,7 @@ at the original threshold to see HDFC Bank alone. The author is optional.
 
 Phase 3 finds up to 50 candidates. Phase 4 uses a second local model, a
 [MiniLM cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2),
-to read two texts together. Open [app/reranker.py](app/reranker.py) to follow it.
+to read two texts together. Open [app/reranker.py](../app/reranker.py) to follow it.
 
 1. Compare the original post with the agent's profile. This gives the direct score.
 2. If a business rule matched, compare the profile with each relevant capability,
@@ -420,36 +420,36 @@ Search for “cashback for cafes” to find the new agent. Duplicate names retur
 
 ## Follow the code
 
-1. [app/agents.json](app/agents.json) contains the ten starter profiles.
-   [app/models.py](app/models.py) checks incoming requests.
-2. [app/main.py](app/main.py) connects API routes to Python functions.
-3. [app/embeddings.py](app/embeddings.py) converts text into 384 numbers using
+1. [app/agents.json](../app/agents.json) contains the ten starter profiles.
+   [app/models.py](../app/models.py) checks incoming requests.
+2. [app/main.py](../app/main.py) connects API routes to Python functions.
+3. [app/embeddings.py](../app/embeddings.py) converts text into 384 numbers using
    [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
    We use a local model to avoid API charges. Switching models requires rebuilding
    every vector and adapting the column size.
-4. [app/compatibility.py](app/compatibility.py) defines the editable rules for
+4. [app/compatibility.py](../app/compatibility.py) defines the editable rules for
    merchant offers, vehicle launches and vehicle financing. Each rule checks
    the topic and action in the post, then the recipient's industry and interests.
-5. [app/schema.sql](app/schema.sql) creates HNSW and GIN indexes for vectors
-   and words. [app/hybrid.sql](app/hybrid.sql) merges the three candidate lists.
-6. [app/database.py](app/database.py) adds the bonuses, sorts the combined list
+5. [app/schema.sql](../app/schema.sql) creates HNSW and GIN indexes for vectors
+   and words. [app/hybrid.sql](../app/hybrid.sql) merges the three candidate lists.
+6. [app/database.py](../app/database.py) adds the bonuses, sorts the combined list
    and applies your requested limit.
-7. [tests/test_agents.py](tests/test_agents.py) runs against real PostgreSQL
+7. [tests/test_agents.py](../tests/test_agents.py) runs against real PostgreSQL
    in separate temporary schemas. With the database running, execute
    `.\.venv\Scripts\python.exe -m pytest -q` in another terminal.
 
 ## Evaluation and scaling
 
-For current results, see [routing evaluation](benchmarks/README.md) and
-[the classifier audit](benchmarks/precision.md). The older 12-case check
+For current results, see [routing evaluation](../benchmarks/README.md) and
+[the classifier audit](../benchmarks/precision.md). The older 12-case check
 below compares model sizes on a small set of examples.
 
 With PostgreSQL running, use `.\.venv\Scripts\python.exe -m pytest -q` for the
-test suite and `.\.venv\Scripts\python.exe evaluate.py` for the routing benchmark.
+test suite and `.\.venv\Scripts\python.exe -m scripts.evaluate` for the routing benchmark.
 The latter creates a temporary schema and removes it after the run. It needs
 permission to create schemas. It does not publish posts or call webhooks.
 
-The [benchmark](evaluate.py) checks 12 hand-labelled examples on the original
+The [benchmark](../scripts/evaluate.py) checks 12 hand-labelled examples on the original
 ten agents. Both models returned 19 expected matches and three extra matches
 out of 22 selections. That gives 86.4% precision, 100% recall and 92.7% F1.
 The extra matches were payment partners for an airline discount. The labels
@@ -462,7 +462,7 @@ the sample is too small to establish accuracy on new customer data.
 | 1,000 | 615 / 1,166 ms | 650 / 1,247 ms |
 | 10,000 | 803 / 1,541 ms | 745 / 1,123 ms |
 
-See the [original run](benchmarks/baseline.json) and [quantized run](benchmarks/phase8.json).
+See the [original run](../benchmarks/baseline.json) and [quantized run](../benchmarks/phase8.json).
 Phase 8 uses the 23 MB AVX2 quantized MiniLM reranker. The original model was
 91 MB. The smaller model preserved recipient sets but reordered one pair.
 
@@ -480,7 +480,7 @@ Use Python 3.14 and PowerShell. From the repository root run
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe setup_llm.py
+.\.venv\Scripts\python.exe -m scripts.setup_llm
 ```
 
 Choose one database setup.
@@ -488,7 +488,7 @@ Choose one database setup.
 - With [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)
   available on PATH, run
   `micromamba create -y -p "$PWD\.local\pg" -c conda-forge postgresql=16.15 pgvector=0.8.6`.
-  [local_db.py](local_db.py) starts an isolated PostgreSQL server on
+  [local_db.py](../scripts/local_db.py) starts an isolated PostgreSQL server on
   127.0.0.1:55432 and generates a password. Keep the ignored .local folder
   private. It contains the database, connection URL and model cache.
 - Alternatively set the environment variable `DATABASE_URL` to a dedicated

@@ -12,9 +12,10 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-from evaluate_relevance import DATA, PROFILES, DEFAULT, CUTOFFS, load_cases, metrics
-from preview_classifier import MODEL, predict, select
-from relevance_features import FEATURES, extract
+from scripts.evaluate_relevance import DATA, PROFILES, DEFAULT, CUTOFFS, load_cases, metrics
+from app.ml.inference import MODEL, predict, select
+from app.ml.relevance_features import FEATURES
+from scripts.extract_features import extract
 
 SEED = 42
 GRID = [i / 100 for i in range(1, 100)]

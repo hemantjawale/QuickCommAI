@@ -8,9 +8,9 @@ import re
 
 from app import database, reranker
 from app.models import Rerank, Search
-from evaluate import isolated
+from scripts.evaluate import isolated
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks" / "posts.csv"
 PROFILES = ROOT / "app" / "agents.json"
 

@@ -5,7 +5,7 @@ import csv
 
 import pytest
 
-import evaluate_relevance as bench
+import scripts.evaluate_relevance as bench
 
 
 def test_dataset_contract():

@@ -1,6 +1,6 @@
 # Deploy QuickCommAI on Render Free with Neon Free
 
-Use a single Render web service. The [Dockerfile](Dockerfile) builds React,
+Use a single Render web service. The [Dockerfile](../Dockerfile) builds React,
 then FastAPI serves the dashboard and API at the same address. Neon stores
 the data. You need a GitHub account with access to the repo, Neon and Render.
 You can skip Docker installation, a separate static site, Redis, persistent
@@ -10,7 +10,7 @@ disks, GPU hosting, paid workers, custom domains and paid AI keys.
 
 1. Sign in to [Neon](https://console.neon.tech/) and choose **Free**.
    Create a new project called `quickcomm`. Select AWS Singapore if available,
-   near the region in [render.yaml](render.yaml). Keep scale to zero enabled.
+   near the region in [render.yaml](../render.yaml). Keep scale to zero enabled.
 2. Open **SQL Editor** on the branch and database you will use. Run this
    once as the project owner. [Neon supports pgvector](https://neon.com/docs/extensions/pgvector).
 

@@ -12,7 +12,7 @@
   <a href="https://quickcomm-ai.onrender.com/"><strong>Open live demo</strong></a> &nbsp;·&nbsp;
   <a href="https://quickcomm-ai.onrender.com/?view=lab"><strong>Try the Routing Lab</strong></a> &nbsp;·&nbsp;
   <a href="https://quickcomm-ai.onrender.com/docs">API docs</a> &nbsp;·&nbsp;
-  <a href="DEPLOY.md">Deploy your own</a>
+  <a href="docs/DEPLOY.md">Deploy your own</a>
 </p>
 
 ---
@@ -132,8 +132,25 @@ and seeds missing profiles. Select **Connect** and enter your local operator
 key to test a custom message. The container uses template replies.
 
 For the native Windows build, local Qwen setup, permissions, tests and API
-examples, see the [developer guide](GUIDE.md). For Render and Neon, see
-the [deployment guide](DEPLOY.md).
+examples, see the [developer guide](docs/GUIDE.md). For Render and Neon, see
+the [deployment guide](docs/DEPLOY.md).
+
+## Repository layout
+
+```text
+app/           FastAPI routes, workers, storage and routing
+  ml/          Feature extraction and saved model inference
+frontend/      React dashboard and public assets
+scripts/       Setup, training, evaluation and preview commands
+benchmarks/    Datasets, trained models and evaluation results
+tests/         Backend and model tests
+docs/          Developer and deployment guides
+requirements/  Additional dependency lists for training and hosting
+```
+
+Run `python start.py` from the repository root for local development.
+Use `python -m scripts.<name>` for standalone tools, for example
+`python -m scripts.preview_classifier --help`.
 
 ## Explore the implementation
 
@@ -144,5 +161,5 @@ the [deployment guide](DEPLOY.md).
 | PostgreSQL and pgvector | [Schema](app/schema.sql) · [Hybrid query](app/hybrid.sql) · [Partnership rules](app/compatibility.py) |
 | ONNX inference | [Embeddings](app/embeddings.py) · [Reranker](app/reranker.py) · [Feedback](app/feedback.py) |
 | Background jobs | [Routing worker](app/worker.py) · [Inbox and replies](app/notifications.py) |
-| Machine learning | [Feature extraction](precision_features.py) · [Grouped validation](train_precision.py) · [Model comparison API](app/lab.py) |
+| Machine learning | [Feature extraction](app/ml/precision_features.py) · [Grouped validation](scripts/train_precision.py) · [Model comparison API](app/lab.py) |
 | Tests and deployment | [Backend tests](tests/) · [UI tests](frontend/src/main.test.tsx) · [Dockerfile](Dockerfile) · [Render Blueprint](render.yaml) |

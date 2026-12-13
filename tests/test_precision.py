@@ -4,8 +4,9 @@ import json
 
 import pytest
 
-from precision_features import COLUMNS, OUTPUT
-from preview_classifier import guarded_selection, preview
+from app.ml.precision_features import COLUMNS, OUTPUT
+from app.ml.inference import guarded_selection
+from scripts.preview_classifier import preview
 
 
 def test_protect_top_choice_even_if_models_agree_on_second():
@@ -30,7 +31,7 @@ def test_precision_preview_and_legacy_preview():
 
 def test_grouped_validation_and_holdout_isolation():
     pytest.importorskip("sklearn")
-    from train_precision import choose, fit, folds
+    from scripts.train_precision import choose, fit, folds
 
     rows = [{"group": i, "variant": v} for i in range(10) for v in ("clean", "typo")]
     seen = []
@@ -46,7 +47,7 @@ def test_grouped_validation_and_holdout_isolation():
 
 def test_recall_floor_for_each_variant():
     pytest.importorskip("sklearn")
-    from train_precision import allowed
+    from scripts.train_precision import allowed
 
     prior = {v: {"correct": 16, "missed": 4} for v in ("clean", "typo")}
     assert allowed({**prior, "clean": {"correct": 15, "missed": 5}}, prior)

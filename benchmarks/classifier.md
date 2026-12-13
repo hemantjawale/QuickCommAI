@@ -11,7 +11,7 @@ To score one post using the [saved model](classifier.json), supply a publisher
 and a message. The preview only needs the app dependencies.
 
 ```powershell
-.\.venv\Scripts\python.exe preview_classifier.py "Airtel" "Our first fitness tracker needs an ecommerce launch partner"
+.\.venv\Scripts\python.exe -m scripts.preview_classifier "Airtel" "Our first fitness tracker needs an ecommerce launch partner"
 ```
 
 Flipkart scores about 0.55 and is the only agent above the selected cutoff
@@ -21,8 +21,8 @@ calibrated probabilities.
 To retrain, install the additional ML dependency and run the trainer.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt
-.\.venv\Scripts\python.exe train_classifier.py
+.\.venv\Scripts\python.exe -m pip install -r requirements/ml.txt
+.\.venv\Scripts\python.exe -m scripts.train_classifier
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
@@ -40,7 +40,7 @@ their 150 typo variants go through the withdrawal check. Nine inputs are
 blocked before classification. This leaves 291 × 9 = 2,619 training pairs,
 including 360 positives and 2,259 negatives.
 
-[Feature extraction](../relevance_features.py) uses the existing search and
+[Feature extraction](../app/ml/relevance_features.py) uses the existing search and
 reranking models without feedback. Each candidate gets seven numbers.
 
 1. Cosine similarity between the post and profile.
@@ -58,7 +58,7 @@ The pretrained language models stay fixed. We train the decision layer.
 
 ## How we chose the classifier
 
-[Training code](../train_classifier.py) fits all three models on the training
+[Training code](../scripts/train_classifier.py) fits all three models on the training
 split. Logistic regression uses standardization fitted on those same rows.
 The tree has depth at most five. The forest averages 50 trees of depth at
 most six. Random seed is 42.
@@ -76,7 +76,7 @@ old engine uses the Phase 10 development grid for comparison.
 | Random forest | 0.24 | 67.69% |
 
 Only the winning classifier is evaluated on test. The saved forest stores
-plain numeric splits and leaf scores. [Preview code](../preview_classifier.py)
+plain numeric splits and leaf scores. [Preview code](../scripts/preview_classifier.py)
 walks each tree and averages its scores. The trainer checked this calculation
 against scikit-learn on all 4,365 eligible pairs.
 

@@ -2,7 +2,7 @@
 
 from uuid import uuid4
 
-from build_lab import selected
+from scripts.build_lab import selected
 
 PATH = "/api/v1/agents/compare"
 

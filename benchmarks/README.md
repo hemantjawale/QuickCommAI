@@ -6,8 +6,8 @@ when to send nothing.
 ## Run locally
 
 From the repository root with the project's PostgreSQL and search models ready,
-run `.\.venv\Scripts\python.exe evaluate_relevance.py`. The script creates a
-temporary PostgreSQL schema using [the same isolation helper](../evaluate.py)
+run `.\.venv\Scripts\python.exe -m scripts.evaluate_relevance`. The script creates a
+temporary PostgreSQL schema using [the same isolation helper](../scripts/evaluate.py)
 as the scale benchmark. It requires schema creation privileges, seeds the ten
 [demo agents](../app/agents.json), uses no feedback history and removes the
 schema on exit. It never publishes posts. No training takes place.

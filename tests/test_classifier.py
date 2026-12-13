@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from preview_classifier import MODEL, predict, preview, select
+from app.ml.inference import MODEL, predict, select
+from scripts.preview_classifier import preview
 
 
 def test_selection_respects_cutoff_and_limit():
@@ -29,7 +30,7 @@ def test_offline_preview_excludes_author_and_honours_withdrawals():
 
 def test_split_isolation():
     pytest.importorskip("sklearn")
-    from train_classifier import training_pairs, tune
+    from scripts.train_classifier import training_pairs, tune
 
     def row(split, value):
         return {"split": split, "variant": "clean", "expected": ["a"], "candidates": [
@@ -44,7 +45,7 @@ def test_split_isolation():
 
 def test_json_inference_matches_all_estimators():
     pytest.importorskip("sklearn")
-    from train_classifier import FEATURES, estimators, export
+    from scripts.train_classifier import FEATURES, estimators, export
 
     x = [[i / 100] * len(FEATURES) for i in range(100)]
     y = [int(i >= 60) for i in range(100)]

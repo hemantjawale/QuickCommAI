@@ -106,7 +106,7 @@ def test_webhook_needs_exact_approval_and_signs_body(monkeypatch):
         notifications.deliver(item)
 
 
-@pytest.mark.skipif(not (replies.LLM / "bin/llama-completion.exe").exists(), reason="Run setup_llm.py")
+@pytest.mark.skipif(not (replies.LLM / "bin/llama-completion.exe").exists(), reason="Run python -m scripts.setup_llm")
 def test_local_model_uses_approved_terms():
     offer = replies.OFFERS[0]
     assert replies.draft(offer) in ["Demo offer: " + s for s in replies.allowed_replies(offer)]

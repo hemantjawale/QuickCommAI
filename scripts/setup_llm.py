@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import urlretrieve
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parent / ".local" / "llm"
+ROOT = Path(__file__).resolve().parents[1] / ".local" / "llm"
 RUNTIME = "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cpu-x64.zip"
 MODEL = ("https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/"
          "9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf")

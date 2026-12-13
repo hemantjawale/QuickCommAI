@@ -34,12 +34,12 @@ unseen companies are needed before enabling this for live notifications.
 
 ## How the experiment works
 
-1. [Feature extraction](../precision_features.py) adds eight signals to
+1. [Feature extraction](../app/ml/precision_features.py) adds eight signals to
    the seven from Phase 11. It compares the post separately with each
    agent's services and desired opportunities, and measures the gap to the
    best peer on both. It also records shared industry, requests, closed
    offers and status updates. The English phrase checks can misread context.
-2. [Training](../train_precision.py) uses five grouped folds across 30 training
+2. [Training](../scripts/train_precision.py) uses five grouped folds across 30 training
    scenarios. Each post and its typo stay together with related posts. The
    original forest is refitted inside each fold for a fair comparison. The
    separate development set is scored by models fitted on all training rows.
@@ -63,7 +63,7 @@ unseen companies are needed before enabling this for live notifications.
    Recall still fell by about seven points on both challenge and
    [confirmation](confirmation.csv). These sets informed the final rule,
    so treat both as development checks.
-6. The [final preview](../preview_classifier.py) protects the Phase 11
+6. The [final preview](../scripts/preview_classifier.py) protects the Phase 11
    top suggestion above its 0.24 cutoff on explicit requests when the new
    model omitted it, even if both lists share a lower-ranked agent. It
    adds at most one agent, respects the five-agent cap, and skips the
@@ -78,14 +78,14 @@ Run in PowerShell from the repo root with the local PostgreSQL and model
 setup, using the Phase 11 model checked into this revision.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt
-.\.venv\Scripts\python.exe train_precision.py
-.\.venv\Scripts\python.exe check_precision.py
+.\.venv\Scripts\python.exe -m pip install -r requirements/ml.txt
+.\.venv\Scripts\python.exe -m scripts.train_precision
+.\.venv\Scripts\python.exe -m scripts.check_precision
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
 Training rewrites the Phase 12 model, results and original test predictions.
-The [extra evaluator](../check_precision.py) only scores saved models. It
+The [extra evaluator](../scripts/check_precision.py) only scores saved models. It
 rewrites the three additional prediction and result files. Both use disposable
 schemas, the ten seeded profiles and no feedback history. Running these
 commands does not send notifications. To compare your own message, run

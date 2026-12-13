@@ -2,7 +2,7 @@
 
 import uvicorn
 
-from local_db import start_database
+from scripts.local_db import start_database
 
 if __name__ == "__main__":
     start_database()

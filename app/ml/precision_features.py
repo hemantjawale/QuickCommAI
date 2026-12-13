@@ -7,7 +7,7 @@ import re
 import numpy as np
 
 from app.embeddings import embed
-from relevance_features import FEATURES, ROOT
+from app.ml.relevance_features import FEATURES, ROOT
 
 CONTEXT = ["same_industry", "request", "closed", "status_update",
            "provides", "wants", "provides_gap", "wants_gap"]

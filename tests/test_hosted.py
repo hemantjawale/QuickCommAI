@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app import database
 from app.main import app
-from evaluate import isolated
+from scripts.evaluate import isolated
 
 
 def test_hosted_preview_and_queue(monkeypatch):

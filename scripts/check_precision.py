@@ -4,11 +4,11 @@ import csv
 import json
 
 from app import database
-from evaluate import isolated
-from evaluate_relevance import load_cases, metrics
-from precision_features import augment, COLUMNS, OUTPUT
-from preview_classifier import guarded_selection, predict, select, MODEL
-from relevance_features import FEATURES, features
+from scripts.evaluate import isolated
+from scripts.evaluate_relevance import load_cases, metrics
+from app.ml.precision_features import augment, COLUMNS, OUTPUT
+from app.ml.inference import guarded_selection, predict, select, MODEL
+from app.ml.relevance_features import FEATURES, features
 
 
 def route(model, candidates):

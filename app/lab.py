@@ -9,9 +9,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app import database, reranker
 from app.embeddings import embed
-from precision_features import COLUMNS, OUTPUT, augment
-from preview_classifier import MODEL, guarded_selection, predict, select
-from relevance_features import features
+from app.ml.precision_features import COLUMNS, OUTPUT, augment
+from app.ml.inference import MODEL, guarded_selection, predict, select
+from app.ml.relevance_features import features
 
 
 class LabQuery(BaseModel):

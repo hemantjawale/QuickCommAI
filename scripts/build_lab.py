@@ -4,10 +4,10 @@ import json
 
 from app import database
 from app.lab import LabQuery, compare, models
-from evaluate import isolated
-from evaluate_relevance import load_cases, metrics
-from precision_features import COLUMNS, OUTPUT
-from relevance_features import ROOT
+from scripts.evaluate import isolated
+from scripts.evaluate_relevance import load_cases, metrics
+from app.ml.precision_features import COLUMNS, OUTPUT
+from app.ml.relevance_features import ROOT
 
 EXAMPLES = {
     "Meal deal": ("Swiggy", "Diwali discounts on food delivery orders"),
