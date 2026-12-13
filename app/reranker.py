@@ -63,13 +63,13 @@ def rank_candidates(query, embedding=None):
     return rerank(query, candidates, history)
 
 
-def rerank(query, candidates, history):
-    # Treat explicit withdrawals conservatively until posts have expiry metadata.
-    if re.search(r"\b(cancelled|canceled|expired|withdrawn|no longer available)\b",
-                 query.text, re.IGNORECASE):
-        return {"evaluated": 0, "threshold": query.threshold, "passed": 0, "matches": [],
-                "skipped": "The post mentions a cancellation, withdrawal or expiry."}
+def withdrawn(text):
+    return bool(re.search(r"\b(cancelled|canceled|expired|withdrawn|no longer available)\b",
+                          text, re.IGNORECASE))
 
+
+def score_candidates(query, candidates, history):
+    # Training needs every candidate, including those below the live cutoff.
     questions = []
     for row in candidates:
         prompts = {"original post": query.text}
@@ -99,12 +99,22 @@ def rerank(query, candidates, history):
                 winner, final = name, partner_score
         # Apply the adjustment before filtering so a close call can change.
         scores_for_agent = feedback.personalize(final, history.get(row["id"], {}))
-        if scores_for_agent["final_score"] >= query.threshold:
-            result = {k: v for k, v in row.items() if k != "interest_manifesto"}
-            result.update(scores_for_agent, matched_on=winner, checks=checks)
-            ranked.append(result)
+        result = {k: v for k, v in row.items() if k != "interest_manifesto"}
+        result.update(scores_for_agent, matched_on=winner, checks=checks)
+        ranked.append(result)
 
     # Python's stable sort keeps the Phase 3 order for tied model scores.
     ranked.sort(key=lambda row: -row["final_score"])
+    return ranked
+
+
+def rerank(query, candidates, history):
+    # Treat explicit withdrawals conservatively until posts have expiry metadata.
+    if withdrawn(query.text):
+        return {"evaluated": 0, "threshold": query.threshold, "passed": 0, "matches": [],
+                "skipped": "The post mentions a cancellation, withdrawal or expiry."}
+
+    ranked = [row for row in score_candidates(query, candidates, history)
+              if row["final_score"] >= query.threshold]
     return {"evaluated": len(candidates), "threshold": query.threshold,
             "passed": len(ranked), "matches": ranked[:query.limit]}

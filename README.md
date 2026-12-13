@@ -1,8 +1,22 @@
-# QuickCommAI · Phase 10
+# QuickCommAI · Phase 11
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Publish a local post, inspect the recipients' inboxes and read
 their replies. All demo offers are simulated. External delivery is off by default.
+
+## Phase 11 · Try the trained relevance classifier
+
+After the database and local search models are ready, try this from the repo root.
+
+```powershell
+.\.venv\Scripts\python.exe preview_classifier.py "Airtel" "Our first fitness tracker needs an ecommerce launch partner"
+```
+
+The saved random forest selects Flipkart for this example. The command uses
+temporary demo profiles and sends no alerts. Live routing still uses the
+existing engine. On clean test posts, the forest found more intended agents
+but also made more mistakes than tuning the existing cutoff alone.
+See the [training guide and comparison](benchmarks/classifier.md).
 
 ## Phase 10 · How well does routing work?
 

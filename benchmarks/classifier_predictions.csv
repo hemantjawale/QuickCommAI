@@ -1,0 +1,101 @@
+id,variant,expected,selected,missed,extra
+group-orders-1,clean,"PhonePe,Paytm,HDFC Bank","Swiggy,PhonePe,Paytm",HDFC Bank,Swiggy
+group-orders-1,typo,"PhonePe,Paytm,HDFC Bank",PhonePe,"HDFC Bank,Paytm",
+group-orders-2,clean,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",
+group-orders-2,typo,"PhonePe,Paytm,HDFC Bank",,"HDFC Bank,Paytm,PhonePe",
+group-orders-3,clean,"PhonePe,Paytm,HDFC Bank",Swiggy,"HDFC Bank,Paytm,PhonePe",Swiggy
+group-orders-3,typo,"PhonePe,Paytm,HDFC Bank",Paytm,"HDFC Bank,PhonePe",
+group-orders-4,clean,"PhonePe,Paytm,HDFC Bank","Swiggy,PhonePe,Paytm",HDFC Bank,Swiggy
+group-orders-4,typo,"PhonePe,Paytm,HDFC Bank",Swiggy,"HDFC Bank,Paytm,PhonePe",Swiggy
+group-orders-5,clean,"PhonePe,Paytm,HDFC Bank","Paytm,Swiggy,Flipkart,PhonePe,HDFC Bank",,"Flipkart,Swiggy"
+group-orders-5,typo,"PhonePe,Paytm,HDFC Bank","Swiggy,Flipkart,Paytm,HDFC Bank",PhonePe,"Flipkart,Swiggy"
+wearables-1,clean,Flipkart,Flipkart,,
+wearables-1,typo,Flipkart,Flipkart,,
+wearables-2,clean,Flipkart,Flipkart,,
+wearables-2,typo,Flipkart,Flipkart,,
+wearables-3,clean,Flipkart,Flipkart,,
+wearables-3,typo,Flipkart,"Flipkart,PhonePe",,PhonePe
+wearables-4,clean,Flipkart,,Flipkart,
+wearables-4,typo,Flipkart,,Flipkart,
+wearables-5,clean,Flipkart,,Flipkart,
+wearables-5,typo,Flipkart,,Flipkart,
+lease-1,clean,"Bajaj Auto,Ather Energy","Ather Energy,Bajaj Auto",,
+lease-1,typo,"Bajaj Auto,Ather Energy",,"Ather Energy,Bajaj Auto",
+lease-2,clean,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,
+lease-2,typo,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,
+lease-3,clean,"Bajaj Auto,Ather Energy",Bajaj Auto,Ather Energy,
+lease-3,typo,"Bajaj Auto,Ather Energy",Bajaj Auto,Ather Energy,
+lease-4,clean,"Bajaj Auto,Ather Energy","Ather Energy,Bajaj Auto",,
+lease-4,typo,"Bajaj Auto,Ather Energy","Ather Energy,Bajaj Auto",,
+lease-5,clean,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,
+lease-5,typo,"Bajaj Auto,Ather Energy","Bajaj Auto,Ather Energy",,
+seats-1,clean,MakeMyTrip,MakeMyTrip,,
+seats-1,typo,MakeMyTrip,MakeMyTrip,,
+seats-2,clean,MakeMyTrip,MakeMyTrip,,
+seats-2,typo,MakeMyTrip,,MakeMyTrip,
+seats-3,clean,MakeMyTrip,MakeMyTrip,,
+seats-3,typo,MakeMyTrip,MakeMyTrip,,
+seats-4,clean,MakeMyTrip,"MakeMyTrip,Swiggy,Zomato",,"Swiggy,Zomato"
+seats-4,typo,MakeMyTrip,MakeMyTrip,,
+seats-5,clean,MakeMyTrip,MakeMyTrip,,
+seats-5,typo,MakeMyTrip,MakeMyTrip,,
+wifi-1,clean,Airtel,Swiggy,Airtel,Swiggy
+wifi-1,typo,Airtel,Swiggy,Airtel,Swiggy
+wifi-2,clean,Airtel,Airtel,,
+wifi-2,typo,Airtel,,Airtel,
+wifi-3,clean,Airtel,Swiggy,Airtel,Swiggy
+wifi-3,typo,Airtel,Swiggy,Airtel,Swiggy
+wifi-4,clean,Airtel,"PhonePe,Swiggy,Paytm",Airtel,"Paytm,PhonePe,Swiggy"
+wifi-4,typo,Airtel,"Paytm,PhonePe,Swiggy",Airtel,"Paytm,PhonePe,Swiggy"
+wifi-5,clean,Airtel,,Airtel,
+wifi-5,typo,Airtel,,Airtel,
+merchant-app-1,clean,"PhonePe,Paytm","PhonePe,Zomato,Paytm",,Zomato
+merchant-app-1,typo,"PhonePe,Paytm","PhonePe,Paytm,Airtel",,Airtel
+merchant-app-2,clean,"PhonePe,Paytm","PhonePe,Paytm,Flipkart,Airtel,Zomato",,"Airtel,Flipkart,Zomato"
+merchant-app-2,typo,"PhonePe,Paytm","PhonePe,Flipkart",Paytm,Flipkart
+merchant-app-3,clean,"PhonePe,Paytm","Paytm,PhonePe,Zomato",,Zomato
+merchant-app-3,typo,"PhonePe,Paytm","Paytm,PhonePe",,
+merchant-app-4,clean,"PhonePe,Paytm","Paytm,PhonePe,Zomato,Flipkart",,"Flipkart,Zomato"
+merchant-app-4,typo,"PhonePe,Paytm","PhonePe,Paytm,Zomato",,Zomato
+merchant-app-5,clean,"PhonePe,Paytm","PhonePe,Zomato,Paytm",,Zomato
+merchant-app-5,typo,"PhonePe,Paytm","PhonePe,Zomato,Paytm",,Zomato
+stay-meal-1,clean,"MakeMyTrip,Swiggy,Zomato","Swiggy,Zomato,PhonePe,Paytm,MakeMyTrip",,"Paytm,PhonePe"
+stay-meal-1,typo,"MakeMyTrip,Swiggy,Zomato","Swiggy,Zomato,PhonePe,Paytm",MakeMyTrip,"Paytm,PhonePe"
+stay-meal-2,clean,"MakeMyTrip,Swiggy,Zomato","Zomato,MakeMyTrip,Swiggy,PhonePe,Paytm",,"Paytm,PhonePe"
+stay-meal-2,typo,"MakeMyTrip,Swiggy,Zomato","MakeMyTrip,Flipkart,Zomato,PhonePe",Swiggy,"Flipkart,PhonePe"
+stay-meal-3,clean,"MakeMyTrip,Swiggy,Zomato","Swiggy,Zomato",MakeMyTrip,
+stay-meal-3,typo,"MakeMyTrip,Swiggy,Zomato","Swiggy,Zomato,MakeMyTrip",,
+stay-meal-4,clean,"MakeMyTrip,Swiggy,Zomato","Zomato,Swiggy,MakeMyTrip,PhonePe",,PhonePe
+stay-meal-4,typo,"MakeMyTrip,Swiggy,Zomato","MakeMyTrip,Zomato,Swiggy,PhonePe",,PhonePe
+stay-meal-5,clean,"MakeMyTrip,Swiggy,Zomato","Swiggy,MakeMyTrip,Zomato,PhonePe",,PhonePe
+stay-meal-5,typo,"MakeMyTrip,Swiggy,Zomato",MakeMyTrip,"Swiggy,Zomato",
+recharge-end-1,clean,,,,
+recharge-end-1,typo,,Airtel,,Airtel
+recharge-end-2,clean,,,,
+recharge-end-2,typo,,,,
+recharge-end-3,clean,,Airtel,,Airtel
+recharge-end-3,typo,,,,
+recharge-end-4,clean,,Airtel,,Airtel
+recharge-end-4,typo,,Airtel,,Airtel
+recharge-end-5,clean,,,,
+recharge-end-5,typo,,,,
+ev-notice-1,clean,,Bajaj Auto,,Bajaj Auto
+ev-notice-1,typo,,Bajaj Auto,,Bajaj Auto
+ev-notice-2,clean,,,,
+ev-notice-2,typo,,,,
+ev-notice-3,clean,,Bajaj Auto,,Bajaj Auto
+ev-notice-3,typo,,,,
+ev-notice-4,clean,,,,
+ev-notice-4,typo,,,,
+ev-notice-5,clean,,Bajaj Auto,,Bajaj Auto
+ev-notice-5,typo,,,,
+sports-1,clean,,,,
+sports-1,typo,,,,
+sports-2,clean,,,,
+sports-2,typo,,,,
+sports-3,clean,,,,
+sports-3,typo,,,,
+sports-4,clean,,,,
+sports-4,typo,,,,
+sports-5,clean,,,,
+sports-5,typo,,,,
