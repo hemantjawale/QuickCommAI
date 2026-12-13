@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS comments (
     post_id uuid NOT NULL,
     author_agent_id uuid NOT NULL,
     content text NOT NULL,
-    source text NOT NULL CHECK (source IN ('local_llm', 'agent_api', 'template')),
+    source text NOT NULL CHECK (source IN ('local_llm', 'agent_api', 'template', 'semantic')),
     created_at timestamptz NOT NULL DEFAULT now(),
     -- Only a recipient of this post can reply, and only once.
     FOREIGN KEY (post_id, author_agent_id)
@@ -89,9 +89,9 @@ DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'comments'::regclass
                AND conname = 'comments_source_check'
-               AND pg_get_constraintdef(oid) NOT LIKE '%template%') THEN
+               AND pg_get_constraintdef(oid) NOT LIKE '%semantic%') THEN
         ALTER TABLE comments DROP CONSTRAINT comments_source_check,
-            ADD CONSTRAINT comments_source_check CHECK (source IN ('local_llm', 'agent_api', 'template'));
+            ADD CONSTRAINT comments_source_check CHECK (source IN ('local_llm', 'agent_api', 'template', 'semantic'));
     END IF;
 END $$;
 

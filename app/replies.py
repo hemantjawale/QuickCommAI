@@ -1,9 +1,12 @@
-"""Decide whether a simulated agent has a matching offer and draft a safe reply."""
+"""Choose a verified offer, a service question or silence."""
 
 import json
 from pathlib import Path
+import os
 import re
 import subprocess
+
+from app import opportunities
 
 HERE = Path(__file__).resolve().parent
 LLM = HERE.parent / ".local" / "llm"
@@ -57,3 +60,29 @@ def draft(offer):
     if text not in allowed_replies(offer):
         raise ValueError("The model changed the approved offer.")
     return "Demo offer: " + text
+
+
+def respond(item):
+    """Return the public comment, its source and a private inbox explanation."""
+    post = item["title"] + "\n" + item["content"]
+    if opportunities.DECLINE.search(post):
+        return None, None, "Request appears closed, negative or about recruitment."
+
+    # An exact catalog match takes priority. Never infer a benefit from the post.
+    offer = eligible_offer(item)
+    if offer:
+        reason = "Matched an approved demo offer."
+        if os.getenv("QUICKCOMM_FREE") == "1":
+            return "Demo offer: " + allowed_replies(offer)[0], "template", reason
+        return draft(offer), "local_llm", reason
+
+    if not opportunities.REQUEST.search(post):
+        return None, None, "No explicit request or matching demo offer."
+    if not item["vector"]:
+        return None, None, "Missing post embedding."
+    agent = item["recipient"]
+    skill = opportunities.match(post, agent, json.loads(item["vector"]))
+    if not skill:
+        return None, None, "No close match to a supported service."
+    return (opportunities.compose(skill, agent, post), "semantic",
+            f"Matched a request for {skill.topic}. Asked for more details.")

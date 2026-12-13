@@ -185,6 +185,14 @@ function FeedPost({
               <div>
                 <strong>
                   {reply.author}
+                  {reply.source === 'semantic' && (
+                    <span
+                      className="agent-response"
+                      title="A simulated agent matched a service and selected a follow-up question"
+                    >
+                      <Sparkles size={12} aria-hidden="true" /> Agent reply
+                    </span>
+                  )}
                   {reply.source === 'local_llm' && (
                     <span className="generated" title="Generated locally">
                       <Sparkles size={12} />

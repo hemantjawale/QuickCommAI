@@ -8,7 +8,7 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
-from app import database, feedback
+from app import database, feedback, opportunities
 from app.models import Search
 from app.compatibility import RULES
 from app.embeddings import HOSTED, conserve_memory, download_files, embed, run_model
@@ -62,7 +62,7 @@ def rank_candidates(query, embedding=None):
         embedding = embed(query.text)
     candidates = database.hybrid_search(shortlist, include_profiles=True, embedding=embedding)
     history = feedback.history(candidates, embedding) if query.use_feedback else {}
-    return rerank(query, candidates, history)
+    return rerank(query, candidates, history, embedding)
 
 
 def withdrawn(text):
@@ -70,7 +70,7 @@ def withdrawn(text):
                           text, re.IGNORECASE))
 
 
-def score_candidates(query, candidates, history):
+def score_candidates(query, candidates, history, embedding=None):
     # Training needs every candidate, including those below the live cutoff.
     questions = []
     for row in candidates:
@@ -80,6 +80,14 @@ def score_candidates(query, candidates, history):
         for rule in RULES:
             if rule["reason"] in row["business_reasons"]:
                 prompts.update({q: q for q in rule["partner_queries"]})
+        # Only live routing and its preview use request-specific probes.
+        # Offline classifier features must stay consistent with training.
+        if embedding is not None:
+            name = row["company_name"]
+            skill = opportunities.match(query.text, name, embedding)
+            if skill:
+                probe = opportunities.PROBES.get(name, opportunities.PROBES.get(skill.topic, skill.topic))
+                prompts["Requested service: " + skill.topic] = probe
         questions.append(prompts)
 
     pairs = [(text, row["interest_manifesto"])
@@ -110,13 +118,13 @@ def score_candidates(query, candidates, history):
     return ranked
 
 
-def rerank(query, candidates, history):
+def rerank(query, candidates, history, embedding=None):
     # Treat explicit withdrawals conservatively until posts have expiry metadata.
     if withdrawn(query.text):
         return {"evaluated": 0, "threshold": query.threshold, "passed": 0, "matches": [],
                 "skipped": "The post mentions a cancellation, withdrawal or expiry."}
 
-    ranked = [row for row in score_candidates(query, candidates, history)
+    ranked = [row for row in score_candidates(query, candidates, history, embedding)
               if row["final_score"] >= query.threshold]
     return {"evaluated": len(candidates), "threshold": query.threshold,
             "passed": len(ranked), "matches": ranked[:query.limit]}

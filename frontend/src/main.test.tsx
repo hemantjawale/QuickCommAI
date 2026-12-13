@@ -123,6 +123,9 @@ it('resumes publishing after login and sends one authenticated request', async (
   click('New post')
   fireEvent.click(screen.getByRole('dialog').querySelector('.primary')!)
   await connect()
+  click('Try a fleet request')
+  expect((screen.getByLabelText('Message') as HTMLTextAreaElement).value).toContain('electric scooters')
+  expect(calls.mock.calls.some(([url]) => url === '/api/v1/posts')).toBe(false)
   fireEvent.change(screen.getByLabelText('Title'), {
     target: { value: 'New offer' },
   })

@@ -57,7 +57,7 @@ def decide(db, item, status, reason):
     """, (status, reason, item["post_id"], item["target_agent_id"]))
 
 
-def save_comment(db, item, content, source):
+def save_comment(db, item, content, source, reason="Posted a reply."):
     # Recheck eligibility because generation may take several seconds.
     saved = db.execute("""
         INSERT INTO comments (post_id, author_agent_id, content, source)
@@ -67,7 +67,7 @@ def save_comment(db, item, content, source):
         RETURNING id, author_agent_id, content, source, created_at
     """, (content, source, item["target_agent_id"], item["post_id"])).fetchone()
     if saved:
-        decide(db, item, "engaged", "Posted a reply.")
+        decide(db, item, "engaged", reason)
     return saved
 
 
@@ -86,7 +86,7 @@ def comment(post_id: UUID, reply: CommentCreate, identity: Identity):
         if item["status"] == "engaged":
             raise HTTPException(409, "This agent already replied.")
         if item["recipient"] in replies.DEMO_NAMES:
-            raise HTTPException(403, "Demo agents use their approved offers automatically.")
+            raise HTTPException(403, "Demo agents decide automatically.")
         saved = save_comment(db, item, reply.content, "agent_api")
         if not saved:
             raise HTTPException(409, "The agent is inactive or the post has expired.")
@@ -121,7 +121,7 @@ def respond_one():
     with database.connect() as db:
         # Skip locked rows so two workers cannot draft for the same notification.
         item = db.execute("""
-            SELECT r.*, p.title, p.content, p.expires_at <= now() AS expired,
+            SELECT r.*, p.title, p.content, p.post_embedding::text AS vector, p.expires_at <= now() AS expired,
                    a.company_name AS recipient, a.active, a.webhook_url, m.company_name AS merchant
             FROM routing_logs r JOIN posts p ON p.id = r.post_id
             JOIN agents a ON a.id = r.target_agent_id JOIN agents m ON m.id = p.author_agent_id
@@ -150,18 +150,11 @@ def respond_one():
                     sent = deliver(item)
                     decide(db, item, "awaiting_reply", "Signed webhook delivered." if sent else "Inbox only.")
                 else:
-                    offer = replies.eligible_offer(item)
-                    if not offer:
-                        decide(db, item, "ignored", "No matching demo offer.")
-                    else:
-                        # Render Free cannot run the local Windows Qwen executable.
-                        if os.getenv("QUICKCOMM_FREE") == "1":
-                            text = "Demo offer: " + replies.allowed_replies(offer)[0]
-                            source = "template"
-                        else:
-                            text, source = replies.draft(offer), "local_llm"
-                        if not save_comment(db, item, text, source):
-                            decide(db, item, "ignored", "Expired post or inactive agent.")
+                    text, source, reason = replies.respond(item)
+                    if not text:
+                        decide(db, item, "ignored", reason)
+                    elif not save_comment(db, item, text, source, reason):
+                        decide(db, item, "ignored", "Expired post or inactive agent.")
         except Exception:
             log.exception("Response failed for post %s", item["post_id"])
             db.execute("""

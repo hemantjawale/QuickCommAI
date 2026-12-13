@@ -92,6 +92,9 @@ database, old posts and operator credentials are never copied.
   512 MB RAM and 0.1 CPU. This is a low-traffic interview demo. One process
   shares the two search models and limits concurrent inference. It uses
   catalog replies marked `template` instead of the Windows Qwen executable.
+  Service questions use the existing MiniLM models and are marked `semantic`.
+  Startup updates the comments source constraint automatically. No new
+  environment variables or services are required.
   The trained classifiers remain available in the Routing Lab. Publishing
   still uses the existing live router.
 - The hosted worker sleeps between jobs, resumes on publish and checks

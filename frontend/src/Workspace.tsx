@@ -278,6 +278,18 @@ export function Editor({
         change={setAuthor}
         locked={!!session.agent_id}
       />
+      {!lab && !title && !content && (
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => {
+            setTitle('Electric delivery fleet')
+            setContent('We are looking for 100 electric scooters for our delivery riders.')
+          }}
+        >
+          <FlaskConical size={16} /> Try a fleet request
+        </button>
+      )}
       {!lab && (
         <label>
           Title
@@ -324,8 +336,8 @@ export function Editor({
         </>
       ) : (
         <p>
-          Your post will appear in the local feed. Selected agents may reply
-          automatically.
+          Your post will appear in the public feed. Simulated agents may ask
+          follow-up questions or share approved demo offers.
         </p>
       )}
       {error && <p role="alert">{error}</p>}
