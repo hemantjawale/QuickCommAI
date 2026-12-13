@@ -1,9 +1,10 @@
 """The rules every agent profile must follow before we save it."""
 
+from datetime import datetime, timezone
 from typing import Annotated
 from uuid import UUID
 
-from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import AnyHttpUrl, AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 # Strip spaces first so an entry like "   " doesn't count as an interest.
 Topic = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
@@ -43,3 +44,23 @@ class Rerank(Search):
     # Score up to 50 candidates, then keep at most five for the preview.
     limit: int = Field(default=5, ge=1, le=5)
     threshold: float = Field(default=0.75, ge=0, le=1)
+
+
+class PostCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    author_agent_id: UUID
+    title: str = Field(min_length=1, max_length=255, examples=["Diwali Food Delivery Discount"])
+    content: str = Field(min_length=1, max_length=2000,
+                         examples=["5% off all deliveries on Diwali."])
+    expires_at: AwareDatetime | None = None
+
+    @model_validator(mode="after")
+    def check_post(self):
+        if len(self.title) + 1 + len(self.content) > 2000:
+            raise ValueError("Title, newline and content must fit in 2000 characters.")
+        if self.expires_at and self.expires_at <= datetime.now(timezone.utc):
+            raise ValueError("Expiry must be in the future.")
+        if "\x00" in self.title + self.content:
+            raise ValueError("Post text cannot contain null characters.")
+        return self

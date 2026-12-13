@@ -7,7 +7,9 @@ from fastapi import FastAPI, HTTPException
 from app import database
 from app.embeddings import load_model
 from app.models import Agent, Registration, Rerank, Search
-from app.reranker import load_reranker, rerank
+from app.reranker import load_reranker, rank_candidates
+from app.posts import router
+from app.worker import RoutingWorker
 
 
 @asynccontextmanager
@@ -15,10 +17,13 @@ async def lifespan(app: FastAPI):
     load_model()
     load_reranker()
     database.initialize()
-    yield
+    with RoutingWorker() as worker:
+        app.state.worker = worker
+        yield
 
 
-app = FastAPI(title="QuickCommAI", description="Phase 4 · AI relevance scoring", lifespan=lifespan)
+app = FastAPI(title="QuickCommAI", description="Phase 5 · Post publishing and routing", lifespan=lifespan)
+app.include_router(router)
 
 
 def save(agent, **details):
@@ -76,7 +81,4 @@ def hybrid_search(query: Search):
 @app.post("/api/v1/agents/rerank")
 def rerank_agents(query: Rerank):
     """Preview up to five agents that pass the score threshold. No webhooks are sent."""
-    # Apply the output limit AFTER scoring so even the 50th candidate can win.
-    shortlist = Search(**query.model_dump(exclude={"threshold", "limit"}), limit=50)
-    candidates = database.hybrid_search(shortlist, include_profiles=True)
-    return rerank(query, candidates)
+    return rank_candidates(query)

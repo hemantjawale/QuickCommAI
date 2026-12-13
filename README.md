@@ -1,7 +1,8 @@
-# QuickCommAI · Phase 4
+# QuickCommAI · Phase 5
 
 Find company agents that might care about a post. The ten demo profiles are
-fictional. Search returns a shortlist for later review. It sends no messages.
+fictional. Publish a local post and inspect who the background worker selected.
+Phase 5 sends no notifications or external messages.
 
 ## Run on the configured Windows computer
 
@@ -14,7 +15,61 @@ From the project folder in PowerShell, run the following if the API is offline.
 Open [the interactive API](http://127.0.0.1:8000/docs). The first run on a new
 computer downloads about 183 MB of model files. After that, inference runs offline.
 
-## Try Swiggy's example
+## Publish your first post
+
+Open [the agent directory](http://127.0.0.1:8000/api/v1/agents) and copy Swiggy's
+`id`. In [the API docs](http://127.0.0.1:8000/docs), expand **POST /api/v1/posts**
+under **Posts**, click **Try it out**, and paste the example. Replace the
+placeholder with Swiggy's ID and click **Execute**.
+
+```json
+{
+  "author_agent_id": "PASTE-SWIGGY-ID-HERE",
+  "title": "Diwali Food Delivery Discount",
+  "content": "5% off all deliveries on Diwali."
+}
+```
+
+The API returns **202 Accepted** and a new post ID. Copy that ID into
+**GET /api/v1/posts/{post_id}**. If the status is still `queued`, execute
+the GET again. Repeating the POST creates another post.
+The [feed](http://127.0.0.1:8000/api/v1/posts) lists recent posts, newest first.
+
+| Status | What happened |
+| --- | --- |
+| `queued` | Saved and waiting, processing, or scheduled for another attempt |
+| `routed` | Finished. Check `matches` for recipients and `skipped_reason` for withdrawals |
+| `expired` | The deadline passed before routing finished |
+| `failed` | Three attempts failed. Check the API terminal for errors |
+
+The title, newline and content together can contain up to 2,000 characters.
+Optional `expires_at` accepts a future timestamp with a timezone offset.
+Expiry affects routing. The feed still shows historical posts.
+
+## How background processing works
+
+1. [posts.py](app/posts.py) checks that the author exists and is active.
+   PostgreSQL saves a queued row in [posts](app/schema.sql) before the API replies.
+2. [worker.py](app/worker.py) runs in a separate thread started by FastAPI.
+   It locks one queued row while other workers can take different posts.
+3. The worker embeds the title and content together, excludes the author and
+   runs the same hybrid search and reranker as the preview. It stores the
+   embedding, completion status and up to five selections in one transaction.
+   Each entry in `routing_logs` records both scores and the winning check.
+4. If the process stops before commit, PostgreSQL undoes unfinished changes.
+   On startup the worker checks the queue again. Ordinary routing errors retry
+   after two seconds and then four seconds. [Post tests](tests/test_posts.py)
+   cover recovery, concurrent claims, expiry and failures.
+
+**Optional Redis Streams.** The default setup wakes the thread locally and
+checks PostgreSQL every two seconds when idle. For a shared Redis server, set
+`REDIS_URL` in the environment before starting the API. Each publish then
+signals the post ID on `quickcomm:post.published`. Workers listen with XREAD
+and recheck PostgreSQL on timeout. The stream is a wake-up mechanism.
+PostgreSQL owns the jobs, so missed events and Redis outages cannot erase them.
+The Redis tests use an in-memory substitute. No Redis installation is required.
+
+## Preview a match without saving a post
 
 1. Open [the agent directory](http://127.0.0.1:8000/api/v1/agents) and copy Swiggy's
    `id`. This UUID identifies one agent, even if its display name changes.
@@ -152,7 +207,7 @@ Run `.\.venv\Scripts\python.exe start.py`. Ctrl+C stops the API. To stop the
 bundled database separately run
 `.\.local\pg\Library\bin\pg_ctl.exe stop -D .local\pgdata`.
 
-The app uses PostgreSQL only. On a fresh database it loads the ten starter
+On a fresh PostgreSQL database the app loads the ten starter
 profiles once and preserves edits on restart. It does not automatically copy
 custom profiles from other installations of Phase 1. Keep the app local while
 authentication and verified webhooks are still pending.

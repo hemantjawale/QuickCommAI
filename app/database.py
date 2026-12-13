@@ -66,7 +66,7 @@ def search(query):
               "excluded": [x.lower() for x in query.excluded_industries]}).fetchall()
 
 
-def hybrid_search(query, *, include_profiles=False):
+def hybrid_search(query, *, include_profiles=False, embedding=None):
     # Build a plain list of alternative words. Punctuation in user input
     # cannot turn this into a negative or quoted search expression.
     words = re.findall(r"[^\W_]+", query.text.lower())
@@ -79,7 +79,8 @@ def hybrid_search(query, *, include_profiles=False):
     ]
     params = {
         "text": query.text, "keywords": " OR ".join(words), "rules": json.dumps(rules),
-        "author": query.author_agent_id, "vector": json.dumps(embed(query.text)),
+        "author": query.author_agent_id,
+        "vector": json.dumps(embedding if embedding is not None else embed(query.text)),
         "excluded": [x.lower() for x in query.excluded_industries],
     }
     with connect() as db:

@@ -8,6 +8,8 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
+from app import database
+from app.models import Search
 from app.compatibility import RULES
 from app.embeddings import download_files
 
@@ -47,6 +49,13 @@ def score_pairs(pairs):
         # This does not tell us the probability that a company will reply.
         logits = model.run(None, inputs)[0].flatten()
         yield from (1 / (1 + np.exp(-logits))).tolist()
+
+
+def rank_candidates(query, embedding=None):
+    # Share one routing pipeline between the preview and the background worker.
+    shortlist = Search(**query.model_dump(exclude={"threshold", "limit"}), limit=50)
+    candidates = database.hybrid_search(shortlist, include_profiles=True, embedding=embedding)
+    return rerank(query, candidates)
 
 
 def rerank(query, candidates):

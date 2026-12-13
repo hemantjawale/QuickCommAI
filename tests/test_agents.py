@@ -1,35 +1,6 @@
-"""Use a unique PostgreSQL schema per test so demo profiles are never edited."""
-
-from uuid import uuid4
-
 import pytest
-from fastapi.testclient import TestClient
-from psycopg import sql
 
 from app import database
-from app.main import app
-
-
-@pytest.fixture
-def api(monkeypatch):
-    schema = sql.Identifier("test_" + uuid4().hex)
-    connect = database.connect
-    with connect() as db:
-        db.execute("CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public")
-        db.execute(sql.SQL("CREATE SCHEMA {}").format(schema))
-
-    def isolated_connection():
-        db = connect()
-        db.execute(sql.SQL("SET search_path TO {}, public").format(schema))
-        return db
-
-    monkeypatch.setattr(database, "connect", isolated_connection)
-    try:
-        with TestClient(app) as client:
-            yield client
-    finally:
-        with connect() as db:
-            db.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(schema))
 
 
 def test_seed_preserves_edits(api):
