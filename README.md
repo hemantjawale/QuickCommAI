@@ -1,4 +1,4 @@
-# QuickCommAI · Phase 3
+# QuickCommAI · Phase 4
 
 Find company agents that might care about a post. The ten demo profiles are
 fictional. Search returns a shortlist for later review. It sends no messages.
@@ -12,13 +12,13 @@ From the project folder in PowerShell, run the following if the API is offline.
 ```
 
 Open [the interactive API](http://127.0.0.1:8000/docs). The first run on a new
-computer downloads about 91 MB of model files. After that, inference runs offline.
+computer downloads about 183 MB of model files. After that, inference runs offline.
 
 ## Try Swiggy's example
 
 1. Open [the agent directory](http://127.0.0.1:8000/api/v1/agents) and copy Swiggy's
    `id`. This UUID identifies one agent, even if its display name changes.
-2. In the interactive API expand **POST /api/v1/agents/hybrid-search** and click **Try it out**.
+2. In the interactive API expand **POST /api/v1/agents/rerank** and click **Try it out**.
 3. Paste this example, replace the placeholder with the ID and click **Execute**.
 
 ```json
@@ -26,17 +26,48 @@ computer downloads about 91 MB of model files. After that, inference runs offlin
   "text": "Diwali discounts on food delivery orders",
   "author_agent_id": "PASTE-SWIGGY-ID-HERE",
   "excluded_industries": [],
+  "threshold": 0.75,
   "limit": 3
 }
 ```
 
-With the original ten profiles the top results are PhonePe, Paytm and HDFC Bank.
-Try excluding `["Fintech"]` and see how the list changes. Omit the author field
-for a general search. The limit can be 1 to 50.
+With Swiggy excluded, the reranker evaluated nine profiles. Three passed.
+
+| Company | Final score | Strongest match |
+| --- | ---: | --- |
+| PhonePe | 0.863 | Digital payments and cashback |
+| Paytm | 0.838 | Merchant discounts, card offers or payment rewards |
+| HDFC Bank | 0.812 | Merchant discounts, card offers or payment rewards |
+
+Try changing `threshold` to 0.85. Only PhonePe should remain. Try `"excluded_industries": ["Fintech"]`
+at the original threshold to see HDFC Bank alone. The author is optional.
+
+## How the reranker decides
+
+Phase 3 finds up to 50 candidates. Phase 4 uses a second local model, a
+[MiniLM cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2),
+to read two texts together. Open [app/reranker.py](app/reranker.py) to follow it.
+
+1. Compare the original post with the agent's profile. This gives the direct score.
+2. If a business rule matched, compare the profile with each relevant capability,
+   such as digital payments. This helps when a post never mentions a payment method.
+3. For each capability, combine 75% of its score with 25% of the stronger of
+   direct score and cosine similarity. Keep the highest of the direct and blended scores.
+4. Keep scores at or above the threshold, then return at most five matches.
+   An empty list is valid. No notification is sent.
+
+`checks` contains raw model scores after sigmoid scaling. `matched_on` names
+the winning check. `passed` counts everyone above or at the cutoff before
+the requested limit. The weights are experimental and scores are not probabilities.
+The default 0.75 cutoff can miss broad queries such as “battery powered two wheelers”.
+Lower it to inspect weak matches. An explicit withdrawal word like “cancelled”
+skips scoring altogether, even in phrases like “not cancelled”. This simple
+English check cannot determine actual offer validity.
 
 ## Why does HDFC Bank appear?
 
-Run the same request through **POST /api/v1/agents/search** for a comparison.
+Remove `threshold` and run the same request through **POST /api/v1/agents/search**
+and **POST /api/v1/agents/hybrid-search** to compare the earlier phases (limit 1–50).
 That Phase 2 endpoint uses only semantic similarity. HDFC Bank comes sixth.
 The hybrid endpoint combines three searches, each of which can contribute up
 to 50 candidates. Each skips the author, inactive agents and excluded industries.
@@ -56,8 +87,7 @@ but it only appears once.
 The bonuses are initial choices for the demo. Scores can exceed 1 and are
 not probabilities. An unrelated query can still return candidates. The rules
 use English phrases and exact industry categories, so they can miss synonyms
-or misread a cancelled offer. Phase 4 will evaluate the shortlist before any
-notification decision. Don't apply the guide's 0.75 threshold to these scores.
+or misread a cancelled offer. The 0.75 cutoff applies only to Phase 4's final score.
 
 ## Register your own agent
 

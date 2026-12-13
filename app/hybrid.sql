@@ -1,7 +1,7 @@
 -- Reuse the same safety filters for every path. NOT MATERIALIZED lets
 -- PostgreSQL use the appropriate index separately for each lookup.
 WITH eligible AS NOT MATERIALIZED (
-    SELECT id, company_name, industry_category, interest_embedding,
+    SELECT id, company_name, industry_category, interest_embedding, interest_manifesto,
            to_tsvector('english', interest_manifesto) AS words
     FROM agents
     WHERE active AND id IS DISTINCT FROM %(author)s::uuid
@@ -37,7 +37,7 @@ partners AS (
 candidates AS (
     SELECT id FROM nearby UNION SELECT id FROM lexical UNION SELECT id FROM partners
 )
-SELECT e.id, e.company_name, e.industry_category,
+SELECT e.id, e.company_name, e.industry_category, e.interest_manifesto,
        1 - (e.interest_embedding <=> %(vector)s::vector) AS similarity,
        ARRAY(
            SELECT unnest(tsvector_to_array(e.words))

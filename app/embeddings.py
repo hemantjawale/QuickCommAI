@@ -18,18 +18,21 @@ FILES = {
 }
 
 
-@cache
-def load_model():
+def download_files(directory, base_url, files):
     # Download once. Check the exact file contents before loading the model.
-    MODEL.mkdir(parents=True, exist_ok=True)
-    for remote, digest in FILES.items():
-        path = MODEL / Path(remote).name
+    directory.mkdir(parents=True, exist_ok=True)
+    for remote, digest in files.items():
+        path = directory / Path(remote).name
         if not path.exists():
-            urlretrieve(BASE + remote, path)
+            urlretrieve(base_url + remote, path)
         with path.open("rb") as source:
             if hashlib.file_digest(source, "sha256").hexdigest() != digest:
                 raise ValueError(f"Invalid download. Remove {path} and restart.")
 
+
+@cache
+def load_model():
+    download_files(MODEL, BASE, FILES)
     tokenizer = Tokenizer.from_file(str(MODEL / "tokenizer.json"))
     # The downloaded tokenizer adds blanks up to 128 tokens by default.
     # Don't let those blanks affect the average of a short sentence.

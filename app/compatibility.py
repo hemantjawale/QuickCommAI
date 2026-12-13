@@ -11,6 +11,7 @@ RULES = [
         "action": r"\b(discounts?|offers?|cashback|sale|deals?|coupons?)\b|\d+\s*%\s*off\b",
         "industries": ["fintech", "banking", "payments", "payments & fintech"],
         "keywords": ["cashback", "upi", "payments", "cards", "merchant"],
+        "partner_queries": ["Digital payments and cashback", "Merchant discounts, card offers or payment rewards"],
         "reason": "A merchant offer can pair with payments, card rewards or cashback.",
     },
     {
@@ -18,6 +19,7 @@ RULES = [
         "action": r"\b(launch(?:es|ed|ing)?|bookings?|preorders?|sale)\b",
         "industries": ["banking", "fintech", "lending"],
         "keywords": ["loans", "financing", "credit"],
+        "partner_queries": ["Who offers vehicle loans?"],
         "reason": "A vehicle launch can create demand for financing.",
     },
     {
@@ -25,6 +27,7 @@ RULES = [
         "action": r"\b(financing|loans?|emi)\b",
         "industries": ["automotive", "automobile"],
         "keywords": ["financing", "loans", "emi"],
+        "partner_queries": ["Vehicle financing"],
         "reason": "A vehicle financing offer matches a manufacturer's financing interests.",
     },
 ]

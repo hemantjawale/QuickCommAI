@@ -66,7 +66,7 @@ def search(query):
               "excluded": [x.lower() for x in query.excluded_industries]}).fetchall()
 
 
-def hybrid_search(query):
+def hybrid_search(query, *, include_profiles=False):
     # Build a plain list of alternative words. Punctuation in user input
     # cannot turn this into a negative or quoted search expression.
     words = re.findall(r"[^\W_]+", query.text.lower())
@@ -89,6 +89,8 @@ def hybrid_search(query):
     # These are shortlist bonuses, not a probability or a decision to notify.
     # Cap the word bonus so repeating terms can't overwhelm semantic matches.
     for row in rows:
+        if not include_profiles:
+            del row["interest_manifesto"]
         row["keyword_bonus"] = min(len(row["shared_terms"]), 3) * 5 / 100
         row["business_bonus"] = 0.25 if row["business_reasons"] else 0.0
         row["candidate_score"] = row["similarity"] + row["keyword_bonus"] + row["business_bonus"]

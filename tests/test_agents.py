@@ -174,3 +174,57 @@ def test_other_paths_can_recover_agents_outside_vector_top_50(api, monkeypatch):
     assert [r["company_name"] for r in results] == ["HDFC Bank", "Zomato"]
     assert results[0]["business_reasons"] and not results[0]["shared_terms"]
     assert results[1]["shared_terms"] and not results[1]["business_reasons"]
+
+
+RERANK = "/api/v1/agents/rerank"
+
+
+def test_rerank_payment_partners_and_exclusions(api):
+    agents = api.get("/api/v1/agents").json()
+    swiggy = next(a["id"] for a in agents if a["company_name"] == "Swiggy")
+    query = {"text": "Diwali discounts on food delivery orders", "author_agent_id": swiggy}
+    preview = api.post(RERANK, json=query).json()
+    assert preview["evaluated"] == 9
+    assert preview["threshold"] == 0.75
+    assert {m["company_name"] for m in preview["matches"]} == {"PhonePe", "Paytm", "HDFC Bank"}
+    scores = [m["final_score"] for m in preview["matches"]]
+    assert scores == sorted(scores, reverse=True)
+    assert all(0.75 <= score <= 1 for score in scores)
+    for match in preview["matches"]:
+        assert match["matched_on"] in match["checks"]
+        assert "interest_manifesto" not in match
+    query["excluded_industries"] = ["fintech"]
+    assert [m["company_name"] for m in api.post(RERANK, json=query).json()["matches"]] == ["HDFC Bank"]
+
+
+def test_rerank_can_return_nobody(api):
+    for text in ("Lunar eclipse will occur tonight", "Delivery delays", "!!!"):
+        assert api.post(RERANK, json={"text": text}).json()["matches"] == []
+    for word in ("cancelled", "expired", "withdrawn"):
+        result = api.post(RERANK, json={"text": "Food delivery discounts " + word}).json()
+        assert result["matches"] == [] and result["skipped"]
+
+
+def test_rerank_direct_match_and_controls(api):
+    text = "Telescope rentals for amateur astronomy clubs"
+    profile = dict(company_name="Night Sky", industry_category="Science",
+                   webhook_url="https://example.org/events", interest_manifesto=text)
+    assert api.post("/api/v1/agents/register", json=profile).status_code == 201
+    result = api.post(RERANK, json={"text": text, "limit": 1}).json()
+    assert result["evaluated"] == 11
+    assert len(result["matches"]) == 1
+    assert result["matches"][0]["company_name"] == "Night Sky"
+    assert result["matches"][0]["matched_on"] == "original post"
+    for overrides in [{"threshold": -0.1}, {"threshold": 1.1}, {"limit": 6}]:
+        assert api.post(RERANK, json={"text": text, **overrides}).status_code == 422
+
+
+def test_threshold_is_inclusive_and_limit_applies_last(api, monkeypatch):
+    # Give the last candidate the highest AI score, regardless of hybrid order.
+    from app import reranker
+
+    monkeypatch.setattr(reranker, "score_pairs", lambda pairs: [0.1] * 8 + [0.75, 0.9])
+    query = {"text": "Cloud storage services", "limit": 1}
+    result = api.post(RERANK, json=query).json()
+    assert result["passed"] == 2
+    assert [m["final_score"] for m in result["matches"]] == [0.9]

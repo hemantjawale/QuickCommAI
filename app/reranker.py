@@ -1,0 +1,94 @@
+"""Read a post and each candidate profile together before recommending a match."""
+
+from functools import cache
+from pathlib import Path
+import re
+
+import numpy as np
+import onnxruntime as ort
+from tokenizers import Tokenizer
+
+from app.compatibility import RULES
+from app.embeddings import download_files
+
+MODEL = Path(__file__).resolve().parents[1] / ".local" / "reranker"
+BASE = ("https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/"
+        "resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/")
+FILES = {
+    "onnx/model.onnx": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+}
+
+
+@cache
+def load_reranker():
+    download_files(MODEL, BASE, FILES)
+    tokenizer = Tokenizer.from_file(str(MODEL / "tokenizer.json"))
+    tokenizer.enable_truncation(max_length=512)
+    tokenizer.enable_padding()
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 4
+    model = ort.InferenceSession(str(MODEL / "model.onnx"), options,
+                                 providers=["CPUExecutionProvider"])
+    return tokenizer, model
+
+
+def score_pairs(pairs):
+    tokenizer, model = load_reranker()
+    # Small batches keep memory bounded even when profiles and posts are long.
+    for start in range(0, len(pairs), 8):
+        tokens = tokenizer.encode_batch(pairs[start:start + 8])
+        inputs = {
+            "input_ids": np.array([t.ids for t in tokens], dtype=np.int64),
+            "attention_mask": np.array([t.attention_mask for t in tokens], dtype=np.int64),
+            "token_type_ids": np.array([t.type_ids for t in tokens], dtype=np.int64),
+        }
+        # Sigmoid turns the model's raw outputs into scores between 0 and 1.
+        # This does not tell us the probability that a company will reply.
+        logits = model.run(None, inputs)[0].flatten()
+        yield from (1 / (1 + np.exp(-logits))).tolist()
+
+
+def rerank(query, candidates):
+    # Treat explicit withdrawals conservatively until posts have expiry metadata.
+    if re.search(r"\b(cancelled|canceled|expired|withdrawn|no longer available)\b",
+                 query.text, re.IGNORECASE):
+        return {"evaluated": 0, "threshold": query.threshold, "passed": 0, "matches": [],
+                "skipped": "The post mentions a cancellation, withdrawal or expiry."}
+
+    questions = []
+    for row in candidates:
+        prompts = {"original post": query.text}
+        # A discount post might never mention a bank. Only ask about payment
+        # partners when the post AND the profile already passed that rule.
+        for rule in RULES:
+            if rule["reason"] in row["business_reasons"]:
+                prompts.update({q: q for q in rule["partner_queries"]})
+        questions.append(prompts)
+
+    pairs = [(text, row["interest_manifesto"])
+             for row, prompts in zip(candidates, questions) for text in prompts.values()]
+    scores = iter(score_pairs(pairs))
+    ranked = []
+    for row, prompts in zip(candidates, questions):
+        checks = {name: next(scores) for name in prompts}
+        direct = checks["original post"]
+        # For complementary partners, mix capability with evidence from this post.
+        # These weights are demo settings. They have not been learned from feedback.
+        context = min(1.0, max(direct, row["similarity"]))
+        winner, final = "original post", direct
+        for name, capability in checks.items():
+            if name == "original post":
+                continue
+            partner_score = 0.75 * capability + 0.25 * context
+            if partner_score > final:
+                winner, final = name, partner_score
+        if final >= query.threshold:
+            result = {k: v for k, v in row.items() if k != "interest_manifesto"}
+            result.update(final_score=final, matched_on=winner, checks=checks)
+            ranked.append(result)
+
+    # Python's stable sort keeps the Phase 3 order for tied model scores.
+    ranked.sort(key=lambda row: -row["final_score"])
+    return {"evaluated": len(candidates), "threshold": query.threshold,
+            "passed": len(ranked), "matches": ranked[:query.limit]}

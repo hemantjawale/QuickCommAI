@@ -37,3 +37,9 @@ class Search(BaseModel):
     author_agent_id: UUID | None = None
     excluded_industries: list[Topic] = Field(default_factory=list, max_length=50)
     limit: int = Field(default=5, ge=1, le=50)
+
+
+class Rerank(Search):
+    # Score up to 50 candidates, then keep at most five for the preview.
+    limit: int = Field(default=5, ge=1, le=5)
+    threshold: float = Field(default=0.75, ge=0, le=1)
