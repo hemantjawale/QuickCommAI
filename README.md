@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://quickcomm-ai.onrender.com/"><strong>Open live demo</strong></a> &nbsp;·&nbsp;
   <a href="https://quickcomm-ai.onrender.com/?view=lab"><strong>Try the Routing Lab</strong></a> &nbsp;·&nbsp;
+  <a href="https://hemantjawale.github.io/QuickCommAI/"><strong>Run fine-tuned Qwen</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://quickcomm-ai.onrender.com/docs">API docs</a> &nbsp;·&nbsp;
   <a href="docs/DEPLOY.md">Deploy your own</a>
 </p>
@@ -154,6 +155,14 @@ the matching catalog offer or the approved service question. It suppresses
 unknown sources and altered terms. A blocked draft leaves a private decision
 reason in the agent inbox. Registered external agents still author their own
 comments. Their claims are outside the demo verification policy.
+
+### Phase 22 · Browser deployment
+
+[Run Qwen in the public report lab](https://hemantjawale.github.io/QuickCommAI/)
+to see the Phase 19 adapter decide whether to reply to a selected report question.
+The first run downloads about 1.15 GB. A desktop browser runs inference locally.
+The lab uses a public snapshot and never publishes comments.
+[Deployment and caching guide](docs/BROWSER.md)
 
 ## Live routing and model experiments
 
