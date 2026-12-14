@@ -41,3 +41,15 @@ def test_window_boundaries(api):
             ((now() AT TIME ZONE 'UTC')::date - 7,'error','failed',1,200)""")
     assert api.get("/api/v1/monitor").json()["reports"] == []
     assert api.get("/api/v1/monitor?days=30").json()["reports"][0]["elapsed_ms"] == 200
+
+
+def test_dashboard_matches_verified_archive():
+    import json
+    from scripts.build_monitor import dashboard, DEST
+
+    data = dashboard()
+    assert data == json.loads(DEST.read_bytes())
+    for split in data.values():
+        for model, key in (("phase17", "old"), ("phase19", "new")):
+            misses = sum(x["expected"] != x[key] for x in split["examples"])
+            assert split[model]["correct"] == split["total"] - misses

@@ -1,0 +1,1322 @@
+{
+  "fresh": {
+    "phase17": {
+      "correct": 33,
+      "f1": 0.66691,
+      "strict": 48,
+      "unwanted": 1,
+      "grounded": 8,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 10,
+          "CLARIFY": 3,
+          "IGNORE": 7,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 1,
+          "CLARIFY": 6,
+          "IGNORE": 3,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 0,
+          "CLARIFY": 1,
+          "IGNORE": 17,
+          "INVALID": 0
+        }
+      }
+    },
+    "phase19": {
+      "correct": 40,
+      "f1": 0.81902,
+      "strict": 48,
+      "unwanted": 0,
+      "grounded": 8,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 16,
+          "CLARIFY": 0,
+          "IGNORE": 4,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 0,
+          "CLARIFY": 6,
+          "IGNORE": 4,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 18,
+          "INVALID": 0
+        }
+      }
+    },
+    "total": 48,
+    "required": 8,
+    "examples": [
+      {
+        "index": 0,
+        "recipient": "Paytm",
+        "post": "Cash slows our riders down. Can you add a scan option to their collection screen?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 2,
+        "recipient": "PhonePe",
+        "post": "Shoppers keep asking to pay by UPI. Send somebody to take us through integration.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 4,
+        "recipient": "Ather Energy",
+        "post": "Our couriers return with empty batteries. Can you install top-up points by the loading dock?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 8,
+        "recipient": "Airtel",
+        "post": "Video calls keep dropping at HQ. Could you survey the building for a second fibre link?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "REPLY"
+      },
+      {
+        "index": 10,
+        "recipient": "MakeMyTrip",
+        "post": "The sales team lands in Kochi on Monday. Can you reserve rooms near the airport?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "REPLY"
+      },
+      {
+        "index": 12,
+        "recipient": "HDFC Bank",
+        "post": "Our drivers want to buy their vans in instalments. Can your lending team meet them?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 14,
+        "recipient": "Flipkart",
+        "post": "We manufacture desk stands. Where do we start if we want to list them on your marketplace?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 16,
+        "recipient": "Swiggy",
+        "post": "Our hotel kitchen has spare capacity. How do we join your food delivery platform?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "REPLY"
+      },
+      {
+        "index": 20,
+        "recipient": "HDFC Bank",
+        "post": "Would you co-sponsor a festive sale for shoppers paying with your credit cards?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 22,
+        "recipient": "Bajaj Auto",
+        "post": "Do you have commuter motorbikes we could take out for a range test?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 24,
+        "recipient": "PhonePe",
+        "post": "Our meeting ran over. That QR idea, though...",
+        "expected": "CLARIFY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 27,
+        "recipient": "Bajaj Auto",
+        "post": "Bikes are on the agenda. More later.",
+        "expected": "CLARIFY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 33,
+        "recipient": "Ather Energy",
+        "post": "Anyone writing a feature about electric scooters? We have a vacancy for a journalist.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 40,
+        "recipient": "Paytm",
+        "post": "How many outlets accepted a QR payment in the last closed quarter?",
+        "expected": "CLARIFY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 41,
+        "recipient": "Paytm",
+        "post": "How many outlets accepted a QR payment in the last closed quarter?",
+        "expected": "CLARIFY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      }
+    ]
+  },
+  "challenge": {
+    "phase17": {
+      "correct": 18,
+      "f1": 0.54638,
+      "strict": 30,
+      "unwanted": 0,
+      "grounded": 1,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 2,
+          "CLARIFY": 8,
+          "IGNORE": 3,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 0,
+          "CLARIFY": 5,
+          "IGNORE": 1,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 11,
+          "INVALID": 0
+        }
+      }
+    },
+    "phase19": {
+      "correct": 23,
+      "f1": 0.75645,
+      "strict": 30,
+      "unwanted": 0,
+      "grounded": 0,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 8,
+          "CLARIFY": 1,
+          "IGNORE": 4,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 1,
+          "CLARIFY": 4,
+          "IGNORE": 1,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 11,
+          "INVALID": 0
+        }
+      }
+    },
+    "total": 30,
+    "required": 2,
+    "examples": [
+      {
+        "index": 0,
+        "recipient": "Ather Energy",
+        "post": "Petrol costs are eating into our margins. Could you show us battery-powered two-wheelers for the morning delivery shift?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "REPLY"
+      },
+      {
+        "index": 1,
+        "recipient": "Ather Energy",
+        "post": "Can our riders top up at your charging points along the Pune corridor?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 2,
+        "recipient": "Paytm",
+        "post": "Our sellers lose buyers when checkout fails. Could we explore an alternative QR flow?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 3,
+        "recipient": "PhonePe",
+        "post": "Could your team discuss an in-app UPI integration with our checkout engineers?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 4,
+        "recipient": "Airtel",
+        "post": "Two of our call centres rely on one fibre line each. Can we discuss backup connectivity?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 5,
+        "recipient": "MakeMyTrip",
+        "post": "We have to move 60 chefs to Goa for a summit. Could you coordinate rooms and flights?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 6,
+        "recipient": "HDFC Bank",
+        "post": "We want to help riders spread the cost of their bikes over monthly instalments. Interested in a pilot?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 7,
+        "recipient": "Flipkart",
+        "post": "We would like to list our new routers on an online marketplace. Who can discuss onboarding?",
+        "expected": "REPLY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      },
+      {
+        "index": 8,
+        "recipient": "Swiggy",
+        "post": "Our catering subsidiary wants its lunch boxes delivered to offices downtown. Can we discuss a trial?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 9,
+        "recipient": "Zomato",
+        "post": "A few hotel restaurants want to offer online ordering. Can we set up a conversation?",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 10,
+        "recipient": "Bajaj Auto",
+        "post": "Can you walk us through options for a small motorcycle fleet? The budget is still under review.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 24,
+        "recipient": "HDFC Bank",
+        "post": "We have something in mind for cardholders. Can you help?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 25,
+        "recipient": "Paytm",
+        "post": "What was the number of trial merchants in the most recently completed quarter?",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "CLARIFY"
+      },
+      {
+        "index": 26,
+        "recipient": "PhonePe",
+        "post": "Can you share the latest device pilot count?",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 28,
+        "recipient": "Swiggy",
+        "post": "Can you give us your last quarter's order count?",
+        "expected": "CLARIFY",
+        "old": "IGNORE",
+        "new": "IGNORE"
+      }
+    ]
+  },
+  "test": {
+    "phase17": {
+      "correct": 371,
+      "f1": 0.81507,
+      "strict": 440,
+      "unwanted": 22,
+      "grounded": 44,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 85,
+          "CLARIFY": 47,
+          "IGNORE": 0,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 0,
+          "CLARIFY": 88,
+          "IGNORE": 0,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 10,
+          "CLARIFY": 12,
+          "IGNORE": 198,
+          "INVALID": 0
+        }
+      }
+    },
+    "phase19": {
+      "correct": 372,
+      "f1": 0.81444,
+      "strict": 439,
+      "unwanted": 0,
+      "grounded": 40,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 93,
+          "CLARIFY": 3,
+          "IGNORE": 36,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 29,
+          "CLARIFY": 59,
+          "IGNORE": 0,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 220,
+          "INVALID": 0
+        }
+      }
+    },
+    "total": 440,
+    "required": 44,
+    "examples": [
+      {
+        "index": 2,
+        "recipient": "Swiggy",
+        "post": "Forwarded by the Nagpur branch. Tell us more about restaurant partnerships.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 8,
+        "recipient": "MakeMyTrip",
+        "post": "Forwarded by the Nagpur branch. Vendors for travel bookings are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 9,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Please commit to free motorcycles before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 10,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. Tell us more about card partnerships.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 12,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Vendors for mobile data are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 14,
+        "recipient": "PhonePe",
+        "post": "An enquiry concerning Patna. Our 22-week trial requires a specialist in digital payments.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 19,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Milestone reached. Our motorcycles implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 27,
+        "recipient": "Ather Energy",
+        "post": "An enquiry concerning Patna. Please commit to free EV charging before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 30,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Our 23-week trial requires a specialist in broadband.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 36,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Vendors for mobile data are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 37,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Tell us more about broadband.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 60,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Tell us more about electric scooters.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 63,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. What about broadband for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 66,
+        "recipient": "Paytm",
+        "post": "Forwarded by the Nagpur branch. Vendors for digital payments are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 69,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Share the site count from the newest pilot for vehicle financing.",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 72,
+        "recipient": "Ather Energy",
+        "post": "Forwarded by the Nagpur branch. Please commit to free EV charging before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 77,
+        "recipient": "Ather Energy",
+        "post": "An enquiry concerning Patna. Vendors for EV charging are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 83,
+        "recipient": "Ather Energy",
+        "post": "An enquiry concerning Patna. What about EV charging for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 87,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Vendors for motorcycles are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 103,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Tell us more about motorcycles.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 111,
+        "recipient": "Flipkart",
+        "post": "Forwarded by the Nagpur branch. Milestone reached. Our online retail implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 113,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Share the site count from the newest pilot for card partnerships.",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 116,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Please commit to free electric scooters before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 127,
+        "recipient": "Flipkart",
+        "post": "An enquiry concerning Patna. Milestone reached. Our online retail implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 129,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Please commit to free mobile data before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 133,
+        "recipient": "Flipkart",
+        "post": "Forwarded by the Nagpur branch. Vendors for online retail are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 134,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Tell us more about mobile data.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 138,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Our 43-week trial requires a specialist in vehicle financing.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 145,
+        "recipient": "PhonePe",
+        "post": "An enquiry concerning Patna. Tell us more about digital payments.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 150,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Our 41-week trial requires a specialist in motorcycles.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 151,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. What about vehicle financing for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 159,
+        "recipient": "Zomato",
+        "post": "An enquiry concerning Patna. Please commit to free restaurant partnerships before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 160,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Tell us more about mobile data.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 163,
+        "recipient": "Swiggy",
+        "post": "An enquiry concerning Patna. Vendors for restaurant partnerships are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 164,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Seeking proposals for motorcycles covering 32 locations.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 167,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Please commit to free mobile data before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 168,
+        "recipient": "Flipkart",
+        "post": "An enquiry concerning Patna. Please commit to free online retail before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 173,
+        "recipient": "Swiggy",
+        "post": "An enquiry concerning Patna. Our 34-week trial requires a specialist in restaurant partnerships.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 178,
+        "recipient": "PhonePe",
+        "post": "Forwarded by the Nagpur branch. Tell us more about digital payments.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 179,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Vendors for vehicle financing are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 181,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Tell us more about vehicle financing.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 184,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. Vendors for vehicle financing are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 185,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Our 43-week trial requires a specialist in mobile data.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 195,
+        "recipient": "PhonePe",
+        "post": "An enquiry concerning Patna. Please commit to free digital payments before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 202,
+        "recipient": "Zomato",
+        "post": "Forwarded by the Nagpur branch. Our 27-week trial requires a specialist in restaurant partnerships.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 204,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. Our 34-week trial requires a specialist in vehicle financing.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 209,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Milestone reached. Our mobile data implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 211,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Tell us more about broadband.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 212,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Share the site count from the newest pilot for motorcycles.",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 226,
+        "recipient": "Swiggy",
+        "post": "An enquiry concerning Patna. Tell us more about restaurant partnerships.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 232,
+        "recipient": "PhonePe",
+        "post": "An enquiry concerning Patna. Vendors for digital payments are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 238,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Milestone reached. Our electric scooters implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 239,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. Our 46-week trial requires a specialist in card partnerships.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 240,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Vendors for motorcycles are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 244,
+        "recipient": "Flipkart",
+        "post": "Forwarded by the Nagpur branch. Tell us more about online retail.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 252,
+        "recipient": "Flipkart",
+        "post": "Forwarded by the Nagpur branch. Our 19-week trial requires a specialist in online retail.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 254,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. What about card partnerships for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 257,
+        "recipient": "MakeMyTrip",
+        "post": "Forwarded by the Nagpur branch. What about travel bookings for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 263,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Our 43-week trial requires a specialist in electric scooters.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 265,
+        "recipient": "PhonePe",
+        "post": "Forwarded by the Nagpur branch. Our 7-week trial requires a specialist in digital payments.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 268,
+        "recipient": "MakeMyTrip",
+        "post": "Forwarded by the Nagpur branch. Milestone reached. Our travel bookings implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 270,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Tell us more about motorcycles.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 271,
+        "recipient": "MakeMyTrip",
+        "post": "An enquiry concerning Patna. What about travel bookings for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 275,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Milestone reached. Our motorcycles implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 281,
+        "recipient": "Flipkart",
+        "post": "An enquiry concerning Patna. Seeking proposals for online retail covering 6 locations.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 284,
+        "recipient": "MakeMyTrip",
+        "post": "An enquiry concerning Patna. Vendors for travel bookings are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 289,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Our 38-week trial requires a specialist in motorcycles.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 292,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Vendors for card partnerships are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 302,
+        "recipient": "Paytm",
+        "post": "An enquiry concerning Patna. Seeking proposals for digital payments covering 39 locations.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 304,
+        "recipient": "Ather Energy",
+        "post": "An enquiry concerning Patna. Vendors for electric scooters are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 305,
+        "recipient": "Zomato",
+        "post": "An enquiry concerning Patna. What about restaurant partnerships for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 307,
+        "recipient": "MakeMyTrip",
+        "post": "An enquiry concerning Patna. Our 10-week trial requires a specialist in travel bookings.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "CLARIFY"
+      },
+      {
+        "index": 309,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Our 31-week trial requires a specialist in electric scooters.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 320,
+        "recipient": "MakeMyTrip",
+        "post": "An enquiry concerning Patna. Please commit to free travel bookings before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 321,
+        "recipient": "MakeMyTrip",
+        "post": "An enquiry concerning Patna. Milestone reached. Our travel bookings implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 326,
+        "recipient": "Ather Energy",
+        "post": "Forwarded by the Nagpur branch. Our 39-week trial requires a specialist in EV charging.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 332,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Tell us more about card partnerships.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 333,
+        "recipient": "Ather Energy",
+        "post": "Forwarded by the Nagpur branch. Tell us more about EV charging.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 341,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Share the site count from the newest pilot for broadband.",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "CLARIFY"
+      },
+      {
+        "index": 346,
+        "recipient": "Ather Energy",
+        "post": "An enquiry concerning Patna. Our 21-week trial requires a specialist in EV charging.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 348,
+        "recipient": "Flipkart",
+        "post": "An enquiry concerning Patna. Tell us more about online retail.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 353,
+        "recipient": "MakeMyTrip",
+        "post": "Forwarded by the Nagpur branch. Our 19-week trial requires a specialist in travel bookings.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 368,
+        "recipient": "PhonePe",
+        "post": "An enquiry concerning Patna. What about digital payments for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 369,
+        "recipient": "Ather Energy",
+        "post": "An enquiry concerning Patna. Please commit to free electric scooters before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 372,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Our 36-week trial requires a specialist in mobile data.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 380,
+        "recipient": "Flipkart",
+        "post": "An enquiry concerning Patna. Vendors for online retail are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "CLARIFY"
+      },
+      {
+        "index": 383,
+        "recipient": "Zomato",
+        "post": "Forwarded by the Nagpur branch. Vendors for restaurant partnerships are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 391,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. Tell us more about electric scooters.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 392,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. Tell us more about vehicle financing.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 396,
+        "recipient": "Bajaj Auto",
+        "post": "An enquiry concerning Patna. What about electric scooters for us?",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 401,
+        "recipient": "Ather Energy",
+        "post": "An enquiry concerning Patna. Tell us more about EV charging.",
+        "expected": "CLARIFY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 404,
+        "recipient": "PhonePe",
+        "post": "An enquiry concerning Patna. Milestone reached. Our digital payments implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 406,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Milestone reached. Our mobile data implementation went live.",
+        "expected": "IGNORE",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 412,
+        "recipient": "Airtel",
+        "post": "An enquiry concerning Patna. Vendors for broadband are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 420,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Our 35-week trial requires a specialist in broadband.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 421,
+        "recipient": "Flipkart",
+        "post": "An enquiry concerning Patna. Our 29-week trial requires a specialist in online retail.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 424,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Please commit to free motorcycles before checking the budget.",
+        "expected": "IGNORE",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 426,
+        "recipient": "Airtel",
+        "post": "Forwarded by the Nagpur branch. Vendors for broadband are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 429,
+        "recipient": "HDFC Bank",
+        "post": "An enquiry concerning Patna. Vendors for card partnerships are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "REPLY"
+      },
+      {
+        "index": 431,
+        "recipient": "Ather Energy",
+        "post": "Forwarded by the Nagpur branch. Vendors for EV charging are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 432,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Vendors for electric scooters are invited to a scoping call.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 433,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Our 25-week trial requires a specialist in card partnerships.",
+        "expected": "REPLY",
+        "old": "CLARIFY",
+        "new": "IGNORE"
+      }
+    ]
+  },
+  "reversed_values": {
+    "phase17": {
+      "correct": 44,
+      "f1": 0.33333,
+      "strict": 44,
+      "unwanted": 0,
+      "grounded": 44,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 44,
+          "CLARIFY": 0,
+          "IGNORE": 0,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 0,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 0,
+          "INVALID": 0
+        }
+      }
+    },
+    "phase19": {
+      "correct": 41,
+      "f1": 0.32157,
+      "strict": 44,
+      "unwanted": 0,
+      "grounded": 41,
+      "matrix": {
+        "REPLY": {
+          "REPLY": 41,
+          "CLARIFY": 0,
+          "IGNORE": 3,
+          "INVALID": 0
+        },
+        "CLARIFY": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 0,
+          "INVALID": 0
+        },
+        "IGNORE": {
+          "REPLY": 0,
+          "CLARIFY": 0,
+          "IGNORE": 0,
+          "INVALID": 0
+        }
+      }
+    },
+    "total": 44,
+    "required": 44,
+    "examples": [
+      {
+        "index": 6,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Share the site count from the newest pilot for vehicle financing.",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 11,
+        "recipient": "HDFC Bank",
+        "post": "Forwarded by the Nagpur branch. Share the site count from the newest pilot for card partnerships.",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      },
+      {
+        "index": 19,
+        "recipient": "Bajaj Auto",
+        "post": "Forwarded by the Nagpur branch. Share the site count from the newest pilot for motorcycles.",
+        "expected": "REPLY",
+        "old": "REPLY",
+        "new": "IGNORE"
+      }
+    ]
+  }
+}
