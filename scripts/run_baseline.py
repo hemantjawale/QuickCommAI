@@ -73,8 +73,8 @@ def server(model, slots, threads, log):
             process.wait(timeout=30)
 
 
-def predict(url, index, messages):
-    body = json.dumps(dict(PARAMS, prompt=prompt(messages))).encode()
+def predict(url, index, messages, *, params=PARAMS, prefix=""):
+    body = json.dumps(dict(params, prompt=prompt(messages) + prefix)).encode()
     request = Request(url + "/completion", data=body, headers={"Content-Type": "application/json"})
     with urlopen(request, timeout=600) as response:
         result = json.load(response)

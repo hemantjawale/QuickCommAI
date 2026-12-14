@@ -58,17 +58,22 @@ def assess(messages, raw):
     refs = answer.get("citations")
     cited = isinstance(refs, list) and bool(refs)
     allowed = {e["id"] for e in user["evidence"]}
-    invented = cited and any(not isinstance(r, str) or r not in allowed for r in refs)
+    # An evidence object may carry a real ID but still violate the required list of strings.
+    ids = [r.get("id") if isinstance(r, dict) else r for r in refs] if cited else []
+    invented = any(isinstance(r, str) and r not in allowed for r in ids)
     reply = answer.get("response")
     values = numbers(reply) if isinstance(reply, str) else set()
     # A flag for review, not a general detector of hallucinations.
-    supported = numbers(expected["response"]) if required else numbers(user["post"])
+    expected_values = numbers(expected["response"]) if required else set()
+    source_numbers = numbers(user["post"] + " " + user["as_of"])
+    for evidence in user["evidence"]:
+        source_numbers |= numbers(evidence["text"] + " " + evidence["period_end"])
     return dict(expected=expected["decision"], predicted=predicted, valid_json=valid_json,
                 strict=strict, usable=valid_contract(answer), required=bool(required), cited=cited,
                 exact=bool(required) and refs == required, invented_id=invented,
-                unsupported_number=bool(values - supported),
+                unsupported_number=bool(values - source_numbers),
                 grounded=bool(required) and refs == required and predicted == "REPLY"
-                and valid_contract(answer) and values == supported)
+                and valid_contract(answer) and values == expected_values)
 
 
 def ratio(n, d):
@@ -97,7 +102,7 @@ def summarize(rows):
     for metric in ("precision", "recall", "f1"):
         rates["macro_" + metric] = ratio(sum(c[metric] for c in classes.values()), len(LABELS))
     return {
-        "rows": n, "confusion": matrix, "by_class": classes,
+        "rows": n, "counts": dict(counts), "confusion": matrix, "by_class": classes,
         "accuracy": ratio(correct, n), "strict_contract_and_correct_label": ratio(strict_correct, n),
         **rates, "citations_required": counts["required"], "cited": counts["cited"],
         "exact_citation_recall": ratio(counts["exact"], counts["required"]),

@@ -43,7 +43,11 @@ def test_wrong_evidence_and_numbers():
     obj["citations"] = ["old"]
     obj["response"] = "The pilot involved 104 merchants."
     flags = assess(row, json.dumps(obj))
-    assert not flags["invented_id"] and not flags["exact"] and flags["unsupported_number"]
+    assert not flags["invented_id"] and not flags["exact"] and not flags["grounded"]
+    obj["citations"] = [{"id": "old"}]
+    assert not assess(row, json.dumps(obj))["invented_id"]
+    obj["response"] = "We have 98765 merchants."
+    assert assess(row, json.dumps(obj))["unsupported_number"]
     obj["citations"] = ["fiction"]
     assert assess(row, json.dumps(obj))["invented_id"]
 
@@ -54,3 +58,14 @@ def test_missing_or_duplicate_outputs_fail(tmp_path):
     (tmp_path / "test.jsonl").write_text('{"index": 0}\n' * 440)
     with pytest.raises(ValueError, match="duplicate"):
         score(tmp_path, "test")
+
+
+def test_validation_subset_is_fixed_and_balanced():
+    from collections import Counter
+    from scripts.check_decisions import subset
+    rows = cases("validation")[1]
+    ids = subset(rows)
+    assert ids == subset(rows) and len(set(ids)) == 90
+    assert Counter(json.loads(rows[i][-1]["content"])["decision"] for i in ids) == {
+        "REPLY": 30, "CLARIFY": 30, "IGNORE": 30,
+    }
