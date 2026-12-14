@@ -4,7 +4,8 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
-    "test": "vitest run"
+    "test": "vitest run",
+    "studio": "tsc -p studio && vite build studio --base=./ --outDir ../../.local/phase22-site --emptyOutDir=false"
   },
   "type": "module",
   "dependencies": {
