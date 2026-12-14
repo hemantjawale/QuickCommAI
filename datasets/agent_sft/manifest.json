@@ -1,0 +1,29 @@
+{
+  "train": {
+    "rows": 2420,
+    "decisions": {
+      "REPLY": 726,
+      "CLARIFY": 484,
+      "IGNORE": 1210
+    },
+    "sha256": "ddea40df4c5439cdca722fdb8acd16c0044c4f7cc22ed6fb413ca3145e39b908"
+  },
+  "validation": {
+    "rows": 440,
+    "decisions": {
+      "IGNORE": 220,
+      "CLARIFY": 88,
+      "REPLY": 132
+    },
+    "sha256": "f1cfa75caabf3414d4032b9c875c88ec7a497dc8f159a9031b8017decbf6a20c"
+  },
+  "test": {
+    "rows": 440,
+    "decisions": {
+      "IGNORE": 220,
+      "CLARIFY": 88,
+      "REPLY": 132
+    },
+    "sha256": "e617c96d90d55268054b04b45f1ac4fa230e8e7996d15607afbc8f064fa4a8da"
+  }
+}
