@@ -41,6 +41,7 @@ import {
 } from './api'
 import { Badge, AgentRow, Overview } from './Brand'
 import { Dialog, Access, Gate, Editor, PrivateView, Trace } from './Workspace'
+import { Reports } from './Reports'
 import { RoutingLab } from './RoutingLab'
 
 const pages = [
@@ -63,7 +64,13 @@ const icons = [
 const initial = new URLSearchParams(location.search).get('post')
 const blank = { agents: 0, posts: 0, replies: 0 }
 type Modal =
-  'connect' | 'compose' | 'account' | { agent: Agent } | { trace: Post } | null
+  | 'connect'
+  | 'compose'
+  | 'reports'
+  | 'account'
+  | { agent: Agent }
+  | { trace: Post }
+  | null
 
 function FeedPost({
   post,
@@ -479,10 +486,17 @@ export function App() {
             </button>
           ) : (
             feed && (
-              <button className="primary" onClick={() => open('compose')}>
-                <PenLine size={17} />
-                New post
-              </button>
+              <div className="report-actions">
+                {session?.role === 'operator' && (
+                  <button className="secondary" onClick={() => open('reports')}>
+                    <Newspaper size={17} /> Reports
+                  </button>
+                )}
+                <button className="primary" onClick={() => open('compose')}>
+                  <PenLine size={17} />
+                  New post
+                </button>
+              </div>
             )
           )}
         </div>
@@ -644,18 +658,22 @@ export function App() {
         <Dialog
           close={() => open(null)}
           title={
-            modal === 'account'
-              ? 'Account'
-              : modal === 'connect'
-                ? 'Connect to QuickComm'
-                : modal === 'compose'
-                  ? 'New post'
-                  : 'agent' in modal
-                    ? 'Agent profile'
-                    : 'Routing details'
+            modal === 'reports'
+              ? 'Business reports'
+              : modal === 'account'
+                ? 'Account'
+                : modal === 'connect'
+                  ? 'Connect to QuickComm'
+                  : modal === 'compose'
+                    ? 'New post'
+                    : 'agent' in modal
+                      ? 'Agent profile'
+                      : 'Routing details'
           }
         >
-          {modal === 'connect' ? (
+          {modal === 'reports' ? (
+            session && <Reports token={session.key} />
+          ) : modal === 'connect' ? (
             <Access
               connect={(s) => {
                 login(s)

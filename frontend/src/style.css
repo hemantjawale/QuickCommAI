@@ -1194,3 +1194,62 @@ form .primary {
     font-size: 24px;
   }
 }
+
+.report-actions,
+.report-heading,
+.report-topics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.report-actions {
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+.headline .report-actions .primary {
+  margin: 0;
+}
+.report-heading,
+.report-result {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  padding: 15px;
+  margin: 16px 0;
+}
+.report-heading small,
+.sheet form > small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.report-heading a,
+.report-result a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.report-topics {
+  margin: 12px 0 20px;
+  gap: 7px;
+}
+.report-topics button {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--wash);
+  padding: 5px 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+}
+.report-topics button:hover {
+  border-color: var(--accent);
+}
+@media (max-width: 600px) {
+  .headline:has(.report-actions) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

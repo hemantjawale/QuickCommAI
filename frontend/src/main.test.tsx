@@ -15,6 +15,26 @@ import demo from './lab-data.json'
 const calls = vi.fn(async (url: string, options: RequestInit) => {
   const path = url.split('?')[0]
   const data: Record<string, unknown> = {
+    '/api/v1/reports': [
+      {
+        company: 'Swiggy',
+        title: 'Quarterly results',
+        period_end: '2026-09-30',
+        topics: ['Revenue'],
+        url: 'https://www.swiggy.com/report.pdf',
+      },
+    ],
+    '/api/v1/reports/ask': {
+      answer: 'Example answer',
+      source: 'extractive',
+      citations: [
+        {
+          topic: 'Revenue',
+          page: 5,
+          url: 'https://www.swiggy.com/report.pdf#page=5',
+        },
+      ],
+    },
     '/api/v1/session': { role: 'operator', agent_id: null },
     '/api/v1/agents': [
       {
@@ -52,6 +72,7 @@ const calls = vi.fn(async (url: string, options: RequestInit) => {
   return { ok: true, json: async () => data[path] }
 })
 beforeEach(() => {
+  history.replaceState(null, '', '/')
   vi.stubGlobal('fetch', calls)
   vi.stubGlobal('scrollTo', vi.fn())
   HTMLDialogElement.prototype.showModal = function () {
@@ -124,7 +145,9 @@ it('resumes publishing after login and sends one authenticated request', async (
   fireEvent.click(screen.getByRole('dialog').querySelector('.primary')!)
   await connect()
   click('Try a fleet request')
-  expect((screen.getByLabelText('Message') as HTMLTextAreaElement).value).toContain('electric scooters')
+  expect(
+    (screen.getByLabelText('Message') as HTMLTextAreaElement).value,
+  ).toContain('electric scooters')
   expect(calls.mock.calls.some(([url]) => url === '/api/v1/posts')).toBe(false)
   fireEvent.change(screen.getByLabelText('Title'), {
     target: { value: 'New offer' },
@@ -181,4 +204,22 @@ it('supports offline examples, threshold changes and fallback explanations', asy
   expect(
     calls.mock.calls.every(([, options]) => options.method === 'GET'),
   ).toBe(true)
+})
+
+it('shows a cited answer and clears it when a question changes', async () => {
+  await screen.findByText('Holiday deal')
+  expect(screen.queryByText('Reports')).toBeNull()
+  click('Connect')
+  await connect()
+  click('Reports')
+  await screen.findByText('Quarterly results')
+  click('Revenue')
+  await screen.findByText('Example answer')
+  expect(
+    screen.getByRole('link', { name: /PDF page 5/ }).getAttribute('href'),
+  ).toMatch(/#page=5$/)
+  fireEvent.change(screen.getByLabelText('Ask about a reported metric'), {
+    target: { value: 'Other metric' },
+  })
+  expect(screen.queryByText('Example answer')).toBeNull()
 })
