@@ -1,7 +1,8 @@
 """Local Phase 19 inference for operator report questions only."""
+from collections import deque
 from datetime import date
 from functools import lru_cache
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 import logging
 import os
@@ -53,12 +54,22 @@ def prepare(question, row):
     return prompt, grammar, reply
 
 
-def infer(prompt, grammar):
+# Only successful request digests are retained. The worker lock protects this
+# small per-process cache. No prompts, responses or credentials are stored here.
+verified_requests = deque(maxlen=64)
+
+
+def infer(prompt, grammar, expected_reply):
     base, adapter = ROOT / "baseline-1.5b.gguf", ROOT / "phase19.gguf"
     for path, expected in ((base, BASE), (adapter, ADAPTER)):
         stat = path.stat()
         if checksum(path, stat.st_size, stat.st_mtime_ns) != expected:
             raise ValueError("Unexpected model checksum")
+    # The prompt includes today's date, the question, evidence ID and passage.
+    # The report endpoint still checks the latest database record on every hit.
+    key = sha256(compact([BASE, ADAPTER, prompt, grammar, expected_reply]).encode()).digest()
+    if key in verified_requests:
+        return expected_reply
     result = subprocess.run([
         str(ROOT / "bin/llama-completion.exe"), "-m", str(base), "--lora", str(adapter),
         "-t", "4", "-c", "1024", "-n", "192", "--no-warmup", "--no-display-prompt",
@@ -66,7 +77,10 @@ def infer(prompt, grammar):
         "--grammar", grammar, "-p", prompt,
     ], capture_output=True, check=True, timeout=60,
        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    return result.stdout.decode("utf8").strip().removesuffix("[end of text]").strip()
+    output = result.stdout.decode("utf8").strip().removesuffix("[end of text]").strip()
+    if output == expected_reply:
+        verified_requests.append(key)
+    return output
 
 
 def review(question, row):
@@ -79,7 +93,7 @@ def review(question, row):
         return "busy"
     try:
         prompt, grammar, reply = prepare(question, row)
-        output = infer(prompt, grammar)
+        output = infer(prompt, grammar, reply)
         return "verified" if output == reply else "unverified"
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         # A subprocess exception may include the private prompt in its message.

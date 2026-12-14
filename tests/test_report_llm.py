@@ -47,7 +47,7 @@ def test_real_retrieval_with_controlled_model(api, local_model, monkeypatch):
     query = dict(company="Swiggy", question="What was the latest revenue?")
     prompts = []
 
-    def exact(prompt, grammar):
+    def exact(prompt, grammar, expected_reply):
         prompts.append(prompt)
         # Read the evidence from the actual model input, never from a test answer.
         user = json.loads(prompt.split("<|im_start|>user\n")[1].split("<|im_end|>")[0])
@@ -89,3 +89,25 @@ def test_cpu_model_with_postgres(api):
         assert result["model_review"] in ("verified", "unverified")
         sources.append(result["source"])
     assert "phase19" in sources
+
+
+def test_cache_reuses_only_verified_identical_requests(local_model, monkeypatch):
+    from collections import deque
+    from unittest.mock import Mock
+
+    (report_llm.ROOT / "baseline-1.5b.gguf").touch()
+    monkeypatch.setattr(report_llm, "checksum", lambda path, *_:
+                        report_llm.ADAPTER if path.name == "phase19.gguf" else report_llm.BASE)
+    monkeypatch.setattr(report_llm, "verified_requests", deque(maxlen=64))
+    reply = report_llm.prepare("Revenue", ROW)[2]
+    runner = Mock(return_value=Mock(stdout=reply.encode()))
+    monkeypatch.setattr(report_llm.subprocess, "run", runner)
+    assert report_llm.review("Revenue", ROW) == "verified"
+    assert report_llm.review("Revenue", ROW) == "verified"
+    assert runner.call_count == 1
+    assert report_llm.review("Operating revenue", ROW) == "verified"
+    for _ in range(2):
+        assert report_llm.review("Revenue", dict(ROW, evidence_id="corrected")) == "unverified"
+    assert runner.call_count == 4
+    monkeypatch.setattr(report_llm, "checksum", lambda *_: "changed")
+    assert report_llm.review("Revenue", ROW) == "unavailable"
