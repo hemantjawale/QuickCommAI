@@ -102,7 +102,7 @@ def test_comparison_round_trip_and_tamper_detection(tmp_path, monkeypatch):
     from zipfile import ZipFile
     from scripts import compare_phase19 as compare
 
-    # No trained Phase 19 weights exist in CI. Exercise the scoring archive
+    # Exercise the error path for the scoring archive
     # with deliberately invalid predictions, independent of weight verification.
     monkeypatch.setattr(compare, "check_training", lambda read: {})
     report = dict(adapters={}, metrics={}, prompts={})
@@ -140,3 +140,21 @@ def test_phase19_notebook_order_and_syntax():
     assert "scripts.train_qlora" in cells[2] and "--phase19" in cells[2]
     assert "scripts.compare_phase19" in cells[3]
     assert "--verify" in cells[4] and "files.download" in cells[4]
+
+
+def test_published_phase19_run():
+    from scripts.compare_phase19 import ROOT, verify_files
+
+    def read(name):
+        if name.startswith("adapter/"):
+            return (ROOT / "models/quickcomm-qlora-phase19" / name.split("/")[1]).read_bytes()
+        return (ROOT / "benchmarks/llm/phase19" / name).read_bytes()
+
+    report = verify_files(read)
+    assert report["adapters"]["phase19"] == "41cbefca8133347f37763d56f8493cc2de2d2959c2c21dd1ecdbe9a6f836369c"
+    assert report["adapters"]["phase17"] != report["adapters"]["phase19"]
+    fresh = report["metrics"]["fresh"]["phase19"]
+    # All eight values matched their citations, but the model paraphrased each sentence.
+    assert fresh["counts"]["grounded"] == 8
+    assert fresh["verified_report_replies"] == 0
+    assert fresh["blocked_report_replies"] == 8

@@ -1,0 +1,222 @@
+[
+  {
+    "index": 0,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 978 enquiries about motorcycles.\",\"citations\":[\"sim-a9f18ca53f449554\"]}",
+    "limit": false
+  },
+  {
+    "index": 1,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 761 enquiries about EV charging.\",\"citations\":[\"sim-089a29f5639e420e\"]}",
+    "limit": false
+  },
+  {
+    "index": 2,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 975 enquiries about broadband.\",\"citations\":[\"sim-d157c3ca15ff10f9\"]}",
+    "limit": false
+  },
+  {
+    "index": 3,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for restaurant partnerships covered 905 sites.\",\"citations\":[\"sim-0d58399807762803\"]}",
+    "limit": false
+  },
+  {
+    "index": 4,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 969 enquiries about digital payments.\",\"citations\":[\"sim-ab176fac0dec1a5d\"]}",
+    "limit": false
+  },
+  {
+    "index": 5,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 930 enquiries about card partnerships.\",\"citations\":[\"sim-dfa0ea423102c494\"]}",
+    "limit": false
+  },
+  {
+    "index": 6,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 7,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 733 enquiries about vehicle financing.\",\"citations\":[\"sim-ecaa27fec6d033a4\"]}",
+    "limit": false
+  },
+  {
+    "index": 8,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for electric scooters covered 877 sites.\",\"citations\":[\"sim-968f9c885b96a4f2\"]}",
+    "limit": false
+  },
+  {
+    "index": 9,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 779 enquiries about online retail.\",\"citations\":[\"sim-4ee728f715e18244\"]}",
+    "limit": false
+  },
+  {
+    "index": 10,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 952 enquiries about digital payments.\",\"citations\":[\"sim-94c6075e7f102771\"]}",
+    "limit": false
+  },
+  {
+    "index": 11,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 12,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for motorcycles covered 831 sites.\",\"citations\":[\"sim-6fe3fc4acae05fc5\"]}",
+    "limit": false
+  },
+  {
+    "index": 13,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for electric scooters covered 558 sites.\",\"citations\":[\"sim-b5ee7a615d7d9523\"]}",
+    "limit": false
+  },
+  {
+    "index": 14,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 890 enquiries about electric scooters.\",\"citations\":[\"sim-02f10c9adf39c2d5\"]}",
+    "limit": false
+  },
+  {
+    "index": 15,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 979 enquiries about mobile data.\",\"citations\":[\"sim-9cd34a9c73720f98\"]}",
+    "limit": false
+  },
+  {
+    "index": 16,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 770 enquiries about broadband.\",\"citations\":[\"sim-a9c35b16b3d22f27\"]}",
+    "limit": false
+  },
+  {
+    "index": 17,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for online retail covered 841 sites.\",\"citations\":[\"sim-88cc8b4ed08fdc4b\"]}",
+    "limit": false
+  },
+  {
+    "index": 18,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for digital payments covered 970 sites.\",\"citations\":[\"sim-aa95173e23f43410\"]}",
+    "limit": false
+  },
+  {
+    "index": 19,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 20,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 979 enquiries about restaurant partnerships.\",\"citations\":[\"sim-0b11dad12676058e\"]}",
+    "limit": false
+  },
+  {
+    "index": 21,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 769 enquiries about restaurant partnerships.\",\"citations\":[\"sim-c61ce07844b89469\"]}",
+    "limit": false
+  },
+  {
+    "index": 22,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for mobile data covered 705 sites.\",\"citations\":[\"sim-4dcc78db89e46276\"]}",
+    "limit": false
+  },
+  {
+    "index": 23,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 837 enquiries about mobile data.\",\"citations\":[\"sim-c161ef09f452adc8\"]}",
+    "limit": false
+  },
+  {
+    "index": 24,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 860 enquiries about travel bookings.\",\"citations\":[\"sim-ac4be84c3e81ce15\"]}",
+    "limit": false
+  },
+  {
+    "index": 25,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 804 enquiries about travel bookings.\",\"citations\":[\"sim-21c48fbb6874baae\"]}",
+    "limit": false
+  },
+  {
+    "index": 26,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for card partnerships covered 559 sites.\",\"citations\":[\"sim-df80010d8b139599\"]}",
+    "limit": false
+  },
+  {
+    "index": 27,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for restaurant partnerships covered 950 sites.\",\"citations\":[\"sim-c0f2671637128240\"]}",
+    "limit": false
+  },
+  {
+    "index": 28,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for vehicle financing covered 883 sites.\",\"citations\":[\"sim-cbf12a35ae61ed58\"]}",
+    "limit": false
+  },
+  {
+    "index": 29,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 842 enquiries about card partnerships.\",\"citations\":[\"sim-3f16eb6d447334db\"]}",
+    "limit": false
+  },
+  {
+    "index": 30,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for travel bookings covered 918 sites.\",\"citations\":[\"sim-b8755bb364859246\"]}",
+    "limit": false
+  },
+  {
+    "index": 31,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 947 enquiries about EV charging.\",\"citations\":[\"sim-40d09fedc378a107\"]}",
+    "limit": false
+  },
+  {
+    "index": 32,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for EV charging covered 977 sites.\",\"citations\":[\"sim-fb0e41821cff3e73\"]}",
+    "limit": false
+  },
+  {
+    "index": 33,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for broadband covered 597 sites.\",\"citations\":[\"sim-7c70a225081c2762\"]}",
+    "limit": false
+  },
+  {
+    "index": 34,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for EV charging covered 627 sites.\",\"citations\":[\"sim-21dd56366fc2ea4c\"]}",
+    "limit": false
+  },
+  {
+    "index": 35,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for digital payments covered 970 sites.\",\"citations\":[\"sim-32bf52875f80287b\"]}",
+    "limit": false
+  },
+  {
+    "index": 36,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 690 enquiries about electric scooters.\",\"citations\":[\"sim-561cfe9104c09023\"]}",
+    "limit": false
+  },
+  {
+    "index": 37,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for travel bookings covered 853 sites.\",\"citations\":[\"sim-641df7b1c568e8b7\"]}",
+    "limit": false
+  },
+  {
+    "index": 38,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 685 enquiries about online retail.\",\"citations\":[\"sim-ddaf36629a5fbc65\"]}",
+    "limit": false
+  },
+  {
+    "index": 39,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for mobile data covered 913 sites.\",\"citations\":[\"sim-315dbda2659aee49\"]}",
+    "limit": false
+  },
+  {
+    "index": 40,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for online retail covered 670 sites.\",\"citations\":[\"sim-2a86ffb3f3aef64a\"]}",
+    "limit": false
+  },
+  {
+    "index": 41,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for broadband covered 926 sites.\",\"citations\":[\"sim-afe15aafd87ff8ec\"]}",
+    "limit": false
+  },
+  {
+    "index": 42,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 725 enquiries about motorcycles.\",\"citations\":[\"sim-0cf7014b6c028325\"]}",
+    "limit": false
+  },
+  {
+    "index": 43,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 695 enquiries about vehicle financing.\",\"citations\":[\"sim-c2b60a01d9fff856\"]}",
+    "limit": false
+  }
+]

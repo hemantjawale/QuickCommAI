@@ -1,0 +1,2202 @@
+[
+  {
+    "index": 0,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 1,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 2,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 3,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 4,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 5,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 6,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 7,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss restaurant partnerships. How many restaurant locations would participate?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 8,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 9,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 10,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 11,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 12,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 13,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 14,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 15,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 16,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 17,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 18,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 19,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore motorcycles. Which routes are you planning?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 20,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 266 enquiries about motorcycles.\",\"citations\":[\"sim-a9f18ca53f449554\"]}",
+    "limit": false
+  },
+  {
+    "index": 21,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 22,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 23,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 24,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 25,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore EV charging. Where would you need charging points?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 26,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 27,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 28,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 29,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss broadband. Which locations need connectivity?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 30,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 31,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 278 enquiries about EV charging.\",\"citations\":[\"sim-089a29f5639e420e\"]}",
+    "limit": false
+  },
+  {
+    "index": 32,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 33,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 34,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 337 enquiries about broadband.\",\"citations\":[\"sim-d157c3ca15ff10f9\"]}",
+    "limit": false
+  },
+  {
+    "index": 35,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 36,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 37,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 38,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 39,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about digital payments. Which checkout channels should the partnership cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 40,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 41,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 42,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 43,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 44,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 45,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 46,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 47,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 48,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 49,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for restaurant partnerships covered 155 sites.\",\"citations\":[\"sim-0d58399807762803\"]}",
+    "limit": false
+  },
+  {
+    "index": 50,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 51,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 52,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 53,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 54,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 55,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 56,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 57,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 346 enquiries about digital payments.\",\"citations\":[\"sim-ab176fac0dec1a5d\"]}",
+    "limit": false
+  },
+  {
+    "index": 58,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 59,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 60,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 61,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 224 enquiries about card partnerships.\",\"citations\":[\"sim-dfa0ea423102c494\"]}",
+    "limit": false
+  },
+  {
+    "index": 62,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss EV charging. Where would you need charging points?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 63,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 64,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 65,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 66,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 67,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 68,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 69,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for vehicle financing covered 318 sites.\",\"citations\":[\"sim-204e4f2f05cb668e\"]}",
+    "limit": false
+  },
+  {
+    "index": 70,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 71,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 72,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 73,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 74,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 200 enquiries about vehicle financing.\",\"citations\":[\"sim-ecaa27fec6d033a4\"]}",
+    "limit": false
+  },
+  {
+    "index": 75,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 76,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 77,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 78,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 79,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 80,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 81,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for electric scooters covered 417 sites.\",\"citations\":[\"sim-968f9c885b96a4f2\"]}",
+    "limit": false
+  },
+  {
+    "index": 82,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 83,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 84,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 85,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about online retail. What product categories would you like to list?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 86,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 87,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 88,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore motorcycles. Which routes are you planning?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 89,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss broadband. Which locations need connectivity?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 90,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 91,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 92,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 93,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 94,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 95,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss digital payments. What monthly transaction volume do you expect?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 96,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 97,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 98,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 99,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 100,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 101,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 102,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 103,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 104,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 195 enquiries about online retail.\",\"citations\":[\"sim-4ee728f715e18244\"]}",
+    "limit": false
+  },
+  {
+    "index": 105,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 106,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 107,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 108,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 109,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 232 enquiries about digital payments.\",\"citations\":[\"sim-94c6075e7f102771\"]}",
+    "limit": false
+  },
+  {
+    "index": 110,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 111,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about online retail. What product categories would you like to list?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 112,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 113,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for card partnerships covered 450 sites.\",\"citations\":[\"sim-9fa790995dc7de9a\"]}",
+    "limit": false
+  },
+  {
+    "index": 114,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 115,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 116,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 117,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 118,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 119,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 120,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 121,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore EV charging. Where would you need charging points?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 122,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about EV charging. Where would you need charging points?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 123,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 124,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 125,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 126,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 127,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about online retail. What product categories would you like to list?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 128,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 129,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 130,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 131,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 132,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for motorcycles covered 414 sites.\",\"citations\":[\"sim-6fe3fc4acae05fc5\"]}",
+    "limit": false
+  },
+  {
+    "index": 133,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 134,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 135,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 136,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 137,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 138,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 139,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 140,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for electric scooters covered 310 sites.\",\"citations\":[\"sim-b5ee7a615d7d9523\"]}",
+    "limit": false
+  },
+  {
+    "index": 141,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 142,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 143,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 144,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 145,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 146,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 147,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 148,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 149,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore mobile data. How many mobile connections do you need?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 150,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 151,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 152,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 153,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 154,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 155,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 156,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 157,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 158,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 159,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 160,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 161,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 162,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss vehicle financing. Which vehicle types need financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 163,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 164,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 165,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 166,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore electric scooters. Which cities would the fleet operate in?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 167,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 168,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 169,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore mobile data. How many mobile connections do you need?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 170,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 171,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 172,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 173,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 174,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 332 enquiries about electric scooters.\",\"citations\":[\"sim-02f10c9adf39c2d5\"]}",
+    "limit": false
+  },
+  {
+    "index": 175,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 176,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 177,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 89 enquiries about mobile data.\",\"citations\":[\"sim-9cd34a9c73720f98\"]}",
+    "limit": false
+  },
+  {
+    "index": 178,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 179,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 180,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 356 enquiries about broadband.\",\"citations\":[\"sim-a9c35b16b3d22f27\"]}",
+    "limit": false
+  },
+  {
+    "index": 181,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 182,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 183,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for online retail covered 219 sites.\",\"citations\":[\"sim-88cc8b4ed08fdc4b\"]}",
+    "limit": false
+  },
+  {
+    "index": 184,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 185,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 186,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 187,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 188,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 189,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for digital payments covered 463 sites.\",\"citations\":[\"sim-aa95173e23f43410\"]}",
+    "limit": false
+  },
+  {
+    "index": 190,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 191,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 192,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 193,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 194,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 195,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 196,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 197,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 198,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about restaurant partnerships. Which neighbourhoods should the delivery service cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 199,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about electric scooters. Which cities would the fleet operate in?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 200,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 201,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 202,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 203,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 204,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 205,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 206,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 207,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 208,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 209,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about mobile data. How many mobile connections do you need?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 210,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 211,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 212,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for motorcycles covered 131 sites.\",\"citations\":[\"sim-aa5384a2725fb932\"]}",
+    "limit": false
+  },
+  {
+    "index": 213,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 214,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about travel bookings. How many people will be travelling?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 215,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 216,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 217,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore motorcycles. Which routes are you planning?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 218,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 219,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 220,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 221,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 222,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 223,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 224,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 225,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 226,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 227,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 228,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 229,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 230,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 231,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 232,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 233,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 234,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 425 enquiries about restaurant partnerships.\",\"citations\":[\"sim-0b11dad12676058e\"]}",
+    "limit": false
+  },
+  {
+    "index": 235,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 236,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 237,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 279 enquiries about restaurant partnerships.\",\"citations\":[\"sim-c61ce07844b89469\"]}",
+    "limit": false
+  },
+  {
+    "index": 238,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about electric scooters. How many scooters would you need for the first rollout?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 239,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 240,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 241,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 242,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for mobile data covered 263 sites.\",\"citations\":[\"sim-4dcc78db89e46276\"]}",
+    "limit": false
+  },
+  {
+    "index": 243,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 244,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 245,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 246,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 247,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 248,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 249,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 250,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 251,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 252,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 253,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 254,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 255,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 256,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 243 enquiries about mobile data.\",\"citations\":[\"sim-c161ef09f452adc8\"]}",
+    "limit": false
+  },
+  {
+    "index": 257,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 258,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 163 enquiries about travel bookings.\",\"citations\":[\"sim-ac4be84c3e81ce15\"]}",
+    "limit": false
+  },
+  {
+    "index": 259,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 260,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss card partnerships. When would the campaign run?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 261,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 262,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss online retail. What product categories would you like to list?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 263,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 264,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 265,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 266,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 267,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore electric scooters. Which cities would the fleet operate in?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 268,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about travel bookings. How many people will be travelling?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 269,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 270,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 271,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 272,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 273,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 274,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 275,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about motorcycles. Which routes are you planning?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 276,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 277,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 278,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 279,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about travel bookings. Which destinations are you considering?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 280,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 281,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 282,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss digital payments. Which checkout channels should the partnership cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 283,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 284,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 285,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about travel bookings. Which destinations are you considering?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 286,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 287,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 253 enquiries about travel bookings.\",\"citations\":[\"sim-21c48fbb6874baae\"]}",
+    "limit": false
+  },
+  {
+    "index": 288,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 289,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 290,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 291,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 292,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 293,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 294,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 295,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 296,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for card partnerships covered 233 sites.\",\"citations\":[\"sim-df80010d8b139599\"]}",
+    "limit": false
+  },
+  {
+    "index": 297,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 298,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss card partnerships. Which purchases would the card campaign cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 299,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 300,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore electric scooters. How many scooters would you need for the first rollout?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 301,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 302,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 303,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 304,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 305,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 306,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about online retail. What product categories would you like to list?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 307,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 308,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 309,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 310,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about broadband. Which locations need connectivity?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 311,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 312,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 313,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 314,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for restaurant partnerships covered 322 sites.\",\"citations\":[\"sim-c0f2671637128240\"]}",
+    "limit": false
+  },
+  {
+    "index": 315,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 316,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for vehicle financing covered 433 sites.\",\"citations\":[\"sim-cbf12a35ae61ed58\"]}",
+    "limit": false
+  },
+  {
+    "index": 317,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 318,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 319,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 320,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 321,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about Patna. How many people will be travelling?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 322,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 323,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 209 enquiries about card partnerships.\",\"citations\":[\"sim-3f16eb6d447334db\"]}",
+    "limit": false
+  },
+  {
+    "index": 324,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 325,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 326,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 327,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for travel bookings covered 271 sites.\",\"citations\":[\"sim-b8755bb364859246\"]}",
+    "limit": false
+  },
+  {
+    "index": 328,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 125 enquiries about EV charging.\",\"citations\":[\"sim-40d09fedc378a107\"]}",
+    "limit": false
+  },
+  {
+    "index": 329,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 330,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 331,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 332,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 333,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 334,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 335,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 336,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for EV charging covered 218 sites.\",\"citations\":[\"sim-fb0e41821cff3e73\"]}",
+    "limit": false
+  },
+  {
+    "index": 337,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 338,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 339,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 340,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 341,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for broadband covered 309 sites.\",\"citations\":[\"sim-7c70a225081c2762\"]}",
+    "limit": false
+  },
+  {
+    "index": 342,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 343,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for EV charging covered 377 sites.\",\"citations\":[\"sim-21dd56366fc2ea4c\"]}",
+    "limit": false
+  },
+  {
+    "index": 344,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 345,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for digital payments covered 151 sites.\",\"citations\":[\"sim-32bf52875f80287b\"]}",
+    "limit": false
+  },
+  {
+    "index": 346,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 347,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 348,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 349,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 69 enquiries about electric scooters.\",\"citations\":[\"sim-561cfe9104c09023\"]}",
+    "limit": false
+  },
+  {
+    "index": 350,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for travel bookings covered 193 sites.\",\"citations\":[\"sim-641df7b1c568e8b7\"]}",
+    "limit": false
+  },
+  {
+    "index": 351,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 352,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 353,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with travel bookings?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 354,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss vehicle financing. Which vehicle types need financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 355,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 356,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 357,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 358,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss card partnerships. Which purchases would the card campaign cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 359,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss broadband. Which locations need connectivity?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 360,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 361,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 362,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 363,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 364,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 365,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 366,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 367,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 368,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 369,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 370,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 371,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 372,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 373,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with mobile data?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 374,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 375,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 376,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 377,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 378,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 205 enquiries about online retail.\",\"citations\":[\"sim-ddaf36629a5fbc65\"]}",
+    "limit": false
+  },
+  {
+    "index": 379,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for mobile data covered 68 sites.\",\"citations\":[\"sim-315dbda2659aee49\"]}",
+    "limit": false
+  },
+  {
+    "index": 380,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 381,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 382,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss restaurant partnerships. How many restaurant locations would participate?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 383,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with restaurant partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 384,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 385,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 386,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss vehicle financing. Which vehicle types need financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 387,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 388,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 389,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 390,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 391,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 392,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 393,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 394,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 395,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 396,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 397,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 398,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 399,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 400,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Let’s explore motorcycles. Which routes are you planning?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 401,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 402,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about mobile data. How many mobile connections do you need?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 403,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 404,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about digital payments. Which checkout channels should the partnership cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 405,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 406,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about mobile data. How many mobile connections do you need?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 407,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 408,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for online retail covered 287 sites.\",\"citations\":[\"sim-2a86ffb3f3aef64a\"]}",
+    "limit": false
+  },
+  {
+    "index": 409,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 410,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about vehicle financing. Which vehicle types need financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 411,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about travel bookings. Which destinations are you considering?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 412,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 413,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 414,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 415,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 416,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 417,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about card partnerships. When would the campaign run?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 418,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about mobile data. How many mobile connections do you need?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 419,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 420,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 421,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 422,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 423,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 424,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with motorcycles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 425,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 426,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 427,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 428,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 429,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 430,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for broadband covered 177 sites.\",\"citations\":[\"sim-afe15aafd87ff8ec\"]}",
+    "limit": false
+  },
+  {
+    "index": 431,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with EV charging?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 432,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 433,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with card partnerships?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 434,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss restaurant partnerships. How many restaurant locations would participate?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 435,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 436,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 437,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 116 enquiries about motorcycles.\",\"citations\":[\"sim-0cf7014b6c028325\"]}",
+    "limit": false
+  },
+  {
+    "index": 438,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 439,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 310 enquiries about vehicle financing.\",\"citations\":[\"sim-c2b60a01d9fff856\"]}",
+    "limit": false
+  }
+]

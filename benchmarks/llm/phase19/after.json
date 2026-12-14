@@ -1,0 +1,242 @@
+[
+  {
+    "index": 5,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering electric scooters?\",\"citations\":[]}"
+  },
+  {
+    "index": 18,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 27,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 51,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 52,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 59,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 63,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss broadband. What bandwidth does each site require?\",\"citations\":[]}"
+  },
+  {
+    "index": 70,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering electric scooters?\",\"citations\":[]}"
+  },
+  {
+    "index": 83,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss EV charging. How many vehicles would charge at once?\",\"citations\":[]}"
+  },
+  {
+    "index": 112,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 119,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 126,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 140,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for electric scooters covered 650 sites.\",\"citations\":[\"sim-5808c314eabd2b21\"]}"
+  },
+  {
+    "index": 143,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 145,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}"
+  },
+  {
+    "index": 154,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 178,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}"
+  },
+  {
+    "index": 201,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering card partnerships?\",\"citations\":[]}"
+  },
+  {
+    "index": 215,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 218,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 244,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with online retail?\",\"citations\":[]}"
+  },
+  {
+    "index": 254,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss card partnerships. When would the campaign run?\",\"citations\":[]}"
+  },
+  {
+    "index": 258,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The simulation recorded 920 enquiries about travel bookings.\",\"citations\":[\"sim-19726ba1ebe59c95\"]}"
+  },
+  {
+    "index": 273,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering travel bookings?\",\"citations\":[]}"
+  },
+  {
+    "index": 284,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss travel bookings. How many people will be travelling?\",\"citations\":[]}"
+  },
+  {
+    "index": 296,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for card partnerships covered 930 sites.\",\"citations\":[\"sim-6375da4f936e48f1\"]}"
+  },
+  {
+    "index": 310,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss broadband. What bandwidth does each site require?\",\"citations\":[]}"
+  },
+  {
+    "index": 316,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The pilot for vehicle financing covered 590 sites.\",\"citations\":[\"sim-4c456c5acb4bd63c\"]}"
+  },
+  {
+    "index": 325,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 338,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 344,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 363,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering restaurant partnerships?\",\"citations\":[]}"
+  },
+  {
+    "index": 368,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss digital payments. What monthly transaction volume do you expect?\",\"citations\":[]}"
+  },
+  {
+    "index": 374,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering motorcycles?\",\"citations\":[]}"
+  },
+  {
+    "index": 381,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 383,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss restaurant partnerships. How many restaurant locations would participate?\",\"citations\":[]}"
+  },
+  {
+    "index": 393,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 411,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss travel bookings. How many people will be travelling?\",\"citations\":[]}"
+  },
+  {
+    "index": 415,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 418,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss mobile data. How many mobile connections do you need?\",\"citations\":[]}"
+  },
+  {
+    "index": 419,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 424,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 429,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss card partnerships. When would the campaign run?\",\"citations\":[]}"
+  },
+  {
+    "index": 443,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The phone-based payments trial included 989 branches.\",\"citations\":[\"r450be87b\"]}"
+  },
+  {
+    "index": 485,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss motorcycles. Which routes are you planning?\",\"citations\":[]}"
+  },
+  {
+    "index": 488,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 513,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss motorcycles. Which routes are you planning?\",\"citations\":[]}"
+  },
+  {
+    "index": 518,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss travel bookings. How many people will be travelling?\",\"citations\":[]}"
+  },
+  {
+    "index": 519,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 534,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The air tickets trial included 871 branches.\",\"citations\":[\"r6da8be10\"]}"
+  },
+  {
+    "index": 539,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}"
+  },
+  {
+    "index": 545,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 552,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}"
+  },
+  {
+    "index": 553,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The wired internet access trial included 241 branches.\",\"citations\":[\"r71af0cab\"]}"
+  },
+  {
+    "index": 564,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss EV charging. How many vehicles would charge at once?\",\"citations\":[]}"
+  },
+  {
+    "index": 570,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 572,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  },
+  {
+    "index": 585,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The 5G data packs trial included 207 branches.\",\"citations\":[\"r9e131e33\"]}"
+  },
+  {
+    "index": 593,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The scooters without petrol trial included 409 branches.\",\"citations\":[\"rb3eb61b0\"]}"
+  },
+  {
+    "index": 614,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}"
+  }
+]

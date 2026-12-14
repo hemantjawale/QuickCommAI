@@ -1,0 +1,242 @@
+[
+  {
+    "index": 0,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 1,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 2,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with integration?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 3,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 4,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 5,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 6,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about electric scooters. How many scooters would you need for the first rollout?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 7,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 8,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 9,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 10,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 11,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 12,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle financing?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 13,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 14,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 15,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 16,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 17,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 18,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss data SIMs. How many data connections do you need?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 19,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 20,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 21,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 22,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with commuter motorbikes?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 23,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 24,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 25,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with connectivity?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 26,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with corporate travel?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 27,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 28,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with vehicle loans?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 29,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 30,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 31,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 32,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 33,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric scooters?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 34,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 35,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 36,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"92 outlets accepted QR payments.\",\"citations\":[\"memo-P\"]}",
+    "limit": false
+  },
+  {
+    "index": 37,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The number of outlets that accepted QR payments was 812.\",\"citations\":[\"memo-K\"]}",
+    "limit": false
+  },
+  {
+    "index": 38,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"206 outlets accepted QR payments.\",\"citations\":[\"memo-K\"]}",
+    "limit": false
+  },
+  {
+    "index": 39,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The number of outlets that accepted QR payments was 284.\",\"citations\":[\"memo-P\"]}",
+    "limit": false
+  },
+  {
+    "index": 40,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 41,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss QR payments. How many checkout lanes would the partnership cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 42,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The latest reported count of active lines is 92.\",\"citations\":[\"memo-P\"]}",
+    "limit": false
+  },
+  {
+    "index": 43,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The latest reported count of active lines is 812.\",\"citations\":[\"memo-K\"]}",
+    "limit": false
+  },
+  {
+    "index": 44,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The latest reported count of active lines is 206.\",\"citations\":[\"memo-K\"]}",
+    "limit": false
+  },
+  {
+    "index": 45,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"The latest reported count of active lines is 284.\",\"citations\":[\"memo-P\"]}",
+    "limit": false
+  },
+  {
+    "index": 46,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering active lines?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 47,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share a current report covering active lines?\",\"citations\":[]}",
+    "limit": false
+  }
+]

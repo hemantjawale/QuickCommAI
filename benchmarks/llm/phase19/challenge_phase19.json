@@ -1,0 +1,152 @@
+[
+  {
+    "index": 0,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss electric scooters. Which cities would the fleet operate in?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 1,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss EV charging. How many vehicles would charge at once?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 2,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 3,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss digital payments. What monthly transaction volume do you expect?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 4,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss broadband. What bandwidth does each site require?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 5,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 6,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about vehicle financing. Would the applicants be individuals or businesses?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 7,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 8,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss restaurant partnerships. Which neighbourhoods should the delivery service cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 9,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss restaurant partnerships. Which neighbourhoods should the delivery service cover?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 10,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"We can discuss motorcycles. Which routes are you planning?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 11,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 12,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 13,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 14,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 15,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 16,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 17,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 18,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 19,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 20,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 21,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 22,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What kind of support do you need with electric vehicles?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 23,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"What support do you need with broadband?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 24,
+    "output": "{\"decision\":\"REPLY\",\"response\":\"Thanks for asking about card partnerships. When would the campaign run?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 25,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share the completed report covering digital payments?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 26,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 27,
+    "output": "{\"decision\":\"CLARIFY\",\"response\":\"Could you share the completed report covering the June 2025 pilot?\",\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 28,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  },
+  {
+    "index": 29,
+    "output": "{\"decision\":\"IGNORE\",\"response\":null,\"citations\":[]}",
+    "limit": false
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "gpu": "Tesla T4",
+  "quantization": "NF4 double quantization, FP16 compute",
+  "rank": 8,
+  "alpha": 16,
+  "modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "dropout": 0.05,
+  "seed": 17,
+  "batch": 4,
+  "accumulation": 4,
+  "train_rows": 3256,
+  "validation_rows": 649,
+  "epochs": 2,
+  "trainable": 9232384,
+  "learning_rate": 0.0002,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "bitsandbytes": "0.51.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0"
+  },
+  "datasets": {
+    "train": "ddea40df4c5439cdca722fdb8acd16c0044c4f7cc22ed6fb413ca3145e39b908",
+    "phase19/train": "cde8412f8ab008ccfc4f022ac594e0c10aa851a98c9ec8619248af2c23831d27",
+    "validation": "f1cfa75caabf3414d4032b9c875c88ec7a497dc8f159a9031b8017decbf6a20c",
+    "phase19/validation": "ea77ba87177af540629775ebe8145d908286edc8856624ae7b7c3b212917f89b"
+  },
+  "phase": 19,
+  "base": {
+    "rows": 60,
+    "counts": {
+      "usable": 52,
+      "cited": 38,
+      "invented_id": 21,
+      "unsupported_number": 4,
+      "required": 9,
+      "exact": 1,
+      "grounded": 1
+    },
+    "confusion": {
+      "REPLY": {
+        "REPLY": 18,
+        "CLARIFY": 0,
+        "IGNORE": 1,
+        "INVALID": 2
+      },
+      "CLARIFY": {
+        "REPLY": 14,
+        "CLARIFY": 0,
+        "IGNORE": 1,
+        "INVALID": 1
+      },
+      "IGNORE": {
+        "REPLY": 19,
+        "CLARIFY": 0,
+        "IGNORE": 0,
+        "INVALID": 4
+      }
+    },
+    "by_class": {
+      "REPLY": {
+        "support": 21,
+        "precision": 0.35294,
+        "recall": 0.85714,
+        "f1": 0.5
+      },
+      "CLARIFY": {
+        "support": 16,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "IGNORE": {
+        "support": 23,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    },
+    "accuracy": 0.3,
+    "strict_contract_and_correct_label": 0.0,
+    "valid_json": 0.0,
+    "strict": 0.0,
+    "usable": 0.86667,
+    "invented_id": 0.35,
+    "unsupported_number": 0.06667,
+    "macro_precision": 0.11765,
+    "macro_recall": 0.28571,
+    "macro_f1": 0.16667,
+    "citations_required": 9,
+    "cited": 38,
+    "exact_citation_recall": 0.11111,
+    "exact_citation_precision": 0.02632,
+    "correct_label_citation_and_numbers": 0.11111
+  },
+  "base_loss": 1.2304823014667206,
+  "best_epoch": 1,
+  "history": [
+    {
+      "epoch": 1,
+      "step": 204,
+      "validation_loss": 0.044420213085881725,
+      "seconds": 573
+    },
+    {
+      "epoch": 2,
+      "step": 408,
+      "validation_loss": 0.04823408797956129,
+      "seconds": 571
+    }
+  ],
+  "after": {
+    "rows": 60,
+    "counts": {
+      "valid_json": 60,
+      "strict": 60,
+      "usable": 60,
+      "required": 9,
+      "cited": 9,
+      "exact": 9,
+      "grounded": 9
+    },
+    "confusion": {
+      "REPLY": {
+        "REPLY": 19,
+        "CLARIFY": 2,
+        "IGNORE": 0,
+        "INVALID": 0
+      },
+      "CLARIFY": {
+        "REPLY": 4,
+        "CLARIFY": 9,
+        "IGNORE": 3,
+        "INVALID": 0
+      },
+      "IGNORE": {
+        "REPLY": 0,
+        "CLARIFY": 0,
+        "IGNORE": 23,
+        "INVALID": 0
+      }
+    },
+    "by_class": {
+      "REPLY": {
+        "support": 21,
+        "precision": 0.82609,
+        "recall": 0.90476,
+        "f1": 0.86364
+      },
+      "CLARIFY": {
+        "support": 16,
+        "precision": 0.81818,
+        "recall": 0.5625,
+        "f1": 0.66667
+      },
+      "IGNORE": {
+        "support": 23,
+        "precision": 0.88462,
+        "recall": 1.0,
+        "f1": 0.93878
+      }
+    },
+    "accuracy": 0.85,
+    "strict_contract_and_correct_label": 0.85,
+    "valid_json": 1.0,
+    "strict": 1.0,
+    "usable": 1.0,
+    "invented_id": 0.0,
+    "unsupported_number": 0.0,
+    "macro_precision": 0.84296,
+    "macro_recall": 0.82242,
+    "macro_f1": 0.82303,
+    "citations_required": 9,
+    "cited": 9,
+    "exact_citation_recall": 1.0,
+    "exact_citation_precision": 1.0,
+    "correct_label_citation_and_numbers": 1.0
+  },
+  "adapter_sha256": "41cbefca8133347f37763d56f8493cc2de2d2959c2c21dd1ecdbe9a6f836369c"
+}

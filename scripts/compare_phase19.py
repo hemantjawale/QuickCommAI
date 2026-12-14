@@ -43,14 +43,19 @@ def verify_archive(path):
     # Read only expected members. No extraction or execution of archived files.
     with ZipFile(path) as archive:
         check(len(archive.namelist()) == len(set(archive.namelist())), "Duplicate archive members")
-        hashes = check_training(archive.read)
-        report = json.loads(archive.read("comparison.json"))
-        check(report["adapters"] == hashes, "Adapter mismatch")
-        for name, rows in panels().items():
-            check(report["prompts"][name] == digest([prompt(row) for row in rows]), "Prompt mismatch")
-            for mode in MODELS:
-                outputs = json.loads(archive.read(f"{name}_{mode}.json"))
-                check(report["metrics"][name][mode] == metrics(name, rows, outputs), "Score mismatch")
+        return verify_files(archive.read)
+
+
+def verify_files(read):
+    """Use the same checks for a downloaded ZIP and the published files."""
+    hashes = check_training(read)
+    report = json.loads(read("comparison.json"))
+    check(report["adapters"] == hashes, "Adapter mismatch")
+    for name, rows in panels().items():
+        check(report["prompts"][name] == digest([prompt(row) for row in rows]), "Prompt mismatch")
+        for mode in MODELS:
+            outputs = json.loads(read(f"{name}_{mode}.json"))
+            check(report["metrics"][name][mode] == metrics(name, rows, outputs), "Score mismatch")
     print("Verified training, both adapters and all comparison scores")
     return report
 
