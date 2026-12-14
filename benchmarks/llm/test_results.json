@@ -1,0 +1,88 @@
+{
+  "run": {
+    "split": "test",
+    "dataset_sha256": "e617c96d90d55268054b04b45f1ac4fa230e8e7996d15607afbc8f064fa4a8da",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+    "format": "Qwen ChatML v1",
+    "parameters": {
+      "temperature": 0,
+      "seed": 15,
+      "n_predict": 128,
+      "cache_prompt": true,
+      "stop": [
+        "<|im_end|>",
+        "<|im_start|>"
+      ]
+    },
+    "slots": 12,
+    "threads": 4,
+    "context_per_slot": 640
+  },
+  "metrics": {
+    "rows": 440,
+    "counts": {
+      "cited": 169,
+      "valid_json": 86,
+      "unsupported_number": 3,
+      "required": 44,
+      "invented_id": 1
+    },
+    "confusion": {
+      "REPLY": {
+        "REPLY": 0,
+        "CLARIFY": 0,
+        "IGNORE": 0,
+        "INVALID": 132
+      },
+      "CLARIFY": {
+        "REPLY": 0,
+        "CLARIFY": 0,
+        "IGNORE": 0,
+        "INVALID": 88
+      },
+      "IGNORE": {
+        "REPLY": 0,
+        "CLARIFY": 0,
+        "IGNORE": 0,
+        "INVALID": 220
+      }
+    },
+    "by_class": {
+      "REPLY": {
+        "support": 132,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "CLARIFY": {
+        "support": 88,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "IGNORE": {
+        "support": 220,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    },
+    "accuracy": 0.0,
+    "strict_contract_and_correct_label": 0.0,
+    "valid_json": 0.19545,
+    "strict": 0.0,
+    "usable": 0.0,
+    "invented_id": 0.00227,
+    "unsupported_number": 0.00682,
+    "macro_precision": 0.0,
+    "macro_recall": 0.0,
+    "macro_f1": 0.0,
+    "citations_required": 44,
+    "cited": 169,
+    "exact_citation_recall": 0.0,
+    "exact_citation_precision": 0.0,
+    "correct_label_citation_and_numbers": 0.0,
+    "token_limit_hits": 231
+  }
+}

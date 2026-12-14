@@ -1,0 +1,20 @@
+{
+  "split": "test",
+  "dataset_sha256": "e617c96d90d55268054b04b45f1ac4fa230e8e7996d15607afbc8f064fa4a8da",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+  "format": "Qwen ChatML v1",
+  "parameters": {
+    "temperature": 0,
+    "seed": 15,
+    "n_predict": 128,
+    "cache_prompt": true,
+    "stop": [
+      "<|im_end|>",
+      "<|im_start|>"
+    ]
+  },
+  "slots": 12,
+  "threads": 4,
+  "context_per_slot": 640
+}

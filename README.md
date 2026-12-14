@@ -105,8 +105,10 @@ six reports for periods ending September 30, 2026. New reports require an
 [operator refresh](docs/REPORTS.md). Report questions stay out of public posts.
 
 The [instruction dataset](datasets/agent_sft/README.md) contains 3,300
-synthetic chats and 30 independent challenge cases. It is ready for review
-and base-model evaluation. No fine-tuning run has been performed.
+synthetic chats and 30 independent challenge cases. The [Qwen 1.5B baseline](benchmarks/llm/README.md)
+failed the required decision format on all 470 held-out cases. A separate
+90-case validation probe always chose IGNORE. The app continues to use
+its existing response policy. No fine-tuning run has been performed.
 
 ## Live routing and model experiments
 
