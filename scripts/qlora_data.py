@@ -15,11 +15,12 @@ FORMAT = (
 )
 
 
-def examples(split):
+def examples(split, *, supplement=False):
     if split not in ("train", "validation"):
         raise ValueError("Only training and validation are permitted")
-    data = (DATA / f"{split}.jsonl").read_bytes()
-    manifest = json.loads((DATA / "manifest.json").read_bytes())[split]
+    folder = DATA / "phase19" if supplement else DATA
+    data = (folder / f"{split}.jsonl").read_bytes()
+    manifest = json.loads((folder / "manifest.json").read_bytes())[split]
     if sha256(data).hexdigest() != manifest["sha256"]:
         raise ValueError(f"Unexpected {split} data")
     rows = [json.loads(line)["messages"] for line in data.splitlines()]
@@ -32,7 +33,8 @@ def examples(split):
         request = json.loads(user["content"])
         target = json.loads(answer["content"])
         if target["citations"]:
-            latest = max(request["evidence"], key=lambda e: e["period_end"])
+            latest = max((e for e in request["evidence"] if e["period_end"] <= request["as_of"]),
+                         key=lambda e: e["period_end"])
             if target["citations"] != [latest["id"]] or target["response"] != latest["text"]:
                 raise ValueError("Incorrect evidence target")
     return rows

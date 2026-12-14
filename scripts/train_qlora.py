@@ -48,6 +48,20 @@ def probe(model, tokenizer, val, output):
     return metrics
 
 
+def development_data(phase19):
+    # Add new examples without removing the original range of tasks.
+    splits = {}
+    hashes = {}
+    for split in ("train", "validation"):
+        splits[split] = examples(split)
+        if phase19:
+            splits[split].extend(examples(split, supplement=True))
+        for prefix in (("", "phase19/") if phase19 else ("",)):
+            name = prefix + split
+            hashes[name] = hashlib.sha256((DATA / f"{name}.jsonl").read_bytes()).hexdigest()
+    return splits["train"], splits["validation"], hashes
+
+
 def train(args):
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
@@ -56,11 +70,13 @@ def train(args):
     if not torch.cuda.is_available():
         raise RuntimeError("Choose a CUDA GPU runtime. No CPU or paid fallback.")
     set_seed(17)
-    out = args.out
+    out = args.out or Path(".local/phase19" if args.phase19 else ".local/phase17")
+    if args.phase19 and out.exists() and any(out.iterdir()):
+        raise ValueError("Choose an empty output folder to preserve earlier checkpoints")
     out.mkdir(parents=True, exist_ok=True)
     tokenizer = AutoTokenizer.from_pretrained(BASE, revision=REVISION)
     tokenizer.pad_token = tokenizer.pad_token or tokenizer.eos_token
-    train_rows, val = examples("train"), examples("validation")
+    train_rows, val, hashes = development_data(args.phase19)
     encoded = [encode(tokenizer, row) for row in train_rows]
     valid = [encode(tokenizer, row) for row in val]
     print("Prepared", len(encoded), "train and", len(valid), "validation. Longest row",
@@ -92,8 +108,7 @@ def train(args):
                   trainable=sum(p.numel() for p in params), learning_rate=0.0002,
                   versions={p: importlib.metadata.version(p) for p in
                             ["torch", "transformers", "bitsandbytes", "peft", "accelerate"]},
-                  datasets={k: hashlib.sha256((DATA / f"{k}.jsonl").read_bytes()).hexdigest()
-                            for k in ("train", "validation")})
+                  datasets=hashes, phase=19 if args.phase19 else 17)
     print("Trainable adapter parameters", report["trainable"], flush=True)
 
     def loss(batch):
@@ -159,6 +174,8 @@ def train(args):
             if step == 1 or step % 20 == 0:
                 print(f"Step {step}/{updates} loss {running:.4f} GPU {torch.cuda.max_memory_allocated()/1e9:.1f} GB", flush=True)
         val_loss = validation()
+        if not math.isfinite(val_loss):
+            raise ArithmeticError("Non-finite validation loss")
         history.append(dict(epoch=epoch, step=step, validation_loss=val_loss,
                             seconds=round(time.monotonic() - started)))
         print("Checkpoint", history[-1], flush=True)
@@ -183,8 +200,12 @@ def train(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path(".local/phase17"))
+    parser.add_argument("--phase19", action="store_true", help="Include the Phase 19 supplement")
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--accum", type=int, default=4)
     parser.add_argument("--epochs", type=int, default=2)
-    train(parser.parse_args())
+    args = parser.parse_args()
+    if min(args.batch, args.accum, args.epochs) < 1:
+        parser.error("Batch, accumulation and epochs must be positive")
+    train(args)

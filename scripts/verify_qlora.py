@@ -8,10 +8,9 @@ from zipfile import ZipFile
 
 import numpy as np
 
-from scripts.qlora_data import examples, probe_indices
-from scripts.run_baseline import DATA
+from scripts.qlora_data import probe_indices
 from scripts.score_baseline import assess, summarize
-from scripts.train_qlora import BASE, REVISION, MODULES
+from scripts.train_qlora import BASE, REVISION, MODULES, development_data
 
 
 def check(ok, reason):
@@ -22,10 +21,11 @@ def check(ok, reason):
 def verify_metrics(files):
     run = json.loads(files["run.json"])
     check(run["model"] == BASE and run["revision"] == REVISION, "Unexpected base model")
-    for name in ("train", "validation"):
-        digest = sha256((DATA / f"{name}.jsonl").read_bytes()).hexdigest()
-        check(run["datasets"][name] == digest, "Data changed")
-    val = examples("validation")
+    phase = run.get("phase", 17)
+    check(phase in (17, 19), "Unknown experiment")
+    train, val, hashes = development_data(phase == 19)
+    check(hashes == run["datasets"], "Data changed")
+    check((len(train), len(val)) == (run["train_rows"], run["validation_rows"]), "Wrong split sizes")
     for stage, file in (("base", "before.json"), ("after", "after.json")):
         rows = json.loads(files[file])
         check([r["index"] for r in rows] == probe_indices(val), "Changed validation sample")

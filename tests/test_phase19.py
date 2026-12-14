@@ -81,3 +81,48 @@ def test_guard_catches_phase18_error_and_ambiguous_reports():
         assert not verified_quote(dict(user, evidence=evidence), good)
     assert not verified_quote(dict(user, as_of="2024-01-01"), good)
     assert not verified_quote(user, "invalid")
+
+
+def test_phase19_development_only():
+    import pytest
+    from scripts.train_qlora import development_data
+    from scripts.qlora_data import examples, FORMAT
+
+    train, val, hashes = development_data(True)
+    assert (len(train), len(val)) == (3256, 649)
+    assert set(hashes) == {"train", "validation", "phase19/train", "phase19/validation"}
+    assert all(row[0]["content"].count(FORMAT) == 1 for row in train + val)
+    for k in ("test", "challenge", "fresh"):
+        with pytest.raises(ValueError):
+            examples(k, supplement=True)
+
+
+def test_comparison_round_trip_and_tamper_detection(tmp_path, monkeypatch):
+    import pytest
+    from zipfile import ZipFile
+    from scripts import compare_phase19 as compare
+
+    # No trained Phase 19 weights exist in CI. Exercise the scoring archive
+    # with deliberately invalid predictions, independent of weight verification.
+    monkeypatch.setattr(compare, "check_training", lambda read: {})
+    report = dict(adapters={}, metrics={}, prompts={})
+    files = {}
+    for name, rows in compare.panels().items():
+        report["prompts"][name] = compare.digest([compare.prompt(row) for row in rows])
+        outputs = [dict(index=i, output="invalid", limit=True) for i in range(len(rows))]
+        result = compare.metrics(name, rows, outputs)
+        assert result["correct_decisions"] == 0
+        report["metrics"][name] = {mode: result for mode in compare.MODELS}
+        for mode in compare.MODELS:
+            files[f"{name}_{mode}.json"] = outputs
+
+    def store():
+        with ZipFile(tmp_path / "run.zip", "w") as archive:
+            for name, data in {**files, "comparison.json": report}.items():
+                archive.writestr(name, json.dumps(data))
+        return tmp_path / "run.zip"
+
+    assert compare.verify_archive(store()) == report
+    report["metrics"]["fresh"]["phase19"]["correct_decisions"] = 1
+    with pytest.raises(ValueError, match="Score mismatch"):
+        compare.verify_archive(store())
