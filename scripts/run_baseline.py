@@ -96,7 +96,19 @@ def evaluate(url, split, config, folder, slots):
         raise ValueError("Missing checkpoint metadata")
     else:
         metadata.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf8")
-    done = {json.loads(line)["index"] for line in path.read_bytes().splitlines()} if path.exists() else set()
+    done = set()
+    if path.exists():
+        # Only newline-terminated records are committed. A power loss may leave
+        # one incomplete final record, which we rerun instead of trusting.
+        data = path.read_bytes()
+        if data and not data.endswith(b"\n"):
+            with path.open("r+b") as stream:
+                stream.truncate(data.rfind(b"\n") + 1)
+        for line in path.read_bytes().splitlines():
+            index = json.loads(line)["index"]
+            if index in done or not 0 <= index < len(rows):
+                raise ValueError("Unexpected checkpoint index")
+            done.add(index)
     with path.open("ab") as out, ThreadPoolExecutor(slots) as pool:
         pending = [pool.submit(predict, url, i, row) for i, row in enumerate(rows) if i not in done]
         for future in as_completed(pending):
