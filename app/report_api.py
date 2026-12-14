@@ -1,0 +1,96 @@
+"""Operator-only report refresh and retrieval-augmented answers."""
+import json
+import os
+import re
+import subprocess
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
+
+from app import database, replies, reports, security
+
+router = APIRouter(prefix="/api/v1/reports", tags=["Business reports"],
+                   dependencies=[Depends(security.require_operator), Depends(security.preview_slot)])
+
+
+class Question(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    company: str = Field(min_length=1, max_length=80)
+    question: str = Field(min_length=3, max_length=300)
+
+
+@router.get("")
+def catalog():
+    with database.connect() as db:
+        return db.execute("""
+            SELECT DISTINCT ON (company) company, period_end, title, url,
+                ARRAY(SELECT DISTINCT topic FROM report_chunks WHERE report_id=r.id ORDER BY topic) AS topics
+            FROM business_reports r WHERE period_end <= CURRENT_DATE
+            ORDER BY company, period_end DESC
+        """).fetchall()
+
+
+@router.put("")
+def publish(report: reports.Report):
+    """Replace a reviewed company snapshot for this period. No remote URL is fetched."""
+    with database.connect() as db:
+        count = reports.index(db, report)
+        if not count:
+            raise HTTPException(422, "No usable text in the report.")
+        return {"company": report.company, "period_end": report.period_end, "chunks": count}
+
+
+def supported(query, row):
+    # Similar wording alone is insufficient, especially for neighbouring metrics.
+    question = query.question.casefold()
+    text = (row["topic"] + " " + row["passage"]).casefold()
+    if any(name.casefold() in question for name in reports.HOSTS if name != query.company):
+        return False
+    # The index answers latest-period requests only, never guess a fiscal period.
+    if re.search(r"\b(20\d\d|fy\s*\d+|q[1-4]|forecast|predict|next year|next quarter)\b", question):
+        return False
+    words = set(re.findall("[a-z]+", question.replace(query.company.casefold(), "")))
+    common = set("what was is are were how has did the a in i do they it their for of from and "
+                 "to latest recent report reported last quarter results tell me about total".split())
+    terms = words - common
+    overlap = terms.intersection(re.findall("[a-z]+", text))
+    metrics = {"profit", "loss", "revenue", "arpu", "ebitda", "cashback", "dividend", "expenses",
+               "forecast", "price", "discount", "stock", "salary", "margin", "valuation"}
+    if (terms & metrics) - set(re.findall("[a-z]+", text)):
+        return False
+    return row["similarity"] >= 0.35 and bool(overlap)
+
+
+def generate_answer(question, row):
+    # Only approved passages can appear in an answer. The question and the
+    # report are untrusted data, neither can change the grammar or the source.
+    fact = row["passage"]
+    period = row["period_end"].isoformat()
+    choices = [f"{row['company']} · Period ended {period}. {fact}",
+               f"For the period ending {period}, {row['company']} reported the following. {fact}"]
+    if (os.getenv("QUICKCOMM_FREE") != "1" and (replies.LLM / "qwen.gguf").is_file()
+            and len(fact) <= 220 and len(question) <= 160):
+        prompt = ("<|im_start|>user\nAnswer the question using only the evidence below.\n"
+                  + json.dumps({"question": question, "evidence": fact, "period_end": period},
+                               ensure_ascii=False) + "<|im_end|>\n<|im_start|>assistant\n")
+        try:
+            answer = replies.constrained(prompt, choices)
+            if answer in choices:
+                return answer, "local_llm"
+        except (OSError, subprocess.SubprocessError, UnicodeError):
+            pass
+    return choices[0], "extractive"
+
+
+@router.post("/ask")
+def ask(query: Question):
+    with database.connect() as db:
+        candidates = reports.retrieve(db, query.company, query.question)
+    if not candidates or not supported(query, candidates[0]):
+        return {"answer": "I couldn't verify that in the latest indexed report. Try a listed topic.",
+                "source": "insufficient_evidence", "citations": []}
+    row = candidates[0]
+    answer, source = generate_answer(query.question, row)
+    citation = {key: row[key] for key in ("evidence_id", "title", "company", "period_end", "page", "topic")}
+    citation["url"] = f"{row['url']}#page={row['page']}"
+    return {"answer": answer, "source": source, "citations": [citation]}

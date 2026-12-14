@@ -44,3 +44,44 @@ def test_reports_are_isolated_and_replaceable(api):
         assert len(items) == 1 and items[0]["topic"] == "Correction"
         assert not reports.retrieve(db, "Unknown", "Revenue")
         assert reports.retrieve(db, "Airtel", "Mobile ARPU")[0]["topic"] == "Mobile ARPU"
+
+
+def test_report_access_and_grounding(api, monkeypatch):
+    monkeypatch.setenv("QUICKCOMM_FREE", "1")
+    url = "/api/v1/reports"
+    catalog = api.get(url).json()
+    assert len(catalog) == 6
+    for record in catalog:
+        for topic in record["topics"]:
+            query = {"company": record["company"], "question": topic}
+            answer = api.post(url + "/ask", json=query).json()
+            assert answer["source"] == "extractive", query
+            citation = answer["citations"][0]
+            assert citation["topic"] == topic
+            assert citation["url"] == record["url"] + "#page=" + str(citation["page"])
+    for question in ("What was the latest UPI cashback discount?", "Revenue for 2024?",
+                     "What was the Swiggy delivery profit?", "What was Paytm revenue?"):
+        reply = api.post(url + "/ask", json={"company": "Swiggy", "question": question}).json()
+        assert reply["source"] == "insufficient_evidence" and not reply["citations"]
+    assert api.put(url, json=reports.SEEDS[0]).json()["chunks"] == 4
+    agent = api.get("/api/v1/agents").json()[0]["id"]
+    key = api.post(f"/api/v1/agents/{agent}/rotate-key").json()["api_key"]
+    api.headers["X-API-Key"] = key
+    assert api.put(url, json=reports.SEEDS[0]).status_code == 403
+    assert api.post(url + "/ask", json=query).status_code == 403
+    api.headers.pop("X-API-Key")
+    assert api.get(url).status_code == 401
+
+
+def test_unverified_llm_output_falls_back(api, monkeypatch, tmp_path):
+    from app import replies
+
+    (tmp_path / "qwen.gguf").touch()
+    monkeypatch.setattr(replies, "LLM", tmp_path)
+    monkeypatch.delenv("QUICKCOMM_FREE", raising=False)
+    monkeypatch.setattr(replies, "constrained", lambda *_: "Invented revenue")
+    answer = api.post("/api/v1/reports/ask", json={
+        "company": "Swiggy", "question": "What was the latest revenue?",
+    }).json()
+    assert answer["source"] == "extractive"
+    assert "7,571" in answer["answer"] and "Invented" not in answer["answer"]

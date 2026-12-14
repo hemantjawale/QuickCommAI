@@ -14,6 +14,7 @@ from app.embeddings import load_model
 from app.models import Agent, Registration, Rerank, Search
 from app.reranker import load_reranker, rank_candidates
 from app.posts import router
+from app.report_api import router as report_routes
 from app.notifications import ResponseWorker, router as notification_routes
 from app.worker import RoutingWorker
 from app import security
@@ -38,6 +39,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="QuickCommAI", description="Use Authorize for protected routes.", lifespan=lifespan)
 app.include_router(dashboard_routes)
+app.include_router(report_routes)
 app.include_router(security.router)
 operator_only = [Depends(security.require_operator)]
 preview_access = [*operator_only, Depends(security.preview_slot)]

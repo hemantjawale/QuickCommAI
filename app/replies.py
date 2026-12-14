@@ -42,9 +42,13 @@ def allowed_replies(offer):
 def generate(offer):
     # Only our approved data reaches the model. A post cannot inject instructions.
     choices = allowed_replies(offer)
-    grammar = "root ::= " + " | ".join(json.dumps(s, ensure_ascii=False) for s in choices)
     prompt = ("<|im_start|>user\nWrite one friendly promotional comment using these exact terms. "
               + json.dumps(offer, ensure_ascii=False) + "<|im_end|>\n<|im_start|>assistant\n")
+    return constrained(prompt, choices)
+
+
+def constrained(prompt, choices):
+    grammar = "root ::= " + " | ".join(json.dumps(s, ensure_ascii=False) for s in choices)
     result = subprocess.run([
         str(LLM / "bin/llama-completion.exe"), "-m", str(LLM / "qwen.gguf"),
         "-t", "3", "-c", "512", "-n", "96", "--no-warmup", "--no-display-prompt",
