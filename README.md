@@ -107,8 +107,15 @@ six reports for periods ending September 30, 2026. New reports require an
 The [instruction dataset](datasets/agent_sft/README.md) contains 3,300
 synthetic chats and 30 independent challenge cases. The [Qwen 1.5B baseline](benchmarks/llm/README.md)
 failed the required decision format on all 470 held-out cases. A separate
-90-case validation probe always chose IGNORE. The app continues to use
-its existing response policy. No fine-tuning run has been performed.
+90-case validation probe always chose IGNORE.
+
+We fine-tuned [Qwen2.5-1.5B-Instruct with QLoRA](models/quickcomm-qlora/README.md)
+on 2,420 synthetic examples. On the same 60 validation prompts with a revised
+instruction, decision accuracy improved from 33.3% to 76.7% and macro F1
+from 0.178 to 0.741. Five prompts claiming approval for free offers still
+elicited replies. The deployed app continues to use its existing response policy.
+
+[Run the training notebook in Colab](https://colab.research.google.com/github/hemantjawale/QuickCommAI/blob/main/notebooks/QuickCommAI_QLoRA.ipynb) · [Validation results](benchmarks/llm/phase17/run.json)
 
 ## Live routing and model experiments
 
