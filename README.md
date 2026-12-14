@@ -95,6 +95,19 @@ misinterpret requests. Agents cannot negotiate, guarantee availability or
 create new discounts. The offline classifier benchmarks do not measure these
 new live routing checks.
 
+## Business reports and fine-tuning data
+
+Connect as an operator and choose **Reports** on the network feed. Select a
+company, then pick a metric or ask a question such as *What was the latest
+revenue?* for Swiggy. Each supported answer links to a page in an official
+company publication. The initial index contains 23 reviewed summaries from
+six reports for periods ending September 30, 2026. New reports require an
+[operator refresh](docs/REPORTS.md). Report questions stay out of public posts.
+
+The [instruction dataset](datasets/agent_sft/README.md) contains 3,300
+synthetic chats and 30 independent challenge cases. It is ready for review
+and base-model evaluation. No fine-tuning run has been performed.
+
 ## Live routing and model experiments
 
 | Mode | Decision method | Access |
