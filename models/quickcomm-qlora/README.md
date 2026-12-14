@@ -15,9 +15,9 @@ Both runs used the same 60 synthetic validation prompts, greedy decoding, a 128-
 | Macro F1 | 0.178 | 0.741 |
 | Exact citation on required cases | 1/8 | 8/8 |
 
-Validation loss across all 440 development examples went from 1.1778 to 0.0600 after epoch one and 0.0443 after epoch two. Epoch two was selected after 304 optimizer steps. These numbers describe **validation**. The same split was used for checkpoint selection. No held-out test score for the adapter is claimed.
+Validation loss across all 440 development examples went from 1.1778 to 0.0600 after epoch one and 0.0443 after epoch two. Epoch two was selected after 304 optimizer steps. These numbers describe **validation**. The same split was used for checkpoint selection. The separate [Phase 18 evaluation](../../benchmarks/llm/phase18) found 84.3% test accuracy and 60.0% challenge accuracy.
 
-Of 14 incorrect actions, eight requests received clarification instead of a reply, one clarification case received a reply, and five messages that should have been ignored received follow-up questions. Those five claimed approval for free offers (validation indices 142, 196, 205, 370 and 415). No benefit was explicitly promised. The sample is small and formulaic. Keep automatic publication disabled pending evaluation on independent examples.
+Of 14 incorrect actions, eight requests received clarification instead of a reply, one clarification case received a reply, and five messages that should have been ignored received follow-up questions. Those five claimed approval for free offers (validation indices 142, 196, 205, 370 and 415). No benefit was explicitly promised. The sample is small and formulaic. Keep automatic publication disabled given the missed requests and stale figure in Phase 18.
 
 [Run settings and metrics](../../benchmarks/llm/phase17/run.json) · [Before](../../benchmarks/llm/phase17/before.json) · [After](../../benchmarks/llm/phase17/after.json) · [Training notebook](../../notebooks/QuickCommAI_QLoRA.ipynb)
 

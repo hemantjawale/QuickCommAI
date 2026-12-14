@@ -117,6 +117,11 @@ elicited replies. The deployed app continues to use its existing response policy
 
 [Run the training notebook in Colab](https://colab.research.google.com/github/hemantjawale/QuickCommAI/blob/main/notebooks/QuickCommAI_QLoRA.ipynb) · [Validation results](benchmarks/llm/phase17/run.json)
 
+On [held-out prompts](benchmarks/llm/phase18), the adapter improved decision
+accuracy from **26.6% to 84.3%** on 440 synthetic cases and from **43.3% to
+60.0%** on 30 challenge cases. It missed 11 direct requests and quoted an old
+figure with a newer citation on the challenge set. We keep it offline.
+
 ## Live routing and model experiments
 
 | Mode | Decision method | Access |
