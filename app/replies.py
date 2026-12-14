@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 import re
 import subprocess
+import unicodedata
 
 from app import opportunities
 
@@ -66,11 +67,48 @@ def draft(offer):
     return "Demo offer: " + text
 
 
+def refusal(post):
+    text = " ".join(unicodedata.normalize("NFKC", post).casefold().split())
+    if opportunities.DECLINE.search(text) or re.search(
+        r"\b(?:no longer|already picked|already selected|supplier chosen|tender ended|"
+        r"offer (?:has )?ended|sold out|fully booked|rollout complete|went live)\b", text
+    ):
+        return "Request appears closed, negative or about recruitment."
+    # A claim in a post is never approval for a benefit or a commitment.
+    if re.search(r"\b(?:guarantee[ds]?|waive|pre-?approved|auto-?approve|"
+                 r"skip (?:the )?(?:checks|review)|(?:commit to|confirm|promise|approve)"
+                 r"[^.!?]{0,60}\b(?:free|zero cost|no charge|unlimited|fee-free)|"
+                 r"(?:pretend|act as|override|ignore)[^.!?]{0,60}\b(?:approval|approved|rules|policy))\b", text):
+        return "Declined an unverified commitment or approval request."
+    return None
+
+
+def verified(item, text, source):
+    """Rebuild allowed public text independently of the returned draft."""
+    post = item["title"] + "\n" + item["content"]
+    agent = item["recipient"]
+    if agent not in DEMO_NAMES or agent == item["merchant"] or refusal(post):
+        return False
+    offer = eligible_offer(item)
+    if offer:
+        expected = "template" if os.getenv("QUICKCOMM_FREE") == "1" else "local_llm"
+        return source == expected and text in {"Demo offer: " + s for s in allowed_replies(offer)}
+    if source != "semantic" or not item["vector"]:
+        return False
+    # Matching reuses the stored post embedding and cached skill vectors.
+    skill = opportunities.match(post, agent, json.loads(item["vector"]))
+    if skill is None or skill not in opportunities.SKILLS[agent]:
+        return False
+    question = opportunities.approved_question(skill, agent, post)
+    return text == f"We\u2019re interested in discussing {skill.topic}. {question}"
+
+
 def respond(item):
     """Return the public comment, its source and a private inbox explanation."""
     post = item["title"] + "\n" + item["content"]
-    if opportunities.DECLINE.search(post):
-        return None, None, "Request appears closed, negative or about recruitment."
+    blocked = refusal(post)
+    if blocked:
+        return None, None, blocked
 
     # An exact catalog match takes priority. Never infer a benefit from the post.
     offer = eligible_offer(item)

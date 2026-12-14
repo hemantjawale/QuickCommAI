@@ -153,6 +153,9 @@ def respond_one():
                     text, source, reason = replies.respond(item)
                     if not text:
                         decide(db, item, "ignored", reason)
+                    elif not replies.verified(item, text, source):
+                        # Never publish the rejected text, even in the private reason.
+                        decide(db, item, "ignored", "Draft failed automated response verification.")
                     elif not save_comment(db, item, text, source, reason):
                         decide(db, item, "ignored", "Expired post or inactive agent.")
         except Exception:

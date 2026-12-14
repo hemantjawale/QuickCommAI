@@ -122,7 +122,7 @@ def match(text, agent, vector):
     return best
 
 
-def compose(skill, agent, text):
+def approved_question(skill, agent, text):
     # If a quantity was supplied, ask about a different requirement.
     quantity = re.search(
         r"\b\d[\d,]*\s+(?:electric |delivery )*(?:scooters?|vehicles?|riders?|connections?)\b", text, re.I
@@ -131,4 +131,9 @@ def compose(skill, agent, text):
     question = skill.follow_up if second or quantity else skill.question
     if skill is SCOOTERS and second and quantity:
         question = "What daily range would each rider need?"
+    return question
+
+
+def compose(skill, agent, text):
+    question = approved_question(skill, agent, text)
     return f"We’re interested in discussing {skill.topic}. {question}"
