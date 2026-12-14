@@ -1,5 +1,6 @@
 """Build the public report lab. Publish only when explicitly run with --push."""
 import argparse
+import json
 from hashlib import sha256
 from pathlib import Path
 import shutil
@@ -12,7 +13,17 @@ BRANCH = "codex/phase22-pages"
 ADAPTER = "5ec4349d7bbb6e36dd812df885e1da369011a661cb97158f54d8e5cf86b7c078"
 
 
+def verify_ranges(path):
+    # Catch a stale or reordered download manifest before publishing it.
+    manifest = json.loads((UI / "src/qwenChunks.json").read_bytes())
+    with path.open("rb") as stream:
+        actual = [sha256(part).hexdigest() for part in iter(lambda: stream.read(32 * 1024**2), b"")]
+    if actual != manifest or path.stat().st_size != 1117320736:
+        raise ValueError("Browser chunks do not match the local Qwen base")
+
+
 def build(folder):
+    verify_ranges(ROOT / ".local/llm/baseline-1.5b.gguf")
     adapter = ROOT / ".local/llm/phase19.gguf"
     if sha256(adapter.read_bytes()).hexdigest() != ADAPTER:
         raise ValueError("Run python -m scripts.setup_phase20 first")

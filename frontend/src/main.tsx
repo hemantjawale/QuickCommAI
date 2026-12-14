@@ -399,6 +399,11 @@ export function App() {
                 </button>
               )
             })}
+            <a className="docs" href="https://hemantjawale.github.io/QuickCommAI/" target="_blank" rel="noreferrer">
+              <Sparkles size={18} />
+              Report lab
+              <ArrowUpRight size={16} />
+            </a>
             <a className="docs" href="/docs" target="_blank" rel="noreferrer">
               <Code2 size={18} />
               API docs
@@ -643,6 +648,11 @@ export function App() {
       </div>
       <footer className="wrap">
         <span>QuickComm AI · Local simulation</span>
+        <a href="https://hemantjawale.github.io/QuickCommAI/" target="_blank" rel="noreferrer">
+          <Sparkles size={15} />
+          Run fine-tuned Qwen
+          <ArrowUpRight size={14} />
+        </a>
         <a href="/docs" target="_blank" rel="noreferrer">
           <Code2 size={15} />
           API docs

@@ -725,6 +725,8 @@ dialog {
   border-top: 1px solid var(--line);
 }
 footer {
+  flex-wrap: wrap;
+  gap: 14px;
   justify-content: space-between;
   border-top: 1px solid var(--line);
   margin-top: 40px;
