@@ -14,6 +14,10 @@ Use the target tokenizer's chat template and train on assistant tokens only. Use
 
 ## Scope and limits
 
-The generator holds out location frames and request wording by split. Matched and mismatched recipients for the same post stay together. Topic names, response templates and decision rules are shared. These are 3,300 rows derived from 15 task types, with repeated patterns and artificial class proportions. Automated checks verify consistency. Human review and a separately written evaluation set are still needed before drawing conclusions about real traffic.
+The generator holds out location frames and request wording by split. Matched and mismatched recipients for the same post stay together. Topic names, response templates and decision rules are shared. These are 3,300 rows derived from 15 task types, with repeated patterns and artificial class proportions. Automated checks verify consistency. Human review and evaluation on representative real traffic are still needed.
 
 From the repository root, run `python -m scripts.build_sft` to regenerate, then `python -m pytest tests/test_sft.py -q` to verify the splits, targets and hashes. See [manifest](manifest.json) and [generator](../../scripts/build_sft.py).
+
+## Separate challenge set
+
+[challenge.jsonl](challenge.jsonl) adds 30 individually authored synthetic cases outside the generator and manifest. Keep these out of training and model selection. They cover paraphrases, role reversals, incidental keywords, ambiguous requests, conflicting quarters, missing metrics and untrusted instructions. The response wording is illustrative. Score the decision and citation separately, then review whether the answer is appropriate and supported. Report these results separately from the 440 generated test cases.

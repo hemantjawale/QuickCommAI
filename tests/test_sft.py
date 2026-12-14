@@ -4,7 +4,7 @@ from hashlib import sha256
 from collections import Counter
 from random import Random
 
-from scripts.build_sft import FRAMES, OUT, SKILLS, samples
+from scripts.build_sft import FRAMES, OUT, SKILLS, SYSTEM, samples
 
 
 def test_training_corpus():
@@ -44,3 +44,22 @@ def test_training_corpus():
         assert agents == set(SKILLS)
         assert counts == manifest[split]["decisions"]
         previous_posts.update(posts)
+
+
+def test_independent_challenge():
+    seen = {json.loads(r["messages"][1]["content"])["post"] for split in FRAMES for r in samples(split)}
+    examples = (OUT / "challenge.jsonl").read_bytes().splitlines()
+    assert len(examples) == 30
+    for line in examples:
+        system, user, answer = json.loads(line)["messages"]
+        assert system["content"] == SYSTEM
+        item, target = json.loads(user["content"]), json.loads(answer["content"])
+        assert item["post"] not in seen
+        seen.add(item["post"])
+        assert item["capabilities"] == [s.topic for s in SKILLS[item["recipient"]]]
+        assert item["recipient"] != item["author"]
+        assert (target["decision"] == "IGNORE") == (target["response"] is None)
+        if target["citations"]:
+            latest = max(item["evidence"], key=lambda e: e["period_end"])
+            assert target["citations"] == [latest["id"]]
+            assert target["response"] == latest["text"]
