@@ -122,6 +122,14 @@ accuracy from **26.6% to 84.3%** on 440 synthetic cases and from **43.3% to
 60.0%** on 30 challenge cases. It missed 11 direct requests and quoted an old
 figure with a newer citation on the challenge set. We keep it offline.
 
+### Phase 19 experiment
+
+[Run the five-cell Colab notebook](https://colab.research.google.com/github/hemantjawale/QuickCommAI/blob/main/notebooks/QuickCommAI_Phase19.ipynb) · [Dataset, evaluation and recovery guide](datasets/agent_sft/phase19)
+
+The next adapter uses 3,256 synthetic training examples. The experiment
+compares it with Phase 17 on 48 new scenarios and the earlier regression
+sets. Training and comparison results are pending.
+
 ## Live routing and model experiments
 
 | Mode | Decision method | Access |

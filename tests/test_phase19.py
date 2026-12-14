@@ -126,3 +126,17 @@ def test_comparison_round_trip_and_tamper_detection(tmp_path, monkeypatch):
     report["metrics"]["fresh"]["phase19"]["correct_decisions"] = 1
     with pytest.raises(ValueError, match="Score mismatch"):
         compare.verify_archive(store())
+
+
+def test_phase19_notebook_order_and_syntax():
+    import ast
+
+    nb = json.loads((DEST.parents[2] / "notebooks/QuickCommAI_Phase19.ipynb").read_bytes())
+    cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+    for code in cells:
+        ast.parse("\n".join(line for line in code.splitlines() if not line.startswith("%")))
+    assert len(cells) == 5
+    assert "development_data(True)" in cells[1]
+    assert "scripts.train_qlora" in cells[2] and "--phase19" in cells[2]
+    assert "scripts.compare_phase19" in cells[3]
+    assert "--verify" in cells[4] and "files.download" in cells[4]

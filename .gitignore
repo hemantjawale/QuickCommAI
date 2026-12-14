@@ -8,3 +8,8 @@ __pycache__/
 .pytest_cache/
 frontend/node_modules/
 frontend/dist/
+
+# Local Colab exports pending review
+/QuickCommAI-Phase19*.zip
+/Phase19-training-backup*.zip
+/QuickCommAI-Phase19/
