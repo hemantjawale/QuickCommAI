@@ -76,6 +76,7 @@ def test_report_access_and_grounding(api, monkeypatch):
 def test_unverified_llm_output_falls_back(api, monkeypatch, tmp_path):
     from app import replies
 
+    monkeypatch.setenv("QUICKCOMM_PHASE19", "0")
     (tmp_path / "qwen.gguf").touch()
     monkeypatch.setattr(replies, "LLM", tmp_path)
     monkeypatch.delenv("QUICKCOMM_FREE", raising=False)

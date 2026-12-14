@@ -7,7 +7,7 @@ import subprocess
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import database, replies, reports, security
+from app import database, replies, report_llm, reports, security
 
 router = APIRouter(prefix="/api/v1/reports", tags=["Business reports"],
                    dependencies=[Depends(security.require_operator), Depends(security.preview_slot)])
@@ -90,7 +90,17 @@ def ask(query: Question):
         return {"answer": "I couldn't verify that in the latest indexed report. Try a listed topic.",
                 "source": "insufficient_evidence", "citations": []}
     row = candidates[0]
-    answer, source = generate_answer(query.question, row)
+    # Close the database connection before CPU inference. Only the selected
+    # company and its latest supported passage reach the adapter.
+    review = report_llm.review(query.question, row)
+    if review == "verified":
+        answer, source = row["passage"], "phase19"
+    elif review == "disabled":
+        answer, source = generate_answer(query.question, row)
+    else:
+        # Keep the reviewed passage available even if the adapter abstains.
+        # Do not retry with another LLM or present this as a generated answer.
+        answer, source = row["passage"], "extractive"
     citation = {key: row[key] for key in ("evidence_id", "title", "company", "period_end", "page", "topic")}
     citation["url"] = f"{row['url']}#page={row['page']}"
-    return {"answer": answer, "source": source, "citations": [citation]}
+    return {"answer": answer, "source": source, "citations": [citation], "model_review": review}
