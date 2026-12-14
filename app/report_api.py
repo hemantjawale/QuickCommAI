@@ -40,25 +40,53 @@ def publish(report: reports.Report):
         return {"company": report.company, "period_end": report.period_end, "chunks": count}
 
 
-def supported(query, row):
-    # Similar wording alone is insufficient, especially for neighbouring metrics.
+# Keep the words that distinguish a metric from its neighbours. In particular,
+# "delivery revenue" must not match consolidated revenue or delivery expenses.
+FILLER = set("what was is are were how has did the a an in i do they it their for of from and "
+             "to latest recent report reported last quarter results tell me about please show "
+             "much many give its s company figure value number can you share most".split())
+
+
+def refusal(query, row):
     question = query.question.casefold()
-    text = (row["topic"] + " " + row["passage"]).casefold()
-    if any(name.casefold() in question for name in reports.HOSTS if name != query.company):
-        return False
-    # The index answers latest-period requests only, never guess a fiscal period.
-    if re.search(r"\b(20\d\d|fy\s*\d+|q[1-4]|forecast|predict|next year|next quarter)\b", question):
-        return False
-    words = set(re.findall("[a-z]+", question.replace(query.company.casefold(), "")))
-    common = set("what was is are were how has did the a in i do they it their for of from and "
-                 "to latest recent report reported last quarter results tell me about total".split())
-    terms = words - common
-    overlap = terms.intersection(re.findall("[a-z]+", text))
-    metrics = {"profit", "loss", "revenue", "arpu", "ebitda", "cashback", "dividend", "expenses",
-               "forecast", "price", "discount", "stock", "salary", "margin", "valuation"}
-    if (terms & metrics) - set(re.findall("[a-z]+", text)):
-        return False
-    return row["similarity"] >= 0.35 and bool(overlap)
+    if row["company"] != query.company or any(
+        name.casefold() in question for name in reports.HOSTS if name != query.company
+    ):
+        return "company"
+    if re.search(r"\b(20\d\d|fy\s*\d+|q[1-4]|forecast\w*|predict\w*|next|future|previous|"
+                 r"yesterday|annual|historical|last year)\b", question):
+        return "period"
+    # This is a lookup tool. It cannot validate a supplied figure or calculate a new one.
+    if re.search(r"\d|[%₹$€£]|<\|", question):
+        return "claim"
+    if row["evidence_id"] != reports.evidence_id(
+        row["company"], row["period_end"], row["url"], row["page"], row["topic"], row["passage"]
+    ):
+        return "citation"
+    question = question.replace(query.company.casefold(), "")
+    terms = set(re.findall(r"[^\W\d_]+", question)) - FILLER
+    topic = set(re.findall(r"[^\W\d_]+", row["topic"].casefold()))
+    passage = set(re.findall(r"[^\W\d_]+", row["passage"].casefold()))
+    if not 0.35 <= row["similarity"] <= 1.00001 or not terms or not terms <= topic | passage:
+        return "metric"
+    if re.search(r"\bhow (?:much|many)\b", question) and not re.search(r"\d", row["passage"]):
+        return "metric"
+    # A value mentioned in a comparison is not necessarily the requested total.
+    if "revenue" in terms and "revenue" not in topic and not terms.intersection(topic):
+        return "metric"
+    return None
+
+
+def abstain(reason):
+    messages = {
+        "company": "Ask about one company and select its report.",
+        "period": "Only the latest indexed period is available. Choose a listed topic.",
+        "claim": "Ask for a reported metric without supplying a figure or calculation.",
+        "metric": "I couldn't verify that metric in the latest indexed report. Try a listed topic.",
+        "citation": "The passage could not be verified against a unique current source. Check the report.",
+    }
+    return {"answer": messages[reason], "source": "insufficient_evidence",
+            "verification": reason, "citations": []}
 
 
 def generate_answer(question, row):
@@ -86,9 +114,9 @@ def generate_answer(question, row):
 def ask(query: Question):
     with database.connect() as db:
         candidates = reports.retrieve(db, query.company, query.question)
-    if not candidates or not supported(query, candidates[0]):
-        return {"answer": "I couldn't verify that in the latest indexed report. Try a listed topic.",
-                "source": "insufficient_evidence", "citations": []}
+    reason = refusal(query, candidates[0]) if candidates else "metric"
+    if reason:
+        return abstain(reason)
     row = candidates[0]
     # Close the database connection before CPU inference. Only the selected
     # company and its latest supported passage reach the adapter.
@@ -101,6 +129,10 @@ def ask(query: Question):
         # Keep the reviewed passage available even if the adapter abstains.
         # Do not retry with another LLM or present this as a generated answer.
         answer, source = row["passage"], "extractive"
+    with database.connect() as db:
+        if not reports.still_current(db, row):
+            return abstain("citation")
     citation = {key: row[key] for key in ("evidence_id", "title", "company", "period_end", "page", "topic")}
     citation["url"] = f"{row['url']}#page={row['page']}"
-    return {"answer": answer, "source": source, "citations": [citation], "model_review": review}
+    return {"answer": answer, "source": source, "citations": [citation], "model_review": review,
+            "verification": "current_passage"}

@@ -72,6 +72,26 @@ def section_vector(text):
     return json.dumps(embed(text))
 
 
+def evidence_id(company, period_end, url, page, topic, passage):
+    # An edit to the page, figure or topic must also change the citation ID.
+    key = f"{company}|{period_end}|{url}|{page}|{topic}. {passage}"
+    return hashlib.sha256(key.encode()).hexdigest()[:20]
+
+
+def still_current(db, row):
+    # A correction or a new report can arrive while CPU inference is running.
+    # Re-read the source and reject ambiguous passages sharing a topic.
+    current = db.execute("""
+        SELECT c.evidence_id, c.page, c.passage, r.title, r.url, r.period_end
+        FROM business_reports r JOIN report_chunks c ON c.report_id = r.id
+        WHERE r.company = %s AND lower(c.topic) = lower(%s)
+          AND r.period_end = (SELECT max(period_end) FROM business_reports
+                              WHERE company = r.company AND period_end <= CURRENT_DATE)
+        LIMIT 2
+    """, (row["company"], row["topic"])).fetchall()
+    return len(current) == 1 and all(row[k] == v for k, v in current[0].items())
+
+
 def index(db, report, *, seed=False):
     # One snapshot per company and period. A correction replaces all old chunks
     # in the same transaction. A restart never overwrites an operator correction.
@@ -90,8 +110,8 @@ def index(db, report, *, seed=False):
     for section in report.sections:
         for passage in chunks(section):
             content = section.topic + ". " + passage
-            key = f"{report.company}|{report.period_end}|{report.url}|{section.page}|{content}"
-            digest = hashlib.sha256(key.encode()).hexdigest()[:20]
+            digest = evidence_id(report.company, report.period_end, report.url,
+                                 section.page, section.topic, passage)
             rows.append((report_id, digest, section.page, section.topic, passage, section_vector(content)))
     with db.cursor() as cursor:
         cursor.executemany("""
