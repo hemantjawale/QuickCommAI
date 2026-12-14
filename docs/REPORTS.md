@@ -57,7 +57,7 @@ Connect as operator in the local UI and open **Reports**. Choose Swiggy and ask 
 1. The API rejects unsupported questions before starting inference. It closes the database connection after retrieving candidates. Only the top supported passage, topic, company, date, ID and question enter the local prompt.
 2. The [local runner](../app/report_llm.py) checks the base and adapter hashes. It calls llama.cpp with the adapter and a grammar allowing an exact cited answer, clarification or silence. The model cannot compose a new figure or URL. Prompts are passed as local process arguments, so use a trusted machine.
 3. The API checks the full JSON string against the expected reply. **Fine-tuned Qwen · Exact evidence match** means the model returned that passage and ID. It does not establish that the selected metric or the underlying reviewed summary is correct. The API constructs the page link from the database.
-4. **Report summary** means the operator sees the reviewed text directly. A declined or invalid reply, a busy worker, an unavailable model, passages over 280 characters and the 60-second timeout all use that fallback. **No supporting evidence** means retrieval failed the checks and no citation is shown.
+4. **Report summary** means the operator sees the reviewed text directly. A declined or invalid reply, a busy worker, an unavailable model, passages over 280 characters and the 60-second timeout all use that fallback. If the evidence fails verification, the tool explains why and omits the citation.
 
 The API returns `source=phase19` only for a match. Supported answers include `model_review` with one of `verified`, `unverified`, `unavailable`, `busy`, `unsupported` or `disabled`. Set `QUICKCOMM_PHASE19=0` before starting the API to use the earlier local path. `QUICKCOMM_FREE=1` always bypasses local models.
 
@@ -72,3 +72,24 @@ Remove-Item Env:RUN_PHASE20
 ```
 
 The three-question check used the real model and isolated PostgreSQL test schemas. Swiggy revenue and Airtel ARPU matched exactly. Paytm profit used the fallback and retained the correct citation. This is a functional check on the seeded summaries, not an accuracy benchmark.
+
+## Phase 21 verification
+
+The same checks apply to model answers and extractive summaries, including free mode. A failed check returns `source=insufficient_evidence` with an empty citation list. The `verification` field explains what happened.
+
+| Code | Meaning | Example |
+| --- | --- | --- |
+| `company` | The question references another indexed company | Asking for Airtel revenue while viewing Swiggy |
+| `period` | An explicit date or unsupported period was requested | Revenue in FY25 |
+| `claim` | The question supplies digits, currency, a percentage or a model control marker | Was revenue INR 900 crore? |
+| `metric` | The match is weak or the passage lacks requested terms or a required figure | Delivery revenue when only delivery expenses are indexed |
+| `citation` | The evidence ID failed its integrity check or the latest topic no longer has a unique matching passage | An operator corrected the source during generation |
+| `current_passage` | The API confirmed the indexed passage and source fields after generating the answer | Swiggy revenue from operations |
+
+**Citation checked** compares the stored summary with its content-derived ID and the current database record. It does not fetch or validate the PDF. Keep one concise passage per topic. A section long enough to produce multiple chunks under one topic triggers the ambiguity check. Use distinct, specific topics when reviewing such sections.
+
+The metric check requires meaningful question words to occur in the topic or passage. It can reject synonyms, and token overlap cannot prove that two statements mean the same thing. Checks for numbers and periods are intentionally conservative. Use the listed topics when a supported question is declined.
+
+### Test the safeguards
+
+Run `python -m pytest tests/test_guardrails.py tests/test_notifications.py tests/test_reports.py -q` with the local database running. The tests include a changed figure, conflicting passages, a report correction during generation, unauthorized commitments, altered offers and an invented public draft. Test data stays in isolated database schemas.

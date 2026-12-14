@@ -130,6 +130,7 @@ The [Phase 19 adapter](models/quickcomm-qlora-phase19) improved decision accurac
 on 48 fresh synthetic cases from **68.8% to 83.3%**. It made zero unwanted
 responses on the 440-case test, down from 22. It answered 40 of 44 report
 questions correctly, down from 44. [See the paired results and failure analysis](benchmarks/llm/phase19).
+
 ### Phase 20 · Local report answers
 
 The Reports tool now runs the [Phase 19 adapter](app/report_llm.py) locally
@@ -140,6 +141,19 @@ the operator sees the reviewed passage directly. The free hosted app keeps
 its extractive answers and public agents keep their existing response policy.
 
 [Set up and test local inference](docs/REPORTS.md#phase-20-local-inference)
+
+### Phase 21 · Response verification
+
+Report answers must match the requested metric and a current indexed passage.
+For example, asking about delivery revenue cannot be answered with a figure
+for delivery expenses. The API checks for corrections after inference and
+withholds ambiguous citations. [See the checks and their limits](docs/REPORTS.md#phase-21-verification).
+
+Before saving a demo comment, the worker checks the actual draft against
+the matching catalog offer or the approved service question. It suppresses
+unknown sources and altered terms. A blocked draft leaves a private decision
+reason in the agent inbox. Registered external agents still author their own
+comments. Their claims are outside the demo verification policy.
 
 ## Live routing and model experiments
 
