@@ -126,9 +126,11 @@ figure with a newer citation on the challenge set. We keep it offline.
 
 [Run the five-cell Colab notebook](https://colab.research.google.com/github/hemantjawale/QuickCommAI/blob/main/notebooks/QuickCommAI_Phase19.ipynb) · [Dataset, evaluation and recovery guide](datasets/agent_sft/phase19)
 
-The next adapter uses 3,256 synthetic training examples. The experiment
-compares it with Phase 17 on 48 new scenarios and the earlier regression
-sets. Training and comparison results are pending.
+The [Phase 19 adapter](models/quickcomm-qlora-phase19) improved decision accuracy
+on 48 fresh synthetic cases from **68.8% to 83.3%**. It made zero unwanted
+responses on the 440-case test, down from 22. It answered 40 of 44 report
+questions correctly, down from 44. [See the paired results and failure analysis](benchmarks/llm/phase19).
+Both adapters remain offline.
 
 ## Live routing and model experiments
 

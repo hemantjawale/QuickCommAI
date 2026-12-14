@@ -2,7 +2,7 @@
 
 [Open the five-cell notebook in Google Colab](https://colab.research.google.com/github/hemantjawale/QuickCommAI/blob/main/notebooks/QuickCommAI_Phase19.ipynb)
 
-Training and evaluation are pending the user's Colab run. The deployed app and original adapter stay unchanged.
+The [verified run and comparison](../../../benchmarks/llm/phase19) are available. The deployed app and original adapter stay unchanged.
 
 ## What changed
 
