@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
 
-from app import database
+from app import database, monitor
 from app.dashboard import router as dashboard_routes
 from app.feedback import router as feedback_routes
 from app.embeddings import load_model
@@ -39,6 +39,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="QuickCommAI", description="Use Authorize for protected routes.", lifespan=lifespan)
 app.include_router(dashboard_routes)
+app.include_router(monitor.router)
 app.include_router(report_routes)
 app.include_router(security.router)
 operator_only = [Depends(security.require_operator)]

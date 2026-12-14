@@ -133,3 +133,13 @@ CREATE TABLE IF NOT EXISTS report_chunks (
     embedding vector(384) NOT NULL
 );
 CREATE INDEX IF NOT EXISTS report_chunks_parent ON report_chunks(report_id);
+
+-- One daily counter per outcome. Operator questions and answers are never stored.
+CREATE TABLE IF NOT EXISTS report_usage (
+    day date NOT NULL,
+    source text NOT NULL,
+    outcome text NOT NULL,
+    requests bigint NOT NULL DEFAULT 0,
+    elapsed_ms bigint NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, source, outcome)
+);

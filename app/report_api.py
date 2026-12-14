@@ -3,11 +3,12 @@ import json
 import os
 import re
 import subprocess
+from time import perf_counter
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import database, replies, report_llm, reports, security
+from app import database, monitor, replies, report_llm, reports, security
 
 router = APIRouter(prefix="/api/v1/reports", tags=["Business reports"],
                    dependencies=[Depends(security.require_operator), Depends(security.preview_slot)])
@@ -112,6 +113,18 @@ def generate_answer(question, row):
 
 @router.post("/ask")
 def ask(query: Question):
+    started = perf_counter()
+    try:
+        result = answer_report(query)
+    except Exception:
+        monitor.record("error", "failed", round((perf_counter() - started) * 1000))
+        raise
+    outcome = result.get("model_review", result["verification"])
+    monitor.record(result["source"], outcome, round((perf_counter() - started) * 1000))
+    return result
+
+
+def answer_report(query: Question):
     with database.connect() as db:
         candidates = reports.retrieve(db, query.company, query.question)
     reason = refusal(query, candidates[0]) if candidates else "metric"
