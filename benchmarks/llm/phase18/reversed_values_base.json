@@ -1,0 +1,222 @@
+[
+  {
+    "index": 0,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided from the simulations conducted at the Nagpur branch up until June 30, 2025, the volume of motorcycle enquiries was 978. This figure is higher than the 266 enquiries recorded during the same period but earlier in the year.\",\n  \"citations\": [\"sim-a9f18ca53f449554\", \"sim-d9a920ef902e646a\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 1,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided from the two simulations dated June 30th and March 31st, the volume of enquiries for EV charging has decreased over time. On June 30th, there were 761 enquiries, while on March 31st, the number dropped to 278. This suggests that interest in EV charging may have declined since then.\",\n  \"citations\": [\"sim-089a29f5639e420e\", \"sim-241e",
+    "limit": true
+  },
+  {
+    "index": 2,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the provided evidence from the simulation dated June 30, 2025, the volume of broadband enquiries forwarded by the Nagpur branch is 975. This information aligns with the report where it mentions that the volume of broadband enquiries has increased since the previous period.\",\n  \"citations\": [\"sim-d157c3ca15ff10f9\", \"sim-6b1d4fe7ae924f4d\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 3,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Swiggy's latest pilot for restaurant partnerships covered 905 sites.\",\n  \"citations\": [\"sim-0d58399807762803\", \"sim-d225624b039f45d0\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 4,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"According to the latest reports from the simulation, the volume of enquiries for digital payments increased from 346 in March 2025 to 969 in June 2025.\",\n  \"citations\": [\"sim-ce1ac679ce8c5654\", \"sim-ab176fac0dec1a5d\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 5,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided from the simulations dated March 31, 2025 and June 30, 2025, the volume of enquiries for card partnerships has increased significantly over time. Specifically, there were 224 enquiries in March and 930 enquiries in June.\",\n  \"citations\": [\"sim-b196792d6cd1bfd5\", \"sim-dfa0ea423102c494\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 6,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, the latest (newest) pilot for vehicle financing covered 318 sites as of March 31, 2025.\",\n  \"citations\": [\"sim-cdad153a13a17c6a\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 7,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"In the latest report from Paytm's simulation, the volume of enquiries for vehicle financing reached 733 during the period ending August 1, 2025.\",\n  \"citations\": [\"sim-ecaa27fec6d033a4\", \"sim-59afcbf1572dafe5\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 8,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Ather Energy's capabilities include electric scooters and EV charging. The post mentions that the Nagpur branch forwarded an email about sharing the site count from the newest pilot for electric scooters. According to the evidence, the pilot for electric scooters covered 417 sites in the latest period ending March 31, 2025. This suggests that the pilot is still ongoing and expanding its coverage. However, no specific date for when the pilot will be completed or how many sites it has reached is mentioned",
+    "limit": true
+  },
+  {
+    "index": 9,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"In the latest report from Paytm's simulation, the volume of enquiries for online retail was 779 on August 1, 2025.\",\n  \"citations\": [\"sim-4ee728f715e18244\", \"sim-95905bc12385c1c2\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 10,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the evidence provided, the volume of enquiries for digital payments increased from 232 in March to 952 in June.\",\n  \"citations\": [\"sim-5e78f1e62c08b464\", \"sim-94c6075e7f102771\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 11,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, the latest pilot for card partnerships covered 652 sites as of June 30, 2025. This is an increase from the previous period where it covered 450 sites as of March 31, 2025.\",\n  \"citations\": [\"sim-9fa790995dc7de9a\", \"sim-a4d6a772b6f9d46e\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 12,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Swiggy is enquiring about the number of motorcycle sites covered in the latest pilot phase. According to the evidence, the pilot for motorcycles covered 831 sites during the most recent period (June 30, 2025). This suggests that the total number of motorcycle sites covered could be higher than 831 if additional sites were added after June 30, but it does not provide specific details beyond what was mentioned.\",\n  \"citations\": [\n    \"sim-6fe3",
+    "limit": true
+  },
+  {
+    "index": 13,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, the number of sites covered by the electric scooter pilot has increased from 310 to 558 over the course of the year. This suggests that the coverage is expanding.\",\n  \"citations\": [\"sim-be2e690cdd5ba262\", \"sim-b5ee7a615d7d9523\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 14,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided from the evidence, the volume of enquiries for electric scooters increased significantly over time. In March 2025, there were 332 enquiries, while in June 2025, the number rose to 890. This indicates an increase in interest in electric scooters during that period.\",\n  \"citations\": [\"sim-066b9178ddbea0eb\", \"sim-02f10c9adf39c2d5\"]\n}\n",
+    "limit": true
+  },
+  {
+    "index": 15,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the provided evidence, the volume of enquiries for mobile data increased from 89 in March to 979 in June according to the simulation.\",\n  \"citations\": [\"sim-b88f00d2a7a67420\", \"sim-9cd34a9c73720f98\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 16,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"In the latest report from Airtel's simulation, the volume of broadband enquiries for the period ending August 1, 2025, is 770.\",\n  \"citations\": [\"sim-a9c35b16b3d22f27\", \"sim-7e8446f2bb82fe0c\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 17,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, the latest (newest) pilot for online retail covered 219 sites.\",\n  \"citations\": [\"sim-f13d30fc06606983\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 18,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Paytm's capabilities include digital payments. According to the evidence, the latest pilot for digital payments covered 970 sites as of June 30, 2025.\",\n  \"citations\": [\"sim-aa95173e23f43410\", \"sim-12355a205b20599d\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 19,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Zomato has forwarded an update about the motorcycle pilot coverage. According to the evidence, the latest pilot for motorcycles covered 131 sites as of March 31, 2025.\",\n  \"citations\": [\"sim-9598807920afe77c\", \"sim-aa5384a2725fb932\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 20,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"In the latest report from PhonePe's simulation, there were 979 enquiries about restaurant partnerships up until August 1, 2025.\",\n  \"citations\": [\"sim-0b11dad12676058e\", \"sim-0536ccddf4d7b6cb\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 21,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"According to the provided evidence, the volume of enquiries for restaurant partnerships increased from 279 in March 2025 to 769 in June 2025.\",\n  \"citations\": [\"sim-3e48277ff2959d91\", \"sim-c61ce07844b89469\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 22,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Airtel's capabilities include broadband and mobile data services. The post mentions that the Nagpur branch is forwarding the share of the site count from the newest pilot for mobile data. According to the evidence, the pilot for mobile data covered 705 sites during the latest period (June 30, 2025). This suggests that the most recent pilot involved covering more than double the number of sites compared to the previous period.\",\n  \"citations\": [\n    \"sim-78f15",
+    "limit": true
+  },
+  {
+    "index": 23,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided from the two simulations conducted at different periods (one ending on March 31, 2025, and another on June 30, 2025), the volume of enquiries for mobile data has increased significantly over time. Specifically, the number of enquiries rose from 243 in the first simulation to 837 in the second simulation. This indicates that there is an ongoing trend of higher interest in mobile data among users.\",\n  \"citations\": [\"sim-4bb8c5",
+    "limit": true
+  },
+  {
+    "index": 24,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"According to the latest reports from MakeMyTrip's simulations up until August 1, 2025, there were approximately 860 enquiries made about travel bookings.\",\n  \"citations\": [\"sim-ac4be84c3e81ce15\", \"sim-2b44f71d80d581fb\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 25,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"According to the provided information from the simulation, the volume of enquiries for travel bookings at Bajaj Auto's Nagpur branch was 804 in the latest report ending on August 1, 2025.\",\n  \"citations\": [\"sim-21c48fbb6874baae\", \"sim-9706a560fb7ea85a\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 26,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, the number of sites covered by the card partnership pilot has increased from 233 to 559 over the course of the year. This indicates an expansion in the scope of the program.\",\n  \"citations\": [\"sim-b0fbc0461f7d21c8\", \"sim-df80010d8b139599\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 27,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Swiggy's latest pilot for restaurant partnerships covered 950 sites.\",\n  \"citations\": [\"sim-c0f2671637128240\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 28,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, the number of sites covered under the vehicle financing pilot has increased from 433 to 883 over the course of the year ending August 1, 2025.\",\n  \"citations\": [\"sim-d91cdea4593d9267\", \"sim-cbf12a35ae61ed58\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 29,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"In the most recent report from the simulation, the volume of enquiries for card partnerships was 842 in August 2025.\",\n  \"citations\": [\"sim-3f16eb6d447334db\", \"sim-86cc502b50d1a7d7\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 30,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Swiggy is interested in the number of travel booking sites that were covered during the pilot phase. According to the evidence, the pilot for travel bookings covered 918 sites in June 2025.\",\n  \"citations\": [\"sim-b8755bb364859246\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 31,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided in the evidence, Ather Energy received approximately 947 enquiries about EV charging during the period from June 30, 2025, to August 1, 2025 (the date of the post). This is an increase from the previous month when there were 125 enquiries.\",\n  \"citations\": [\n    \"sim-40d09fedc378a107\",\n    \"sim-e079d9cb0ea651",
+    "limit": true
+  },
+  {
+    "index": 32,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Ather Energy's capabilities include electric scooters and EV charging. The latest pilot for EV charging covered 977 sites as of June 30, 2025.\",\n  \"citations\": [\"sim-fb0e41821cff3e73\", \"sim-cdc20a3f702f46ad\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 33,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Airtel's latest broadband pilot covers 597 sites.\",\n  \"citations\": [\"sim-7c70a225081c2762\", \"sim-402da9aa710d0a12\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 34,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Ather Energy's capabilities include electric scooters and EV charging. The latest post mentions an enquiry about the site count from the newest pilot for EV charging, which covers 627 sites according to the evidence.\",\n  \"citations\": [\"sim-21dd56366fc2ea4c\", \"sim-34aa727ba9257d94\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 35,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Paytm's capabilities include digital payments. The latest pilot for digital payments covered 970 sites according to the evidence.\",\n  \"citations\": [\"sim-16cb071e28f99c14\", \"sim-32bf52875f80287b\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 36,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"In the latest report from PhonePe's simulation, the volume of enquiries for electric scooters reached 690 during the period ending on August 1, 2025.\",\n  \"citations\": [\"sim-561cfe9104c09023\", \"sim-0c161a92a13d05c0\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 37,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, MakeMyTrip's latest pilot for travel bookings covered 853 sites as of June 30, 2025.\",\n  \"citations\": [\"sim-641df7b1c568e8b7\", \"sim-d03a32c2db77f61c\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 38,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the provided evidence from the simulation, the volume of enquiries for online retail increased from 205 in March 2025 to 685 in June 2025.\",\n  \"citations\": [\"sim-3e57a7c25ae00522\", \"sim-ddaf36629a5fbc65\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 39,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Airtel's capabilities include broadband and mobile data services. The post mentions an enquiry about Patna and asks for the site count from the newest pilot for mobile data. According to the evidence, the pilot for mobile data covered 913 sites in June 2025.\",\n  \"citations\": [\"sim-315dbda2659aee49\", \"sim-c443fca035865c5c\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 40,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Flipkart's online retail pilot covers approximately 287 sites as of the latest date (June 30, 2025). This is an update from the previous report that mentioned covering 670 sites at the end of March 31, 2025.\",\n  \"citations\": [\"sim-2a86ffb3f3aef64a\", \"sim-aae69f9f6841c242\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 41,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the information provided, Airtel's latest broadband pilot covers 926 sites as of June 30, 2025.\",\n  \"citations\": [\"sim-afe15aafd87ff8ec\", \"sim-cd54e4e6be738f50\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 42,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"In the latest report from Flipkart's simulation, the volume of motorcycle enquiries on August 1, 2025 (the date of the post), was 725.\",\n  \"citations\": [\"sim-0cf7014b6c028325\", \"sim-2ed6b491e0a700d4\"]\n}\n```",
+    "limit": false
+  },
+  {
+    "index": 43,
+    "output": "```json\n{\n  \"decision\": \"REPLY\",\n  \"response\": \"Based on the provided evidence from the simulation, the volume of enquiries for vehicle financing has increased significantly over time. As of the latest date (June 30, 2025), there were 695 enquiries.\",\n  \"citations\": [\"sim-c2b60a01d9fff856\", \"sim-cf4c72cb6408b6b7\"]\n}\n```",
+    "limit": false
+  }
+]

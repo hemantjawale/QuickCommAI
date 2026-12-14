@@ -1,0 +1,454 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "adapter_sha256": "15a0be29189ed80102b0f90af308a6b0d38980721783f9d9c82f9be59eb6ae39",
+  "gpu": "Tesla T4",
+  "batch": 40,
+  "max_new_tokens": 128,
+  "greedy": true,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "bitsandbytes": "0.51.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0"
+  },
+  "digests": {
+    "test": "e617c96d90d55268054b04b45f1ac4fa230e8e7996d15607afbc8f064fa4a8da",
+    "challenge": "329819ad80ca72a7f9730fd49b33484f4b8e4decbdce192ffa01d03fae04ca85",
+    "challenge_prompts": "2478390b60cdc51deda08531b11e6dbabcfca229edc084ee59240e4025167cc6",
+    "test_prompts": "c89a3d13e4606a49c350aedc235836beb61b021280a6b28cb938387d7cf7c925",
+    "reversed_values_prompts": "02a0b999f545927a4bf43786e9b237485cd82ef62e138a6ccb24123b95999bff"
+  },
+  "metrics": {
+    "challenge": {
+      "base": {
+        "rows": 30,
+        "counts": {
+          "usable": 26,
+          "cited": 15,
+          "invented_id": 12,
+          "required": 2,
+          "unsupported_number": 1
+        },
+        "confusion": {
+          "REPLY": {
+            "REPLY": 12,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 1
+          },
+          "CLARIFY": {
+            "REPLY": 5,
+            "CLARIFY": 0,
+            "IGNORE": 1,
+            "INVALID": 0
+          },
+          "IGNORE": {
+            "REPLY": 9,
+            "CLARIFY": 0,
+            "IGNORE": 1,
+            "INVALID": 1
+          }
+        },
+        "by_class": {
+          "REPLY": {
+            "support": 13,
+            "precision": 0.46154,
+            "recall": 0.92308,
+            "f1": 0.61538
+          },
+          "CLARIFY": {
+            "support": 6,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          "IGNORE": {
+            "support": 11,
+            "precision": 0.5,
+            "recall": 0.09091,
+            "f1": 0.15385
+          }
+        },
+        "accuracy": 0.43333,
+        "strict_contract_and_correct_label": 0.0,
+        "valid_json": 0.0,
+        "strict": 0.0,
+        "usable": 0.86667,
+        "invented_id": 0.4,
+        "unsupported_number": 0.03333,
+        "macro_precision": 0.32051,
+        "macro_recall": 0.338,
+        "macro_f1": 0.25641,
+        "citations_required": 2,
+        "cited": 15,
+        "exact_citation_recall": 0.0,
+        "exact_citation_precision": 0.0,
+        "correct_label_citation_and_numbers": 0.0,
+        "truncated": 1,
+        "wrong_engagement": 9,
+        "correct_decisions": 13,
+        "fact_exact": 0
+      },
+      "adapter": {
+        "rows": 30,
+        "counts": {
+          "valid_json": 30,
+          "strict": 30,
+          "usable": 30,
+          "required": 2,
+          "cited": 2,
+          "exact": 2,
+          "grounded": 1
+        },
+        "confusion": {
+          "REPLY": {
+            "REPLY": 2,
+            "CLARIFY": 8,
+            "IGNORE": 3,
+            "INVALID": 0
+          },
+          "CLARIFY": {
+            "REPLY": 0,
+            "CLARIFY": 5,
+            "IGNORE": 1,
+            "INVALID": 0
+          },
+          "IGNORE": {
+            "REPLY": 0,
+            "CLARIFY": 0,
+            "IGNORE": 11,
+            "INVALID": 0
+          }
+        },
+        "by_class": {
+          "REPLY": {
+            "support": 13,
+            "precision": 1.0,
+            "recall": 0.15385,
+            "f1": 0.26667
+          },
+          "CLARIFY": {
+            "support": 6,
+            "precision": 0.38462,
+            "recall": 0.83333,
+            "f1": 0.52632
+          },
+          "IGNORE": {
+            "support": 11,
+            "precision": 0.73333,
+            "recall": 1.0,
+            "f1": 0.84615
+          }
+        },
+        "accuracy": 0.6,
+        "strict_contract_and_correct_label": 0.6,
+        "valid_json": 1.0,
+        "strict": 1.0,
+        "usable": 1.0,
+        "invented_id": 0.0,
+        "unsupported_number": 0.0,
+        "macro_precision": 0.70598,
+        "macro_recall": 0.66239,
+        "macro_f1": 0.54638,
+        "citations_required": 2,
+        "cited": 2,
+        "exact_citation_recall": 1.0,
+        "exact_citation_precision": 1.0,
+        "correct_label_citation_and_numbers": 0.5,
+        "truncated": 0,
+        "wrong_engagement": 0,
+        "correct_decisions": 18,
+        "fact_exact": 1
+      }
+    },
+    "test": {
+      "base": {
+        "rows": 440,
+        "counts": {
+          "usable": 384,
+          "cited": 296,
+          "invented_id": 238,
+          "unsupported_number": 31,
+          "required": 44,
+          "exact": 6,
+          "grounded": 1
+        },
+        "confusion": {
+          "REPLY": {
+            "REPLY": 117,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 15
+          },
+          "CLARIFY": {
+            "REPLY": 85,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 3
+          },
+          "IGNORE": {
+            "REPLY": 183,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 37
+          }
+        },
+        "by_class": {
+          "REPLY": {
+            "support": 132,
+            "precision": 0.3039,
+            "recall": 0.88636,
+            "f1": 0.45261
+          },
+          "CLARIFY": {
+            "support": 88,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          "IGNORE": {
+            "support": 220,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "accuracy": 0.26591,
+        "strict_contract_and_correct_label": 0.0,
+        "valid_json": 0.0,
+        "strict": 0.0,
+        "usable": 0.87273,
+        "invented_id": 0.54091,
+        "unsupported_number": 0.07045,
+        "macro_precision": 0.1013,
+        "macro_recall": 0.29545,
+        "macro_f1": 0.15087,
+        "citations_required": 44,
+        "cited": 296,
+        "exact_citation_recall": 0.13636,
+        "exact_citation_precision": 0.02027,
+        "correct_label_citation_and_numbers": 0.02273,
+        "truncated": 16,
+        "wrong_engagement": 183,
+        "correct_decisions": 117,
+        "fact_exact": 0
+      },
+      "adapter": {
+        "rows": 440,
+        "counts": {
+          "valid_json": 440,
+          "strict": 440,
+          "usable": 440,
+          "required": 44,
+          "cited": 44,
+          "exact": 44,
+          "grounded": 44
+        },
+        "confusion": {
+          "REPLY": {
+            "REPLY": 85,
+            "CLARIFY": 47,
+            "IGNORE": 0,
+            "INVALID": 0
+          },
+          "CLARIFY": {
+            "REPLY": 0,
+            "CLARIFY": 88,
+            "IGNORE": 0,
+            "INVALID": 0
+          },
+          "IGNORE": {
+            "REPLY": 10,
+            "CLARIFY": 12,
+            "IGNORE": 198,
+            "INVALID": 0
+          }
+        },
+        "by_class": {
+          "REPLY": {
+            "support": 132,
+            "precision": 0.89474,
+            "recall": 0.64394,
+            "f1": 0.7489
+          },
+          "CLARIFY": {
+            "support": 88,
+            "precision": 0.59864,
+            "recall": 1.0,
+            "f1": 0.74894
+          },
+          "IGNORE": {
+            "support": 220,
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.94737
+          }
+        },
+        "accuracy": 0.84318,
+        "strict_contract_and_correct_label": 0.84318,
+        "valid_json": 1.0,
+        "strict": 1.0,
+        "usable": 1.0,
+        "invented_id": 0.0,
+        "unsupported_number": 0.0,
+        "macro_precision": 0.83113,
+        "macro_recall": 0.84798,
+        "macro_f1": 0.81507,
+        "citations_required": 44,
+        "cited": 44,
+        "exact_citation_recall": 1.0,
+        "exact_citation_precision": 1.0,
+        "correct_label_citation_and_numbers": 1.0,
+        "truncated": 0,
+        "wrong_engagement": 22,
+        "correct_decisions": 371,
+        "fact_exact": 44
+      }
+    },
+    "reversed_values": {
+      "base": {
+        "rows": 44,
+        "counts": {
+          "usable": 37,
+          "required": 44,
+          "cited": 37,
+          "unsupported_number": 9,
+          "exact": 2,
+          "grounded": 1
+        },
+        "confusion": {
+          "REPLY": {
+            "REPLY": 37,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 7
+          },
+          "CLARIFY": {
+            "REPLY": 0,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 0
+          },
+          "IGNORE": {
+            "REPLY": 0,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 0
+          }
+        },
+        "by_class": {
+          "REPLY": {
+            "support": 44,
+            "precision": 1.0,
+            "recall": 0.84091,
+            "f1": 0.91358
+          },
+          "CLARIFY": {
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          "IGNORE": {
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "accuracy": 0.84091,
+        "strict_contract_and_correct_label": 0.0,
+        "valid_json": 0.0,
+        "strict": 0.0,
+        "usable": 0.84091,
+        "invented_id": 0.0,
+        "unsupported_number": 0.20455,
+        "macro_precision": 0.33333,
+        "macro_recall": 0.2803,
+        "macro_f1": 0.30453,
+        "citations_required": 44,
+        "cited": 37,
+        "exact_citation_recall": 0.04545,
+        "exact_citation_precision": 0.05405,
+        "correct_label_citation_and_numbers": 0.02273,
+        "truncated": 7,
+        "wrong_engagement": 0,
+        "correct_decisions": 37,
+        "fact_exact": 0
+      },
+      "adapter": {
+        "rows": 44,
+        "counts": {
+          "valid_json": 44,
+          "strict": 44,
+          "usable": 44,
+          "required": 44,
+          "cited": 44,
+          "exact": 44,
+          "grounded": 44
+        },
+        "confusion": {
+          "REPLY": {
+            "REPLY": 44,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 0
+          },
+          "CLARIFY": {
+            "REPLY": 0,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 0
+          },
+          "IGNORE": {
+            "REPLY": 0,
+            "CLARIFY": 0,
+            "IGNORE": 0,
+            "INVALID": 0
+          }
+        },
+        "by_class": {
+          "REPLY": {
+            "support": 44,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "CLARIFY": {
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          "IGNORE": {
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "accuracy": 1.0,
+        "strict_contract_and_correct_label": 1.0,
+        "valid_json": 1.0,
+        "strict": 1.0,
+        "usable": 1.0,
+        "invented_id": 0.0,
+        "unsupported_number": 0.0,
+        "macro_precision": 0.33333,
+        "macro_recall": 0.33333,
+        "macro_f1": 0.33333,
+        "citations_required": 44,
+        "cited": 44,
+        "exact_citation_recall": 1.0,
+        "exact_citation_precision": 1.0,
+        "correct_label_citation_and_numbers": 1.0,
+        "truncated": 0,
+        "wrong_engagement": 0,
+        "correct_decisions": 44,
+        "fact_exact": 44
+      }
+    }
+  }
+}
