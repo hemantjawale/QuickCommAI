@@ -52,3 +52,18 @@ def test_colab_notebook_uses_the_project_trainer():
         ast.parse("\n".join(line for line in code.splitlines() if not line.startswith("%")))
     assert any("scripts.train_qlora" in code for code in cells)
     assert "adapter_model.safetensors" in cells[-1]
+
+
+def test_published_adapter_and_validation_results():
+    from pathlib import Path
+    from scripts.verify_qlora import verify_metrics, verify_weights
+
+    root = Path(__file__).resolve().parents[1]
+    metrics = root / "benchmarks/llm/phase17"
+    model = root / "models/quickcomm-qlora"
+    run = verify_metrics({name: (metrics / name).read_bytes()
+                          for name in ("run.json", "before.json", "after.json")})
+    weights = (model / "adapter_model.safetensors").read_bytes()
+    config = json.loads((model / "adapter_config.json").read_bytes())
+    assert verify_weights(run, weights, config) == 9_232_384
+    assert run["adapter_sha256"] == "15a0be29189ed80102b0f90af308a6b0d38980721783f9d9c82f9be59eb6ae39"
