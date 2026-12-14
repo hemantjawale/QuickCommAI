@@ -33,3 +33,22 @@ def test_training_split_and_probe():
     for split in ("test", "challenge"):
         with pytest.raises(ValueError):
             examples(split)
+
+
+def test_verifier_rejects_wrong_adapter():
+    from scripts.verify_qlora import verify_weights
+
+    with pytest.raises(ValueError, match="checksum"):
+        verify_weights({"adapter_sha256": "wrong"}, b"untrusted", {})
+
+
+def test_colab_notebook_uses_the_project_trainer():
+    import ast
+    from pathlib import Path
+
+    notebook = json.loads((Path(__file__).parents[1] / "notebooks/QuickCommAI_QLoRA.ipynb").read_bytes())
+    cells = ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
+    for code in cells:
+        ast.parse("\n".join(line for line in code.splitlines() if not line.startswith("%")))
+    assert any("scripts.train_qlora" in code for code in cells)
+    assert "adapter_model.safetensors" in cells[-1]
