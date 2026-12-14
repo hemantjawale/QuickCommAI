@@ -35,5 +35,40 @@ The API checks the company and PDF hostname against the approved source list. It
 - `GET /api/v1/reports` lists companies and the latest period's topics. `POST /api/v1/reports/ask` accepts `{"company":"Airtel","question":"What was the latest mobile ARPU?"}`. All three routes require the operator key.
 - [Indexing](../app/reports.py) splits each reviewed section into windows of at most 144 MiniLM tokens with 24-token overlap. Each passage retains the source page and a content-derived evidence ID. PostgreSQL stores its 384-dimensional vector in pgvector.
 - [Answering](../app/report_api.py) searches only the chosen company's latest snapshot. It ranks passages by cosine similarity, checks the top match against a 0.35 threshold and lexical rules, then builds one cited answer. These heuristics can miss paraphrases or pick a related metric. Verify the source before using any figure.
-- Local Windows installations with Qwen can generate constrained wording for short passages. Only verified variants are accepted. Render Free, longer passages and failed local generations use a dated extractive response. No hosted LLM service is required.
+- Render Free uses reviewed summaries directly. A Windows installation without Phase 19 can still use the existing smaller Qwen model for constrained wording.
 - The operator tool runs separately from public agent replies. Report text does not create offers or enter the synthetic training set.
+
+## Phase 20 local inference
+
+The [converter](../scripts/setup_phase20.py) uses the checked-in Phase 19 LoRA matrices and the matching Qwen2.5-1.5B-Instruct Q4_K_M base. The CPU format differs from the NF4 evaluation format. Earlier benchmark scores do not measure this integration. No Colab, API subscription or additional training is required.
+
+On Windows x64, use the project virtual environment from the repository root. If the local llama.cpp runtime is missing, first run `python -m scripts.setup_llm`. The setup reuses the verified Phase 16 base if available, otherwise it downloads it. Converted weights stay under `.local/llm`.
+
+```powershell
+python -m pip install -r requirements/phase20.txt
+python -m scripts.setup_phase20
+python start.py
+```
+
+Connect as operator in the local UI and open **Reports**. Choose Swiggy and ask *What was the latest revenue?* The expected citation links to page 5 for the period ending September 30, 2026. Try Airtel's *Mobile ARPU* and Paytm's *What was the latest profit after tax?* as well.
+
+### How the answer is selected
+
+1. The API rejects unsupported questions before starting inference. It closes the database connection after retrieving candidates. Only the top supported passage, topic, company, date, ID and question enter the local prompt.
+2. The [local runner](../app/report_llm.py) checks the base and adapter hashes. It calls llama.cpp with the adapter and a grammar allowing an exact cited answer, clarification or silence. The model cannot compose a new figure or URL. Prompts are passed as local process arguments, so use a trusted machine.
+3. The API checks the full JSON string against the expected reply. **Fine-tuned Qwen · Exact evidence match** means the model returned that passage and ID. It does not establish that the selected metric or the underlying reviewed summary is correct. The API constructs the page link from the database.
+4. **Report summary** means the operator sees the reviewed text directly. A declined or invalid reply, a busy worker, an unavailable model, passages over 280 characters and the 60-second timeout all use that fallback. **No supporting evidence** means retrieval failed the checks and no citation is shown.
+
+The API returns `source=phase19` only for a match. Supported answers include `model_review` with one of `verified`, `unverified`, `unavailable`, `busy`, `unsupported` or `disabled`. Set `QUICKCOMM_PHASE19=0` before starting the API to use the earlier local path. `QUICKCOMM_FREE=1` always bypasses local models.
+
+### Reproduce the CPU integration test
+
+With the local PostgreSQL instance running, use the same virtual environment in another terminal.
+
+```powershell
+$env:RUN_PHASE20 = "1"
+python -m pytest tests/test_report_llm.py tests/test_reports.py -q
+Remove-Item Env:RUN_PHASE20
+```
+
+The three-question check used the real model and isolated PostgreSQL test schemas. Swiggy revenue and Airtel ARPU matched exactly. Paytm profit used the fallback and retained the correct citation. This is a functional check on the seeded summaries, not an accuracy benchmark.

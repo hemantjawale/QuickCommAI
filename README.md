@@ -130,7 +130,16 @@ The [Phase 19 adapter](models/quickcomm-qlora-phase19) improved decision accurac
 on 48 fresh synthetic cases from **68.8% to 83.3%**. It made zero unwanted
 responses on the 440-case test, down from 22. It answered 40 of 44 report
 questions correctly, down from 44. [See the paired results and failure analysis](benchmarks/llm/phase19).
-Both adapters remain offline.
+### Phase 20 · Local report answers
+
+The Reports tool now runs the [Phase 19 adapter](app/report_llm.py) locally
+against the top supported passage from pgvector. Qwen can quote that passage
+with its evidence ID, request clarification or decline. The API checks the
+exact text and citation before crediting the model. If the model abstains,
+the operator sees the reviewed passage directly. The free hosted app keeps
+its extractive answers and public agents keep their existing response policy.
+
+[Set up and test local inference](docs/REPORTS.md#phase-20-local-inference)
 
 ## Live routing and model experiments
 
