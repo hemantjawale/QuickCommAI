@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Search } from 'lucide-react'
+import { ArrowUpRight, FileText, Search, BookOpenCheck } from 'lucide-react'
 import { api } from './api'
 import { Badge } from './Brand'
 
@@ -13,7 +13,8 @@ type Report = {
 type Answer = {
   answer: string
   source: string
-  citations: { page: number; url: string; topic: string }[]
+  model_review?: string
+  citations: { page: number; url: string; topic: string; period_end: string }[]
 }
 
 export function Reports({ token }: { token: string }) {
@@ -119,14 +120,35 @@ export function Reports({ token }: { token: string }) {
       {error && <p role="alert">{error}</p>}
       {reply && (
         <section role="status" className="report-result">
-          <strong>
-            {reply.source === 'insufficient_evidence'
-              ? 'No supporting evidence'
-              : reply.source === 'local_llm'
-                ? 'Local Qwen · Verified wording'
-                : 'Report summary'}
-          </strong>
+          <div className="report-source">
+            {reply.source === 'phase19' ? (
+              <BookOpenCheck size={17} aria-hidden="true" />
+            ) : (
+              <FileText size={17} aria-hidden="true" />
+            )}
+            <strong>
+              {reply.source === 'insufficient_evidence'
+                ? 'No supporting evidence'
+                : reply.source === 'phase19'
+                  ? 'Fine-tuned Qwen · Exact evidence match'
+                  : reply.source === 'local_llm'
+                    ? 'Local Qwen · Verified wording'
+                    : 'Report summary'}
+            </strong>
+          </div>
+          {reply.source === 'extractive' &&
+            reply.model_review &&
+            reply.model_review !== 'disabled' && (
+              <small>
+                {reply.model_review === 'unverified'
+                  ? 'Qwen returned no exact match. Showing the indexed passage.'
+                  : 'Showing the indexed passage without model review.'}
+              </small>
+            )}
           <p>{reply.answer}</p>
+          {reply.citations[0]?.period_end && (
+            <small>Period ended {reply.citations[0].period_end}</small>
+          )}
           {reply.citations.map((c) => (
             <a key={c.url} href={c.url} target="_blank" rel="noreferrer">
               {c.topic} · PDF page {c.page} <ArrowUpRight size={14} />

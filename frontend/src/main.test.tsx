@@ -26,10 +26,12 @@ const calls = vi.fn(async (url: string, options: RequestInit) => {
     ],
     '/api/v1/reports/ask': {
       answer: 'Example answer',
-      source: 'extractive',
+      source: options.body?.toString().includes('ARPU') ? 'extractive' : 'phase19',
+      model_review: options.body?.toString().includes('ARPU') ? 'unverified' : 'verified',
       citations: [
         {
           topic: 'Revenue',
+          period_end: '2026-09-30',
           page: 5,
           url: 'https://www.swiggy.com/report.pdf#page=5',
         },
@@ -215,11 +217,16 @@ it('shows a cited answer and clears it when a question changes', async () => {
   await screen.findByText('Quarterly results')
   click('Revenue')
   await screen.findByText('Example answer')
+  expect(screen.getByText(/Fine-tuned Qwen/)).toBeTruthy()
+  expect(screen.getByText('Period ended 2026-09-30')).toBeTruthy()
   expect(
     screen.getByRole('link', { name: /PDF page 5/ }).getAttribute('href'),
   ).toMatch(/#page=5$/)
   fireEvent.change(screen.getByLabelText('Ask about a reported metric'), {
-    target: { value: 'Other metric' },
+    target: { value: 'ARPU' },
   })
   expect(screen.queryByText('Example answer')).toBeNull()
+  click('Search report')
+  await screen.findByText(/Qwen returned no exact match/)
+  expect(screen.queryByText(/Fine-tuned Qwen/)).toBeNull()
 })

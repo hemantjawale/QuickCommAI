@@ -1218,6 +1218,25 @@ form .primary {
   padding: 15px;
   margin: 16px 0;
 }
+.report-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.report-source svg {
+  flex-shrink: 0;
+}
+.report-result small {
+  display: block;
+  margin: 8px 0;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.report-result p {
+  overflow-wrap: anywhere;
+}
 .report-heading small,
 .sheet form > small {
   display: block;
