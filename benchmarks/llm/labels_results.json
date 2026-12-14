@@ -1,0 +1,64 @@
+{
+  "split": "validation",
+  "dataset_sha256": "f1cfa75caabf3414d4032b9c875c88ec7a497dc8f159a9031b8017decbf6a20c",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prefix": "{\"decision\":\"",
+  "params": {
+    "temperature": 0,
+    "seed": 15,
+    "n_predict": 8,
+    "cache_prompt": true,
+    "stop": [
+      "<|im_end|>",
+      "<|im_start|>"
+    ],
+    "grammar": "root ::= \"REPLY\" | \"CLARIFY\" | \"IGNORE\""
+  },
+  "metrics": {
+    "rows": 90,
+    "confusion": {
+      "REPLY": {
+        "REPLY": 0,
+        "CLARIFY": 0,
+        "IGNORE": 30,
+        "INVALID": 0
+      },
+      "CLARIFY": {
+        "REPLY": 0,
+        "CLARIFY": 0,
+        "IGNORE": 30,
+        "INVALID": 0
+      },
+      "IGNORE": {
+        "REPLY": 0,
+        "CLARIFY": 0,
+        "IGNORE": 30,
+        "INVALID": 0
+      }
+    },
+    "by_class": {
+      "REPLY": {
+        "support": 30,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "CLARIFY": {
+        "support": 30,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "IGNORE": {
+        "support": 30,
+        "precision": 0.33333,
+        "recall": 1.0,
+        "f1": 0.5
+      }
+    },
+    "accuracy": 0.33333,
+    "macro_precision": 0.11111,
+    "macro_recall": 0.33333,
+    "macro_f1": 0.16667
+  }
+}
