@@ -14,7 +14,16 @@ type Answer = {
   answer: string
   source: string
   model_review?: string
+  verification?: string
   citations: { page: number; url: string; topic: string; period_end: string }[]
+}
+
+const verificationLabels: Record<string, string> = {
+  company: 'Check the selected company',
+  period: 'Period outside the index',
+  claim: 'Ask for a metric',
+  metric: 'No matching metric',
+  citation: 'Source needs review',
 }
 
 export function Reports({ token }: { token: string }) {
@@ -128,7 +137,8 @@ export function Reports({ token }: { token: string }) {
             )}
             <strong>
               {reply.source === 'insufficient_evidence'
-                ? 'No supporting evidence'
+                ? (verificationLabels[reply.verification ?? ''] ??
+                    'No supporting evidence')
                 : reply.source === 'phase19'
                   ? 'Fine-tuned Qwen · Exact evidence match'
                   : reply.source === 'local_llm'
@@ -147,7 +157,12 @@ export function Reports({ token }: { token: string }) {
             )}
           <p>{reply.answer}</p>
           {reply.citations[0]?.period_end && (
-            <small>Period ended {reply.citations[0].period_end}</small>
+            <small>
+              Period ended {reply.citations[0].period_end}
+              {reply.verification === 'current_passage' && (
+                <span className="citation-check">Citation checked</span>
+              )}
+            </small>
           )}
           {reply.citations.map((c) => (
             <a key={c.url} href={c.url} target="_blank" rel="noreferrer">

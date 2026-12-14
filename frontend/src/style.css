@@ -1234,6 +1234,12 @@ form .primary {
   line-height: 1.5;
   color: var(--muted);
 }
+.citation-check {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
 .report-result p {
   overflow-wrap: anywhere;
 }

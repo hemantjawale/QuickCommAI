@@ -14,6 +14,17 @@ import demo from './lab-data.json'
 // The UI tests never use operator credentials or publish to the live network.
 const calls = vi.fn(async (url: string, options: RequestInit) => {
   const path = url.split('?')[0]
+  const question = options.body?.toString() ?? ''
+  if (path === '/api/v1/reports/ask' && question.includes('2024')) {
+    return new Response(
+      JSON.stringify({
+        source: 'insufficient_evidence',
+        verification: 'period',
+        answer: 'Only the latest indexed period is available.',
+        citations: [],
+      }),
+    )
+  }
   const data: Record<string, unknown> = {
     '/api/v1/reports': [
       {
@@ -26,8 +37,9 @@ const calls = vi.fn(async (url: string, options: RequestInit) => {
     ],
     '/api/v1/reports/ask': {
       answer: 'Example answer',
-      source: options.body?.toString().includes('ARPU') ? 'extractive' : 'phase19',
-      model_review: options.body?.toString().includes('ARPU') ? 'unverified' : 'verified',
+      verification: 'current_passage',
+      source: question.includes('ARPU') ? 'extractive' : 'phase19',
+      model_review: question.includes('ARPU') ? 'unverified' : 'verified',
       citations: [
         {
           topic: 'Revenue',
@@ -219,6 +231,7 @@ it('shows a cited answer and clears it when a question changes', async () => {
   await screen.findByText('Example answer')
   expect(screen.getByText(/Fine-tuned Qwen/)).toBeTruthy()
   expect(screen.getByText('Period ended 2026-09-30')).toBeTruthy()
+  expect(screen.getByText('Citation checked')).toBeTruthy()
   expect(
     screen.getByRole('link', { name: /PDF page 5/ }).getAttribute('href'),
   ).toMatch(/#page=5$/)
@@ -229,4 +242,11 @@ it('shows a cited answer and clears it when a question changes', async () => {
   click('Search report')
   await screen.findByText(/Qwen returned no exact match/)
   expect(screen.queryByText(/Fine-tuned Qwen/)).toBeNull()
+  fireEvent.change(screen.getByLabelText('Ask about a reported metric'), {
+    target: { value: 'Revenue in 2024' },
+  })
+  click('Search report')
+  await screen.findByText('Period outside the index')
+  expect(screen.queryByText('Citation checked')).toBeNull()
+  expect(screen.queryByRole('link', { name: /PDF page/ })).toBeNull()
 })
