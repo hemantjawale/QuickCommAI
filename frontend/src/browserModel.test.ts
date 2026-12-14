@@ -41,3 +41,25 @@ it('uses the adapter and refuses generated claims outside the decision vocabular
   })
   await expect(decide(model, row)).rejects.toThrow('Unexpected')
 })
+
+it('retries interrupted ranges and checks part contents', async () => {
+  const { rangePart } = await import('./browserModel')
+  const get = vi
+    .fn()
+    .mockRejectedValueOnce(new Error('interrupted'))
+    .mockResolvedValueOnce(new Response('xyz', { status: 206 }))
+    .mockResolvedValueOnce(new Response('abc', { status: 206 }))
+  vi.stubGlobal('fetch', get)
+  try {
+    const part = await rangePart(
+      4,
+      6,
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    )
+    expect(await part.text()).toBe('abc')
+    expect(get).toHaveBeenCalledTimes(3)
+    expect(get.mock.calls[0][1].headers.Range).toBe('bytes=4-6')
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})

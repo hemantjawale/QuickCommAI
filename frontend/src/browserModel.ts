@@ -1,3 +1,4 @@
+import chunks from './qwenChunks.json'
 import { Wllama } from '@wllama/wllama'
 import wasm from '@wllama/wllama/esm/wasm/wllama.wasm?url'
 import { createSHA256 } from 'hash-wasm'
@@ -21,18 +22,19 @@ export async function verifiedBlob(
   if (!input.ok || !input.body) throw Error('Could not download ' + label)
   // Hash in chunks so we never need a second gigabyte-sized ArrayBuffer.
   const hash = await createSHA256()
-  let bytes = 0
-  const chunks = input.body.pipeThrough(
-    new TransformStream<Uint8Array, Uint8Array>({
-      transform(chunk, controller) {
-        hash.update(chunk)
-        bytes += chunk.length
-        update(label + ' · ' + Math.floor(bytes / 1e6) + ' MB')
-        controller.enqueue(chunk)
-      },
-    }),
-  )
-  const blob = await new Response(chunks).blob()
+  const blob = await input.blob()
+  const size = 4 * 1024 * 1024
+  for (let offset = 0; offset < blob.size; offset += size) {
+    hash.update(
+      new Uint8Array(await blob.slice(offset, offset + size).arrayBuffer()),
+    )
+    update(
+      label +
+        ' · ' +
+        Math.floor(Math.min(blob.size, offset + size) / 1e6) +
+        ' MB',
+    )
+  }
   if (hash.digest() !== digest) throw Error(label + ' failed verification')
   return blob
 }
@@ -42,15 +44,12 @@ async function weights(
   digest: string,
   label: string,
   update: Progress,
-  file?: File,
 ) {
   const cache = await window.caches
     ?.open('quickcomm-weights-v1')
     .catch(() => undefined)
-  const cached = !file && (await cache?.match(url))
-  const input = file
-    ? new Response(file)
-    : cached || (await fetch(url, { credentials: 'omit' }))
+  const cached = await cache?.match(url)
+  const input = cached || (await fetch(url, { credentials: 'omit' }))
   try {
     const blob = await verifiedBlob(input, digest, label, update)
     if (!cached)
@@ -62,6 +61,57 @@ async function weights(
   }
 }
 
+// Each completed range survives a network interruption when browser caching is available.
+// Verify each chunk before storing it and keep model bytes outside the JS heap.
+export async function rangePart(start: number, end: number, digest: string) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const input = await fetch(baseURL, {
+        headers: { Range: 'bytes=' + start + '-' + end },
+        credentials: 'omit',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(90000),
+      })
+      if (input.status !== 206) {
+        await input.body?.cancel()
+        throw Error('Partial downloads unavailable')
+      }
+      return await verifiedBlob(input, digest, 'Qwen part', () => {})
+    } catch (error) {
+      if (attempt === 2) throw error
+    }
+  }
+}
+
+async function downloadBase(update: Progress) {
+  const cache = await window.caches
+    ?.open('quickcomm-weights-v1')
+    .catch(() => undefined)
+  const parts: Blob[] = []
+  const size = 32 * 1024 * 1024
+  for (const [i, digest] of chunks.entries()) {
+    update('Loading Qwen · part ' + (i + 1) + ' of ' + chunks.length)
+    const key = new URL('weights/' + digest, document.baseURI).href
+    const stored = await cache?.match(key)
+    if (stored) {
+      try {
+        parts.push(await verifiedBlob(stored, digest, 'Qwen part', () => {}))
+        continue
+      } catch {
+        await cache?.delete(key)
+      }
+    }
+    const part = await rangePart(
+      i * size,
+      Math.min((i + 1) * size, 1117320736) - 1,
+      digest,
+    )
+    await cache?.put(key, new Response(part)).catch(() => undefined)
+    parts.push(part)
+  }
+  return new Blob(parts)
+}
+
 export async function loadQwen(update: Progress, file?: File) {
   const adapter = await weights(
     adapterURL,
@@ -69,7 +119,9 @@ export async function loadQwen(update: Progress, file?: File) {
     'Checking adapter',
     update,
   )
-  const base = await weights(baseURL, baseHash, 'Checking Qwen', update, file)
+  const base = file
+    ? await verifiedBlob(new Response(file), baseHash, 'Checking Qwen', update)
+    : await downloadBase(update)
   update('Loading the model into memory…')
   const model = new Wllama({ default: new URL(wasm, document.baseURI).href })
   try {
