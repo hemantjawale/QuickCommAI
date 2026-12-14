@@ -43,3 +43,41 @@ def test_supplement_is_reproducible_and_separate():
             elif facts:
                 assert target["decision"] == "CLARIFY" and facts[0]["period_end"] > data["as_of"]
         assert len(counts) == 4 and set(counts.values()) == {size // 19}
+
+from scripts.phase19_review import review_rows, review_scores, verified_quote
+
+
+def test_review_is_new_and_exercises_unseen_wording():
+    rows = review_rows()
+    old = {json.loads(row[1]["content"])["post"] for k in ("train", "validation", "test", "challenge")
+           for row in cases(k)[1]}
+    old.update(json.loads(x["messages"][1]["content"])["post"]
+               for k in ("train", "validation") for x in extra(k))
+    assert len(rows) == len(inputs(rows)) == 48
+    assert all(json.loads(row[1]["content"])["post"] not in old for row in rows)
+    outputs = []
+    for i, row in enumerate(rows):
+        answer = json.loads(row[2]["content"])
+        if answer["decision"] != "IGNORE" and not answer["citations"]:
+            answer["response"] = "Example"
+        outputs.append(dict(index=i, output=json.dumps(answer), limit=False))
+    stats = review_scores(rows, outputs)
+    assert stats["strict_direct_replies"] == 12
+    assert stats["verified_report_replies"] == 8
+    assert stats["blocked_report_replies"] == 0
+
+
+def test_guard_catches_phase18_error_and_ambiguous_reports():
+    from scripts.evaluate_qlora import ROOT
+
+    case = cases("challenge")[1][25]
+    user = json.loads(case[1]["content"])
+    outputs = json.loads((ROOT / "benchmarks/llm/phase18/challenge_adapter.json").read_bytes())
+    good = case[2]["content"]
+    assert verified_quote(user, good)
+    assert not verified_quote(user, outputs[25]["output"])
+    for evidence in ([], [user["evidence"][0]] * 2, [{"id": "x"}],
+                     [user["evidence"][0], dict(user["evidence"][0], id="conflict")]):
+        assert not verified_quote(dict(user, evidence=evidence), good)
+    assert not verified_quote(dict(user, as_of="2024-01-01"), good)
+    assert not verified_quote(user, "invalid")
