@@ -1,0 +1,20 @@
+{
+  "train": {
+    "rows": 836,
+    "decisions": {
+      "IGNORE": 264,
+      "REPLY": 440,
+      "CLARIFY": 132
+    },
+    "sha256": "cde8412f8ab008ccfc4f022ac594e0c10aa851a98c9ec8619248af2c23831d27"
+  },
+  "validation": {
+    "rows": 209,
+    "decisions": {
+      "REPLY": 110,
+      "IGNORE": 66,
+      "CLARIFY": 33
+    },
+    "sha256": "ea77ba87177af540629775ebe8145d908286edc8856624ae7b7c3b212917f89b"
+  }
+}
