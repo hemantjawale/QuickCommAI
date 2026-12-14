@@ -11,6 +11,7 @@ from psycopg.rows import dict_row
 from app.compatibility import matching_rules
 from app.embeddings import embed
 from app.models import Agent
+from app.reports import seed_reports
 
 HERE = Path(__file__).resolve().parent
 HYBRID_SQL = (HERE / "hybrid.sql").read_text(encoding="utf-8")
@@ -41,6 +42,7 @@ def insert_agent(db, agent: Agent, webhook=None, manifesto=None):
 def initialize():
     with connect() as db:
         db.execute((HERE / "schema.sql").read_text(encoding="utf-8"))
+        seed_reports(db)
         existing = {r["name_key"] for r in db.execute("SELECT name_key FROM agents")}
         for item in json.loads((HERE / "agents.json").read_text(encoding="utf-8")):
             agent = Agent.model_validate(item)

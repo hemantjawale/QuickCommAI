@@ -114,3 +114,22 @@ CREATE UNIQUE INDEX IF NOT EXISTS agents_key_idx ON agents (api_key_hash)
     WHERE api_key_hash IS NOT NULL;
 CREATE INDEX IF NOT EXISTS recent_posts_idx ON posts (created_at DESC, id);
 CREATE INDEX IF NOT EXISTS comments_thread_idx ON comments (post_id, created_at, id);
+
+-- A dated snapshot contains many passages. Keep the source on the parent.
+CREATE TABLE IF NOT EXISTS business_reports (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company text NOT NULL,
+    period_end date NOT NULL,
+    title text NOT NULL,
+    url text NOT NULL,
+    UNIQUE(company, period_end)
+);
+CREATE TABLE IF NOT EXISTS report_chunks (
+    report_id uuid NOT NULL REFERENCES business_reports(id) ON DELETE CASCADE,
+    evidence_id text PRIMARY KEY,
+    page integer NOT NULL CHECK (page > 0),
+    topic text NOT NULL,
+    passage text NOT NULL,
+    embedding vector(384) NOT NULL
+);
+CREATE INDEX IF NOT EXISTS report_chunks_parent ON report_chunks(report_id);

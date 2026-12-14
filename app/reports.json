@@ -1,0 +1,165 @@
+[
+  {
+    "company": "Swiggy",
+    "title": "Consolidated quarterly results",
+    "period_end": "2026-09-30",
+    "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/10/SE_intimation_Financials_Signed.pdf",
+    "sections": [
+      {
+        "page": 5,
+        "topic": "Revenue from operations",
+        "text": "Consolidated operating revenue was INR 7,571 crore, compared with INR 5,561 crore a year earlier."
+      },
+      {
+        "page": 5,
+        "topic": "Delivery charges",
+        "text": "Delivery and related expenses amounted to INR 1,895 crore."
+      },
+      {
+        "page": 5,
+        "topic": "Advertising and sales promotion",
+        "text": "Swiggy recorded INR 1,298 crore in advertising and sales promotion expenses."
+      },
+      {
+        "page": 5,
+        "topic": "Total expenses",
+        "text": "Consolidated expenses totalled INR 8,703 crore."
+      }
+    ]
+  },
+  {
+    "company": "Ather Energy",
+    "title": "Quarterly earnings call",
+    "period_end": "2026-09-30",
+    "url": "https://media.atherenergy.com/Earnings-Call-Transcript-Q2-FY-2026-27.pdf",
+    "sections": [
+      {
+        "page": 5,
+        "topic": "Electric scooter wholesale sales volume",
+        "text": "Ather reported wholesale volume of 93,000 units, up 42% year over year."
+      },
+      {
+        "page": 6,
+        "topic": "Manufacturing capacity",
+        "text": "Monthly manufacturing capacity averaged 33,000 units, up from 28,000 in the preceding quarter."
+      },
+      {
+        "page": 5,
+        "topic": "Preorders and enquiries",
+        "text": "Management reported over one million enquiries and approximately 180,000 preorders."
+      },
+      {
+        "page": 4,
+        "topic": "Battery health monitoring",
+        "text": "Ather described TrueHealth as an app feature for checking scooter components, including the battery and motor."
+      }
+    ]
+  },
+  {
+    "company": "Bajaj Auto",
+    "title": "Standalone quarterly results",
+    "period_end": "2026-09-30",
+    "url": "https://legacy.bajajauto.com/-/media/images/bajajauto/media-kit/quarterly-results/2026/press-release-q2-fy27.pdf",
+    "sections": [
+      {
+        "page": 2,
+        "topic": "Revenue from operations",
+        "text": "Standalone operating revenue reached INR 20,003 crore, up 34% year over year."
+      },
+      {
+        "page": 2,
+        "topic": "Profit after tax",
+        "text": "Standalone profit after tax was INR 3,354 crore."
+      },
+      {
+        "page": 1,
+        "topic": "Chetak electric scooter sales",
+        "text": "Chetak sales volume more than doubled year over year and revenue exceeded INR 2,000 crore."
+      },
+      {
+        "page": 2,
+        "topic": "Vehicle sales volume",
+        "text": "Total vehicle sales reached 1,548,884 units."
+      }
+    ]
+  },
+  {
+    "company": "Airtel",
+    "title": "Quarterly results release",
+    "period_end": "2026-09-30",
+    "url": "https://assets.airtel.in/static-assets/cms/investor/docs/quarterly_results/2026-27/Q2/Press-Release.pdf",
+    "sections": [
+      {
+        "page": 1,
+        "topic": "Consolidated revenue",
+        "text": "Consolidated revenue reached INR 60,878 crore, a 16.7% increase year over year."
+      },
+      {
+        "page": 1,
+        "topic": "Mobile ARPU",
+        "text": "Average revenue per mobile user rose from INR 256 a year earlier to INR 271."
+      },
+      {
+        "page": 1,
+        "topic": "Home broadband revenue growth",
+        "text": "The Homes segment reported 25.3% year-over-year revenue growth."
+      },
+      {
+        "page": 1,
+        "topic": "Postpaid additions",
+        "text": "Net postpaid additions reached 1.2 million."
+      }
+    ]
+  },
+  {
+    "company": "Paytm",
+    "title": "Quarterly earnings presentation in USD",
+    "period_end": "2026-09-30",
+    "url": "https://paytm.com/document/ir/financial-results/fy2026-27/Paytm-Q2-FY27-Earnings-Presentation_USD.pdf",
+    "sections": [
+      {
+        "page": 3,
+        "topic": "Revenue growth",
+        "text": "Paytm reported USD 276 million in revenue, up 28% year over year."
+      },
+      {
+        "page": 3,
+        "topic": "EBITDA",
+        "text": "EBITDA was USD 28 million, up 90% year over year."
+      },
+      {
+        "page": 3,
+        "topic": "Profit after tax",
+        "text": "Profit after tax was USD 23 million."
+      }
+    ]
+  },
+  {
+    "company": "PhonePe",
+    "title": "Six-month investor filing addendum",
+    "period_end": "2026-09-30",
+    "url": "https://ir.phonepe.com/investor-relations/phonepe-limited-addendum-to-the-udrhp-1.pdf",
+    "sections": [
+      {
+        "page": 82,
+        "topic": "Merchant payments",
+        "text": "PhonePe described its Business app and Payment Gateway as channels for serving offline and online merchants."
+      },
+      {
+        "page": 83,
+        "topic": "UPI payment methods",
+        "text": "PhonePe reported introducing biometric payments and UPI 123PAY."
+      },
+      {
+        "page": 90,
+        "topic": "Automation and AI",
+        "text": "PhonePe reported using AI and automation across engineering, operations and customer support."
+      },
+      {
+        "page": 90,
+        "topic": "Cashback strategy",
+        "text": "PhonePe described a more selective approach to cashback and marketing spending."
+      }
+    ]
+  }
+]
