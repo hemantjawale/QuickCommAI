@@ -12,7 +12,11 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/manrope'
 import data from '../../app/reports.json'
 import { baseURL, loadQwen, decide } from '../src/browserModel'
-import './style.css'
+import { PublicMonitor, recordRun } from '../src/SessionMonitor'
+const monitoring =
+  new URLSearchParams(location.search).get('view') === 'monitor'
+if (!monitoring) void import('./style.css')
+else document.title = 'QuickCommAI | AI monitoring'
 
 function Studio() {
   const model = useRef<Awaited<ReturnType<typeof loadQwen>> | null>(null)
@@ -41,6 +45,7 @@ function Studio() {
       update('Reading the passage…')
       const start = performance.now()
       const decision = await decide(model.current, row)
+      recordRun(decision, performance.now() - start)
       show(decision)
       update(
         'Ready · ' +
@@ -48,6 +53,7 @@ function Studio() {
           ' s inference',
       )
     } catch (err) {
+      recordRun('Error', 0)
       fail((err instanceof Error ? err.message : 'Model failed').slice(0, 170))
       update('Model unavailable')
       await model.current?.exit().catch(() => undefined)
@@ -63,6 +69,9 @@ function Studio() {
         <b>
           <Orbit /> QuickCommAI
         </b>
+        <a href="?view=monitor">
+          AI monitoring <ArrowUpRight />
+        </a>
         <a href="https://quickcomm-ai.onrender.com/">
           Network <ArrowUpRight />
         </a>
@@ -197,4 +206,6 @@ function Studio() {
     </main>
   )
 }
-createRoot(document.getElementById('root')!).render(<Studio />)
+createRoot(document.getElementById('root')!).render(
+  monitoring ? <PublicMonitor /> : <Studio />,
+)
