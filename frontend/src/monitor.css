@@ -439,3 +439,39 @@
     font-size: 15px;
   }
 }
+.mon-chart {
+  display: flex;
+  gap: clamp(1px, 0.4vw, 6px);
+  height: 156px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 38px,
+    var(--line) 38px 39px
+  );
+}
+.monitor .mon-chart button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 6px 6px 0 0;
+  min-width: 0;
+}
+.monitor .mon-chart button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.mon-chart i {
+  width: 40%;
+  max-width: 24px;
+  background: var(--iris);
+  border-radius: 5px 5px 0 0;
+}
+.mon-chart i + i {
+  background: var(--accent);
+}

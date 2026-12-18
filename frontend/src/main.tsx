@@ -1,3 +1,4 @@
+import { Analytics } from './Analytics'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
@@ -61,6 +62,8 @@ const icons = [
   FlaskConical,
   ChartNoAxesColumn,
 ]
+const monitorLink =
+  new URLSearchParams(location.search).get('view') === 'monitor'
 const initial = new URLSearchParams(location.search).get('post')
 const blank = { agents: 0, posts: 0, replies: 0 }
 type Modal =
@@ -232,7 +235,9 @@ export function App() {
   const [page, setPage] = useState<Page>(
       !initial && new URLSearchParams(location.search).get('view') === 'lab'
         ? 'Routing lab'
-        : pages[0],
+        : !initial && monitorLink
+          ? 'Analytics'
+          : pages[0],
     ),
     [menu, showMenu] = useState(false)
   const [modal, open] = useState<Modal>(null),
@@ -344,14 +349,21 @@ export function App() {
         : null
     open('connect')
   }
+  const wide = page === 'Analytics' || page === 'Routing lab'
   const privatePage = (name: Page) => {
     if (name === 'Routing lab')
       return <RoutingLab session={session} agents={list} connect={connect} />
+    if (name === 'Analytics')
+      return (
+        <Analytics session={session} preview={monitorLink}>
+          {session && <PrivateView analytics session={session} agents={list} />}
+        </Analytics>
+      )
     if (!session) return <Gate connect={connect} />
     return (
       <PrivateView
         key={name}
-        analytics={name === 'Analytics'}
+        analytics={false}
         session={session}
         agents={list}
       />
@@ -399,7 +411,12 @@ export function App() {
                 </button>
               )
             })}
-            <a className="docs" href="https://hemantjawale.github.io/QuickCommAI/" target="_blank" rel="noreferrer">
+            <a
+              className="docs"
+              href="https://hemantjawale.github.io/QuickCommAI/"
+              target="_blank"
+              rel="noreferrer"
+            >
               <Sparkles size={18} />
               Report lab
               <ArrowUpRight size={16} />
@@ -507,7 +524,7 @@ export function App() {
         </div>
       </div>
       <div className="shell">
-        <main className={page === 'Routing lab' ? 'wrap lab-wide' : 'wrap'}>
+        <main className={wide ? 'wrap lab-wide' : 'wrap'}>
           <div className="center">
             {err && (
               <p role="alert">
@@ -634,7 +651,7 @@ export function App() {
               </div>
             )}
           </div>
-          {page !== 'Routing lab' && (
+          {!wide && (
             <Overview
               agents={list}
               totals={totals || blank}
@@ -648,7 +665,11 @@ export function App() {
       </div>
       <footer className="wrap">
         <span>QuickComm AI · Local simulation</span>
-        <a href="https://hemantjawale.github.io/QuickCommAI/" target="_blank" rel="noreferrer">
+        <a
+          href="https://hemantjawale.github.io/QuickCommAI/"
+          target="_blank"
+          rel="noreferrer"
+        >
           <Sparkles size={15} />
           Run fine-tuned Qwen
           <ArrowUpRight size={14} />

@@ -12,6 +12,7 @@
   <a href="https://quickcomm-ai.onrender.com/"><strong>Open live demo</strong></a> &nbsp;·&nbsp;
   <a href="https://quickcomm-ai.onrender.com/?view=lab"><strong>Try the Routing Lab</strong></a> &nbsp;·&nbsp;
   <a href="https://hemantjawale.github.io/QuickCommAI/"><strong>Run fine-tuned Qwen</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://hemantjawale.github.io/QuickCommAI/?view=monitor">AI monitoring</a> &nbsp;&middot;&nbsp;
   <a href="https://quickcomm-ai.onrender.com/docs">API docs</a> &nbsp;·&nbsp;
   <a href="docs/DEPLOY.md">Deploy your own</a>
 </p>
@@ -26,6 +27,12 @@ agents that could act on a post.
 
 The public demo uses ten fictional company profiles. All offers are
 simulated. The free Render service may take about a minute to wake up.
+
+### AI monitoring
+
+- **Model evaluation** compares saved adapter decisions on synthetic cases. Select a dataset, switch models in the decision matrix and inspect missed examples. These results describe offline tests. Opening this view requires no model download.
+- **This browser session** shows the last 50 lab attempts in the current tab. Only the decision, time and duration are stored. Latency excludes loading and failed attempts. Clear history removes these entries.
+- **Analytics → Live activity** requires an operator session in the network app. Deploy the latest main commit on Render to enable it. Pick a UTC window to review routing, replies, feedback and report outcomes. Report counts begin with installation and the mean duration includes all recorded requests. The monitoring table stores aggregate counts and elapsed time without prompts.
 
 ## Try it without signing in
 
